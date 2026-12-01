@@ -80,6 +80,42 @@
 <style>
 *{scrollbar-width:thin}body{font-family:'Plus Jakarta Sans',sans-serif;background:#FFFFFF;color:#16202E;overflow-x:hidden}.font-display{font-family:'Fraunces',serif;font-variation-settings:'opsz' 32}.font-script{font-family:'Dancing Script',cursive}::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#F4F6F8}::-webkit-scrollbar-thumb{background:#1B3A6B33;border-radius:6px}.soft-card{background:#FFFFFF;border:1px solid #E5E9EE;transition:transform .25s ease,box-shadow .3s ease,border-color .3s ease}.soft-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -18px rgba(22,32,46,.16);border-color:#dbe1e8}.btn-primary{background:#1B3A6B;color:#fff;transition:background .2s ease,transform .2s ease}.btn-primary:hover{background:#0F2440;transform:translateY(-1px)}.pennant-mark{display:inline-flex;width:14px;height:16px}#loading-screen{position:fixed;inset:0;z-index:100;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease,visibility .5s ease}.loader-ring{width:44px;height:44px;border-radius:9999px;border:3px solid #E5E9EE;border-top-color:#1B3A6B;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .7s cubic-bezier(.16,.84,.44,1)}.reveal.in{opacity:1;transform:translateY(0)}.reveal-stagger > *{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal-stagger.in > *{opacity:1;transform:translateY(0)}.reveal-stagger.in > *:nth-child(1){transition-delay:.04s}.reveal-stagger.in > *:nth-child(2){transition-delay:.1s}.reveal-stagger.in > *:nth-child(3){transition-delay:.16s}.reveal-stagger.in > *:nth-child(4){transition-delay:.22s}.reveal-stagger.in > *:nth-child(5){transition-delay:.28s}.reveal-stagger.in > *:nth-child(6){transition-delay:.34s}.nav-link{position:relative;padding:.4rem .1rem;color:#5B6B7D}.nav-link:hover{color:#16202E}.nav-link::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:#C08A3E;transition:width .25s ease}.nav-link:hover::after{width:100%}.counter{font-variant-numeric:tabular-nums}.unit-page-tab-btn{color:#93A1B0;border-color:transparent}.unit-page-tab-btn:hover{color:#16202E}.unit-page-tab-btn.active{color:#1B3A6B;border-color:#C08A3E}.lazy-bg{background-color:#F4F6F8;background-size:cover;background-position:center}.lazy-bg-top{background-position:top}.hero-welcome-panel{background:none;position:relative}@media (min-width:1024px){.hero-welcome-panel{background:linear-gradient(90deg,rgba(11,46,99,0.6) 0%,rgba(11,46,99,0.5) 25%,rgba(11,46,99,0.3) 55%,rgba(11,46,99,0.08) 85%,rgba(11,46,99,0) 100%);height:100%}}@media (max-width:1023px){.hero-welcome-panel{background:linear-gradient(180deg,rgba(11,46,99,0) 0%,rgba(11,46,99,.5) 60%,rgba(11,46,99,.65) 100%)}}.hero-word-selamat{font-family:'Dancing Script',cursive;color:#C08A3E;font-size:clamp(2.4rem,6vw,4.25rem);margin-bottom:10px;text-shadow:0 0 18px rgba(192,138,62,.55);line-height:1}.hero-word-datang{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;color:#fff;font-size:clamp(2.25rem,7vw,4.25rem);line-height:.95;margin-bottom:20px;text-shadow:0 1px 3px rgba(0,0,0,.8),0 3px 10px rgba(0,0,0,.7),0 8px 30px rgba(0,0,0,.5);letter-spacing:-0.02em}.hero-ke-row{display:flex;align-items:center;gap:14px;margin-bottom:20px;max-width:280px}.hero-ke-line{height:1px;flex:1;background:rgba(255,255,255,.35)}.hero-ke-label{color:rgba(255,255,255,.85);font-size:1.1rem;font-weight:700;letter-spacing:.3em;text-shadow:0 2px 6px rgba(0,0,0,.6)}.hero-ribbon{display:inline-block;background:linear-gradient(135deg,#C08A3E,#F3E7D3);padding:8px 22px;border-radius:6px;box-shadow:0 0 24px 4px rgba(192,138,62,.55),0 6px 18px rgba(192,138,62,.4),inset 0 1px 0 rgba(255,255,255,.4);margin-bottom:18px}.hero-ribbon span{color:#0B2E63;font-weight:800;font-size:clamp(.8rem,1.4vw,1.05rem);letter-spacing:.08em;text-transform:uppercase}.hero-word-sk{color:#fff;font-weight:700;font-size:clamp(1.4rem,3.2vw,2.15rem);letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.8),0 3px 12px rgba(0,0,0,.6)}
 </style>
+<style id="stat-ring-css">
+.stat-band{position:relative;overflow:hidden;padding:54px 0 46px;margin:0 0 56px;color:#fff;border-bottom:4px solid #C08A3E;
+  background:radial-gradient(ellipse 70% 60% at 50% 38%,rgba(192,138,62,.20),transparent 70%),linear-gradient(180deg,#1B3A6B 0%,#0F2440 100%)}
+.stat-band::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(circle at 10% 24%,rgba(192,138,62,.25) 0 5%,transparent 5.4%),radial-gradient(circle at 92% 70%,rgba(255,255,255,.08) 0 9%,transparent 9.4%),radial-gradient(circle at 80% 16%,rgba(192,138,62,.16) 0 6%,transparent 6.4%)}
+.stat-head{position:relative;text-align:center;padding:0 20px 8px}
+.stat-head small{display:block;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E3BE80}
+.stat-head h2{margin-top:6px;font-family:'Fraunces',serif;font-weight:700;font-size:clamp(26px,6vw,40px);line-height:1.1;color:#fff}
+.stat-ring-wrap{position:relative;max-width:1100px;margin:0 auto}
+#stat-ring{position:relative;height:380px;overflow-x:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stat-ring.drag{cursor:grabbing}
+#stat-ring .ring-orbit{position:absolute;left:50%;border:1.5px dashed rgba(227,190,128,.55);border-radius:50%;transform:translateX(-50%);pointer-events:none}
+#stat-ring .ring-floor{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(227,190,128,.45),rgba(227,190,128,0) 70%);filter:blur(4px)}
+#stat-ring .ring-item{position:absolute;left:50%;top:104px;width:252px;height:236px;will-change:transform,opacity,filter;transform-origin:50% 50%}
+.stat-card{position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:18px 22px 16px;border-radius:24px;border-top:5px solid #C08A3E;color:#0F2440;
+  background:linear-gradient(160deg,#FFFFFF 0%,#FBF3E4 100%);box-shadow:0 14px 30px rgba(0,0,0,.30);transition:box-shadow .5s}
+.ring-item.front .stat-card{box-shadow:0 0 0 3px #C08A3E,0 0 38px rgba(227,190,128,.6),0 24px 46px rgba(0,0,0,.4)}
+.stat-card .sc-ghost{position:absolute;right:-16px;bottom:-18px;width:130px;height:130px;color:#1B3A6B;opacity:.07;pointer-events:none}
+.stat-card .sc-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:999px;background:linear-gradient(160deg,#1B3A6B,#0F2440);color:#E3BE80;box-shadow:0 6px 14px rgba(15,36,64,.3),inset 0 0 0 2px rgba(227,190,128,.55)}
+.stat-card .sc-ico svg{width:24px;height:24px}
+.stat-card .sc-num{font-family:'Fraunces',serif;font-weight:700;font-size:58px;line-height:1;letter-spacing:-.02em;margin-top:12px;color:#1B3A6B;font-variant-numeric:tabular-nums}
+.stat-card .sc-label{margin-top:6px;font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#9A6A22;display:flex;align-items:center;gap:10px}
+.stat-card .sc-label::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#C08A3E,rgba(192,138,62,0))}
+.stat-card .sc-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:12px;background:rgba(27,58,107,.12)}
+.stat-card .sc-bar i{display:block;height:100%;width:0;transition:width .9s cubic-bezier(.3,.8,.3,1)}
+.stat-card .sc-bar i.a{background:#1B3A6B}.stat-card .sc-bar i.b{background:#C08A3E}
+.stat-card .sc-sub{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;color:#4B5668}
+.ring-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.ring-nav{width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(227,190,128,.7);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s,color .2s}
+.ring-nav:hover{background:#C08A3E;color:#0F2440;transform:scale(1.06)}
+.ring-nav:focus-visible{outline:3px solid #E3BE80;outline-offset:2px}
+.ring-dots{display:flex;gap:10px;align-items:center}
+.ring-dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer;transition:width .3s,background .3s}
+.ring-dots button[aria-selected="true"]{width:28px;background:#E3BE80}
+@media(max-width:640px){.stat-band{padding:44px 0 38px}#stat-ring{height:350px}#stat-ring .ring-item{width:228px;height:226px;top:84px}.stat-card .sc-num{font-size:52px}}
+</style>
 <style id="pentadbir-css">
 /* ===== Carousel Barisan Pentadbir ===== */
 
@@ -286,46 +322,59 @@
   <div class="pen-info" aria-live="polite"><b id="pen-nama"></b><span id="pen-jwt"></span><p id="pen-teks"></p></div>
 </section>
 
-<!-- ============ STATISTIK ============ -->
-<section class="max-w-[1400px] mx-auto px-5 sm:px-8 pt-12 pb-24">
-  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-5 reveal-stagger">
-    <div class="soft-card rounded-2xl p-5 border-b-4 relative overflow-hidden" style="border-bottom-color:#2563EB; background:linear-gradient(160deg,#EEF2FF 0%,#FFFFFF 55%);">
-      <div class="absolute top-4 right-4 w-16 h-10 pointer-events-none" style="background-image:radial-gradient(#2563EB2E 1.5px, transparent 1.5px);background-size:9px 9px;"></div>
-      <i data-lucide="users" class="absolute -bottom-4 -right-4 w-24 h-24 pointer-events-none" style="color:#2563EB; opacity:0.09;"></i>
-      <div class="relative w-12 h-12 rounded-full flex items-center justify-center mb-3" style="background:#DBEAFE;">
-        <i data-lucide="users" class="w-5 h-5" style="color:#2563EB;"></i>
+<!-- ============ STATISTIK (carousel bulat berputar) ============ -->
+<section id="statistik" class="stat-band" aria-label="Statistik sekolah">
+  <div class="stat-head">
+    <small>SK Krangan Dalam Angka</small>
+    <h2>Warga Sekolah Kami</h2>
+  </div>
+  <div class="stat-ring-wrap">
+    <div id="stat-ring" role="group" aria-roledescription="carousel" aria-label="Statistik SK Krangan">
+      <div class="ring-orbit" aria-hidden="true"></div>
+      <div class="ring-floor" aria-hidden="true"></div>
+      <div class="ring-item">
+        <article class="stat-card">
+          <svg class="sc-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="sc-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <div id="stat-murid" class="counter sc-num" data-target="76">0</div>
+          <div class="sc-label">Murid</div>
+          <div class="sc-bar" id="bar-murid"><i class="a"></i><i class="b"></i></div>
+          <p class="sc-sub" id="stat-murid-breakdown">Lelaki: 41 | Perempuan: 35</p>
+        </article>
       </div>
-      <div id="stat-murid" class="relative counter font-display font-semibold text-4xl mb-1" style="color:#2563EB;" data-target="76">0</div>
-      <div class="relative text-base font-bold uppercase tracking-wider text-ink mb-2">Murid</div>
-      <p id="stat-murid-breakdown" class="relative text-sm text-ink-soft">Lelaki: 41 | Perempuan: 35</p>
+      <div class="ring-item">
+        <article class="stat-card">
+          <svg class="sc-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+          <span class="sc-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+          <div id="stat-guru" class="counter sc-num" data-target="13">0</div>
+          <div class="sc-label">Guru</div>
+          <p class="sc-sub">Jumlah guru</p>
+        </article>
+      </div>
+      <div class="ring-item">
+        <article class="stat-card">
+          <svg class="sc-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+          <span class="sc-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
+          <div id="stat-staf" class="counter sc-num" data-target="2">0</div>
+          <div class="sc-label">Staf</div>
+          <p class="sc-sub">Jumlah staf</p>
+        </article>
+      </div>
+      <div class="ring-item">
+        <article class="stat-card">
+          <svg class="sc-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></svg>
+          <span class="sc-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></svg></span>
+          <div id="stat-kelas" class="counter sc-num" data-target="6">0</div>
+          <div class="sc-label">Kelas</div>
+          <div class="sc-bar" id="bar-kelas"><i class="a"></i><i class="b"></i></div>
+          <p class="sc-sub" id="stat-kelas-breakdown">Pra Sekolah: 1 | Tahun 1-6: 6</p>
+        </article>
+      </div>
     </div>
-    <div class="soft-card rounded-2xl p-5 border-b-4 relative overflow-hidden" style="border-bottom-color:#16A34A; background:linear-gradient(160deg,#ECFDF3 0%,#FFFFFF 55%);">
-      <div class="absolute top-4 right-4 w-16 h-10 pointer-events-none" style="background-image:radial-gradient(#16A34A2E 1.5px, transparent 1.5px);background-size:9px 9px;"></div>
-      <i data-lucide="graduation-cap" class="absolute -bottom-4 -right-4 w-24 h-24 pointer-events-none" style="color:#16A34A; opacity:0.09;"></i>
-      <div class="relative w-12 h-12 rounded-full flex items-center justify-center mb-3" style="background:#ECFDF3;">
-        <i data-lucide="graduation-cap" class="w-5 h-5" style="color:#16A34A;"></i>
-      </div>
-      <div id="stat-guru" class="relative counter font-display font-semibold text-4xl mb-1" style="color:#16A34A;" data-target="13">0</div>
-      <div class="relative text-base font-bold uppercase tracking-wider text-ink mb-2">Guru</div>
-    </div>
-    <div class="soft-card rounded-2xl p-5 border-b-4 relative overflow-hidden" style="border-bottom-color:#7C3AED; background:linear-gradient(160deg,#F3EEFE 0%,#FFFFFF 55%);">
-      <div class="absolute top-4 right-4 w-16 h-10 pointer-events-none" style="background-image:radial-gradient(#7C3AED2E 1.5px, transparent 1.5px);background-size:9px 9px;"></div>
-      <i data-lucide="briefcase" class="absolute -bottom-4 -right-4 w-24 h-24 pointer-events-none" style="color:#7C3AED; opacity:0.09;"></i>
-      <div class="relative w-12 h-12 rounded-full flex items-center justify-center mb-3" style="background:#F3EEFE;">
-        <i data-lucide="briefcase" class="w-5 h-5" style="color:#7C3AED;"></i>
-      </div>
-      <div id="stat-staf" class="relative counter font-display font-semibold text-4xl mb-1" style="color:#7C3AED;" data-target="2">0</div>
-      <div class="relative text-base font-bold uppercase tracking-wider text-ink mb-2">Staf</div>
-    </div>
-    <div class="soft-card rounded-2xl p-5 border-b-4 relative overflow-hidden" style="border-bottom-color:#EA7A1E; background:linear-gradient(160deg,#FEF3E8 0%,#FFFFFF 55%);">
-      <div class="absolute top-4 right-4 w-16 h-10 pointer-events-none" style="background-image:radial-gradient(#EA7A1E2E 1.5px, transparent 1.5px);background-size:9px 9px;"></div>
-      <i data-lucide="school" class="absolute -bottom-4 -right-4 w-24 h-24 pointer-events-none" style="color:#EA7A1E; opacity:0.09;"></i>
-      <div class="relative w-12 h-12 rounded-full flex items-center justify-center mb-3" style="background:#FEF3E8;">
-        <i data-lucide="school" class="w-5 h-5" style="color:#EA7A1E;"></i>
-      </div>
-      <div id="stat-kelas" class="relative counter font-display font-semibold text-4xl mb-1" style="color:#EA7A1E;" data-target="6">0</div>
-      <div class="relative text-base font-bold uppercase tracking-wider text-ink mb-2">Kelas</div>
-      <p id="stat-kelas-breakdown" class="relative text-sm text-ink-soft">Pra Sekolah: 1 | Tahun 1-6: 6</p>
+    <div class="ring-ctrl">
+      <button type="button" class="ring-nav" id="ring-prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="ring-dots" id="ring-dots" role="tablist" aria-label="Pilih statistik"></div>
+      <button type="button" class="ring-nav" id="ring-next" aria-label="Seterusnya"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
   </div>
 </section>
@@ -1018,6 +1067,65 @@ car.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){ e.preventDefault()
 /* ---------- mula: Guru Besar di tengah ---------- */
 requestAnimationFrame(()=>{ pergiKe(PUSAT,true); kemaskini(); setTimeout(()=>{ pergiKe(PUSAT,true); kemaskini(); },300); });
 
+})();
+</script>
+<script id="stat-ring-js">
+(function(){
+  const ring=document.getElementById('stat-ring'); if(!ring) return;
+  const items=[...ring.querySelectorAll('.ring-item')], n=items.length, STEP=360/n;
+  const orbit=ring.querySelector('.ring-orbit'), floor=ring.querySelector('.ring-floor');
+  const dotsEl=document.getElementById('ring-dots');
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NAMA=['Murid','Guru','Staf','Kelas']; const JEDA=3600;
+  let ang=0, goal=null, drag=false, lastX=0, hover=false, resume=performance.now()+1500, visible=true, prev=performance.now(), lastStep=performance.now(), aktif=-1;
+  const dots=items.map((_,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-label',NAMA[i]||('Kad '+(i+1))); b.addEventListener('click',()=>ke(i)); dotsEl.appendChild(b); return b; });
+  function depan(){ return ((Math.round(-ang/STEP)%n)+n)%n; }
+  function ke(i){ let cur=Math.round(-ang/STEP), d=((i-cur)%n+n)%n; if(d>n/2) d-=n; goal=ang-d*STEP; resume=performance.now()+JEDA+1500; }
+  let mula=false;
+  function hitung(el){ if(!el) return; const tg=+el.getAttribute('data-target')||0, t0=performance.now(); (function tick(now){ const k=Math.min(1,(now-t0)/900); el.textContent=Math.round(tg*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick); })(t0); }
+  function bar(id,pid){ const b=document.getElementById(id), p=document.getElementById(pid); if(!b||!p) return; const m=(p.textContent||'').match(/(\d+)\D+(\d+)/); if(!m) return; const x=+m[1], y=+m[2], t=(x+y)||1; b.children[0].style.width=(x/t*100)+'%'; b.children[1].style.width=(y/t*100)+'%'; }
+  function semuaBar(){ bar('bar-murid','stat-murid-breakdown'); bar('bar-kelas','stat-kelas-breakdown'); }
+  ['stat-murid-breakdown','stat-kelas-breakdown'].forEach(id=>{ const e=document.getElementById(id); if(e&&window.MutationObserver) new MutationObserver(semuaBar).observe(e,{childList:true,characterData:true,subtree:true}); });
+  setTimeout(semuaBar,400);
+  function lukis(){
+    const w=ring.clientWidth, mob=w<640, rx=Math.min(mob?w*0.4:w*0.34,380), ry=mob?36:46, top=mob?84:104;
+    items.forEach((el,i)=>{
+      const th=(ang+i*STEP)*Math.PI/180, s=Math.sin(th), c=Math.cos(th), d=(c+1)/2;
+      el.style.transform='translate(-50%,0) translate('+(s*rx).toFixed(1)+'px,'+(-(1-d)*ry*2).toFixed(1)+'px) scale('+(.68+.32*d).toFixed(3)+')';
+      el.style.opacity=(.35+.65*d).toFixed(3);
+      el.style.filter=d>.97?'none':'blur('+((1-d)*1.8).toFixed(2)+'px)';
+      el.style.zIndex=Math.round(d*100);
+      const was=el.classList.contains('front'), now=d>.96; el.classList.toggle('front',now);
+      if(now&&!was&&mula) hitung(el.querySelector('.counter'));
+    });
+    /* trek orbit & bayang lantai ikut ukuran semasa */
+    const oh=ry*2+(mob?150:170);
+    orbit.style.width=(rx*2+(mob?140:180))+'px'; orbit.style.height=(ry*2+60)+'px'; orbit.style.top=(top-ry*2+ (mob?64:76))+'px';
+    floor.style.width=(mob?210:260)+'px'; floor.style.height='34px'; floor.style.top=(top+(mob?228:238))+'px';
+    const a=depan(); if(a!==aktif){ aktif=a; dots.forEach((b,i)=>b.setAttribute('aria-selected',i===a?'true':'false')); }
+  }
+  function frame(t){
+    const dt=Math.min(.05,(t-prev)/1000); prev=t;
+    if(visible){
+      if(goal!==null){ ang+=(goal-ang)*Math.min(1,dt*7); if(Math.abs(goal-ang)<.2){ ang=goal; goal=null; lastStep=t; } }
+      else if(!drag && !reduce && !hover && t>resume && t-lastStep>JEDA){ goal=ang-STEP; }
+      lukis();
+    }
+    requestAnimationFrame(frame);
+  }
+  ring.addEventListener('pointerdown',e=>{ drag=true; goal=null; lastX=e.clientX; ring.classList.add('drag'); try{ring.setPointerCapture(e.pointerId);}catch(_){} });
+  ring.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') hover=true; if(!drag) return; ang+=(e.clientX-lastX)*.32; lastX=e.clientX; });
+  ['pointerup','pointercancel'].forEach(ev=>ring.addEventListener(ev,()=>{ if(!drag) return; drag=false; ring.classList.remove('drag'); goal=Math.round(ang/STEP)*STEP; resume=performance.now()+JEDA; }));
+  ring.addEventListener('pointerleave',()=>{ hover=false; });
+  ring.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hover=true; });
+  function langkah(a){ goal=Math.round((ang+a*STEP)/STEP)*STEP; resume=performance.now()+JEDA+1500; }
+  document.getElementById('ring-prev').addEventListener('click',()=>langkah(1));
+  document.getElementById('ring-next').addEventListener('click',()=>langkah(-1));
+  ring.setAttribute('tabindex','0');
+  ring.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') langkah(1); if(e.key==='ArrowRight') langkah(-1); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(es=>{ visible=es[0].isIntersecting; prev=performance.now(); },{threshold:0}).observe(ring); }
+  window.addEventListener('resize',lukis);
+  lukis(); mula=true; requestAnimationFrame(frame);
 })();
 </script>
 </body>
