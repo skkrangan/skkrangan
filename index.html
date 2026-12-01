@@ -73,8 +73,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap"></noscript>
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
@@ -84,37 +84,40 @@
 .moto-line{display:inline-block;font-family:'Dancing Script',cursive;font-weight:600;letter-spacing:.025em;line-height:1.3;padding:.12em .3em .26em .25em}
 .moto-line .moto-caps{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:.72em;letter-spacing:.06em;white-space:nowrap}
 </style>
-<style id="profil-css">
-#profil-ringkasan .pf-card{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:26px 28px 28px;border-radius:24px;border-top:5px solid #C08A3E;color:#0F2440;
-  background:linear-gradient(160deg,#FFFFFF 0%,#FBF3E4 100%);box-shadow:0 10px 28px rgba(15,36,64,.10);transition:transform .35s,box-shadow .35s}
-#profil-ringkasan .pf-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(15,36,64,.18)}
-#profil-ringkasan .pf-ghost{position:absolute;right:-18px;bottom:-22px;width:170px;height:170px;color:#1B3A6B;opacity:.06;pointer-events:none}
-#profil-ringkasan .pf-quote{position:absolute;top:6px;right:22px;font-family:'Fraunces',serif;font-weight:700;font-size:96px;line-height:1;color:#C08A3E;opacity:.28;pointer-events:none}
-#profil-ringkasan .pf-ico{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:999px;color:#E3BE80;background:linear-gradient(160deg,#1B3A6B,#0F2440);box-shadow:0 6px 14px rgba(15,36,64,.28),inset 0 0 0 2px rgba(227,190,128,.55)}
-#profil-ringkasan .pf-ico svg{width:26px;height:26px}
-#profil-ringkasan .pf-h{position:relative;margin-top:14px;font-family:'Fraunces',serif;font-weight:700;font-size:28px;line-height:1.1;color:#1B3A6B;display:flex;align-items:center;gap:14px}
-#profil-ringkasan .pf-h::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#C08A3E,rgba(192,138,62,0))}
-#profil-ringkasan .pf-text{position:relative;margin-top:14px;font-size:18px;line-height:1.7;color:#3D4A5C}
-#profil-ringkasan .pf-dark{background:radial-gradient(ellipse 80% 70% at 85% 0%,rgba(192,138,62,.28),transparent 65%),linear-gradient(160deg,#1B3A6B 0%,#0F2440 100%);color:#fff;box-shadow:0 14px 32px rgba(15,36,64,.35)}
-#profil-ringkasan .pf-dark .pf-ghost{color:#E3BE80;opacity:.10}
-#profil-ringkasan .pf-dark .pf-ico{color:#0F2440;background:linear-gradient(160deg,#E3BE80,#C08A3E);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.45)}
-#profil-ringkasan .pf-dark .pf-h{color:#fff}
-#profil-ringkasan .pf-dark .pf-h::after{background:linear-gradient(90deg,#E3BE80,rgba(227,190,128,0))}
-#profil-ringkasan .pf-dark .pf-text{color:#EAF0FA;font-family:'Fraunces',serif;font-style:italic;font-size:22px;line-height:1.5}
-#profil-ringkasan .pf-dark .pf-quote{color:#E3BE80;opacity:.35}
-#profil-ringkasan .pf-dl{position:relative;margin-top:12px}
-#profil-ringkasan .pf-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(192,138,62,.45)}
-#profil-ringkasan .pf-row:last-child{border-bottom:0}
-#profil-ringkasan .pf-rico{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:999px;color:#E3BE80;background:#1B3A6B}
-#profil-ringkasan .pf-rico svg{width:16px;height:16px}
-#profil-ringkasan .pf-row dt{flex:none;width:118px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9A6A22}
-#profil-ringkasan .pf-row dd{flex:1;min-width:0;font-size:16.5px;font-weight:600;line-height:1.4;color:#16202E;overflow-wrap:anywhere}
-@media(max-width:640px){#profil-ringkasan .pf-card{padding:22px 20px 24px}#profil-ringkasan .pf-h{font-size:25px}#profil-ringkasan .pf-text{font-size:16.5px}#profil-ringkasan .pf-dark .pf-text{font-size:19px}#profil-ringkasan .pf-row dt{width:72px;font-size:11.5px}#profil-ringkasan .pf-row dd{font-size:15px}}
+<style id="vm-css">
+/* Visi, Misi & Moto - warna tetap navy-emas (TIDAK ikut tema carousel pentadbir) */
+.vm{--vm-navy:#1B3A6B;--vm-deep:#0F2440;--vm-gold:#C08A3E;--vm-gold-lt:#E3BE80;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:linear-gradient(180deg,#fff 0,#FBF8F1 100%);padding-bottom:64px}
+.vm-banner{position:relative;overflow:hidden;width:100%;text-align:center;padding:56px 24px 60px;
+  background:radial-gradient(ellipse 70% 90% at 50% -10%,rgba(192,138,62,.22),transparent 62%),linear-gradient(165deg,#0F2440 0%,#1B3A6B 55%,#0F2440 100%);border-bottom:3px solid var(--vm-gold)}
+.vm-quote{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:260px;line-height:1;color:var(--vm-gold);opacity:.16;pointer-events:none;user-select:none}
+.vm-flag{position:relative;display:inline-grid;place-items:center;width:64px;height:64px;border-radius:999px;color:var(--vm-deep);background:linear-gradient(160deg,#EBC98C,#C08A3E);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.4)}
+.vm-flag svg{width:30px;height:30px}
+.vm-moto{position:relative;max-width:900px;margin:22px auto 0;font-family:'Playfair Display','Cormorant Garamond',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:clamp(27px,7.2vw,52px);line-height:1.28;letter-spacing:-.005em;color:#fff;text-wrap:balance}
+.vm-cards{display:grid;grid-template-columns:1fr;gap:22px;max-width:1080px;margin:-26px auto 0;padding:0 20px;position:relative}
+@media(min-width:820px){.vm-cards{grid-template-columns:1fr 1fr;gap:28px;margin-top:-34px;padding:0 32px}}
+.vm-card{position:relative;overflow:hidden;padding:28px 26px 32px;border-radius:24px;border-top:3px solid var(--vm-gold);color:var(--vm-deep);
+  background:linear-gradient(160deg,#FFFDF8 0%,#FAF2E2 100%);box-shadow:0 14px 34px rgba(15,36,64,.13),0 2px 6px rgba(15,36,64,.06)}
+.vm-ghost{position:absolute;right:-26px;bottom:-30px;width:190px;height:190px;color:var(--vm-navy);opacity:.055;pointer-events:none;z-index:0}
+.vm-ico{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:999px;color:var(--vm-gold-lt);background:linear-gradient(160deg,var(--vm-navy),var(--vm-deep));box-shadow:0 8px 18px rgba(15,36,64,.28),inset 0 0 0 2px var(--vm-gold)}
+.vm-ico svg{width:27px;height:27px}
+.vm-h{position:relative;z-index:1;margin-top:16px;display:flex;align-items:center;gap:16px;font-family:'Fraunces',serif;font-weight:700;font-size:30px;line-height:1.1;color:var(--vm-navy)}
+.vm-h::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--vm-gold),rgba(192,138,62,0))}
+.vm-text{position:relative;z-index:1;margin-top:14px;font-size:17.5px;line-height:1.78;color:#2B3647;text-wrap:pretty}
+@media(min-width:820px){.vm-text{font-size:19px;line-height:1.75}.vm-banner{padding:72px 32px 76px}.vm-flag{width:72px;height:72px}.vm-flag svg{width:34px;height:34px}}
+/* animasi muncul perlahan - hanya opacity/transform (ringan untuk telefon) */
+.vm-reveal.vm-pre{opacity:0;transform:translateY(18px)}
+.vm-reveal{transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.vm-reveal{transition:none}.vm-reveal.vm-pre{opacity:1;transform:none}}
+/* footer: maklumat asas sekolah */
+.ft-brand{display:flex;align-items:center;gap:16px}
+.ft-brand img{width:64px;height:auto;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.ft-mail{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:rgba(255,255,255,.85);text-decoration:underline;text-decoration-color:rgba(227,190,128,.6);text-underline-offset:4px;overflow-wrap:anywhere}
+.ft-mail:hover{color:#E3BE80}
 </style>
 <style id="stat-ring-css">
 .stat-band{position:relative;overflow:hidden;padding:54px 0 46px;margin:0 0 56px;color:#fff;border-bottom:4px solid #C08A3E;
-  background:radial-gradient(ellipse 70% 60% at 50% 38%,rgba(192,138,62,.20),transparent 70%),linear-gradient(180deg,#1B3A6B 0%,#0F2440 100%)}
-.stat-band::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(192,138,62,.16),transparent 70%),linear-gradient(180deg,rgba(27,58,107,.58) 0%,rgba(15,36,64,.84) 100%),url('sekolah-1.jpg') center 45%/cover no-repeat,linear-gradient(180deg,#1B3A6B 0%,#0F2440 100%)}
+.stat-band::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.25;
   background:radial-gradient(circle at 10% 24%,rgba(192,138,62,.25) 0 5%,transparent 5.4%),radial-gradient(circle at 92% 70%,rgba(255,255,255,.08) 0 9%,transparent 9.4%),radial-gradient(circle at 80% 16%,rgba(192,138,62,.16) 0 6%,transparent 6.4%)}
 .stat-head{position:relative;text-align:center;padding:0 20px 8px}
 .stat-head small{display:block;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E3BE80}
@@ -433,40 +436,34 @@
     </div>
   </div>
 
-  <div id="profil-ringkasan" class="grid sm:grid-cols-2 gap-6 reveal-stagger">
-    <div class="pf-card ">
-      <svg class="pf-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="pf-quote" aria-hidden="true">&ldquo;</span>
-      <span class="pf-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
-      <h3 class="pf-h">Visi</h3>
-      <p id="profil-visi" class="pf-text">"Memartabatkan Pendidikan Menjulang Kejayaan Ke Arah Kemenjadian Murid"</p>
-    </div>
-    <div class="pf-card ">
-      <svg class="pf-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span class="pf-quote" aria-hidden="true">&ldquo;</span>
-      <span class="pf-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-      <h3 class="pf-h">Misi</h3>
-      <p id="profil-misi" class="pf-text">"SK Krangan Cemerlang Dalam Pendidikan Menggilap Potensi Individu Memperkasakan Modal Insan Memantapkan Pengurusan"</p>
-    </div>
-    <div class="pf-card pf-dark">
-      <svg class="pf-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg><span class="pf-quote" aria-hidden="true">&ldquo;</span>
-      <span class="pf-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></span>
-      <h3 class="pf-h">Moto Sekolah</h3>
-      <p id="profil-moto" class="pf-text">"Moving Together Fly High, KRANGAN EXCELLENT!"</p>
-    </div>
-    <div class="pf-card">
-      <svg class="pf-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-      <span class="pf-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
-      <h3 class="pf-h">Maklumat Asas</h3>
-      <dl class="pf-dl">
-        <div class="pf-row"><span class="pf-rico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><dt>Nama</dt><dd id="profil-nama">Sekolah Kebangsaan Krangan</dd></div>
-        <div class="pf-row"><span class="pf-rico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span><dt>Kod Sekolah</dt><dd id="profil-kod">YBB8240</dd></div>
-        <div class="pf-row"><span class="pf-rico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><dt>Alamat</dt><dd id="profil-alamat">Jalan Krangan-Balai Ringin, 94700 Serian, Sarawak</dd></div>
-        <div class="pf-row"><span class="pf-rico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><dt>Emel</dt><dd id="profil-emel">ybb8240@moe.edu.my</dd></div>
-      </dl>
-    </div>
-  </div>
+  </section>
 
+<!-- ============ VISI, MISI & MOTO ============ -->
+<section id="visi-misi" class="vm" aria-label="Visi, Misi dan Moto SK Krangan">
+  <div class="vm-banner vm-reveal">
+    <span class="vm-quote" aria-hidden="true">&ldquo;</span>
+    <span class="vm-flag"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></span>
+    <p id="profil-moto" class="vm-moto">Moving Together Fly High, KRANGAN EXCELLENT!</p>
+  </div>
+  <div class="vm-cards">
+    <article class="vm-card vm-reveal">
+      <svg class="vm-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>
+      <span class="vm-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
+      <h3 class="vm-h">Visi</h3>
+      <p id="profil-visi" class="vm-text">Memartabatkan Pendidikan Menjulang Kejayaan Ke Arah Kemenjadian Murid</p>
+    </article>
+    <article class="vm-card vm-reveal" style="--d:.12s">
+      <svg class="vm-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      <span class="vm-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+      <h3 class="vm-h">Misi</h3>
+      <p id="profil-misi" class="vm-text">SK Krangan Cemerlang Dalam Pendidikan Menggilap Potensi Individu Memperkasakan Modal Insan Memantapkan Pengurusan</p>
+    </article>
+  </div>
+</section>
+
+<section class="max-w-[1400px] mx-auto px-5 sm:px-8 pb-24">
   <!-- Carta Organisasi - kini sebahagian daripada Profil Sekolah -->
-  <div class="mt-16 pt-16 border-t border-line" id="carta">
+  <div class="pt-4" id="carta">
     <div class="text-center max-w-xl mx-auto mb-12 reveal">
       <span class="text-sm font-bold uppercase tracking-widest text-gold">Kepimpinan</span>
       <h3 class="font-display font-semibold text-3xl sm:text-4xl text-ink mt-2">Carta Organisasi</h3>
@@ -537,9 +534,14 @@
 <footer class="bg-navy-deep pt-16 pb-10">
   <div class="max-w-[1400px] mx-auto px-5 sm:px-8 grid md:grid-cols-3 gap-10 mb-12 reveal-stagger">
     <div>
-      <p class="font-display font-semibold text-white text-2xl mb-3">SK Krangan</p>
-      <p class="text-base text-white/60 leading-relaxed">Jalan Krangan-Balai Ringin, 94700 Serian, Sarawak.</p>
-      <p class="text-base text-white/60 mt-2">Kod Sekolah: YBB8240</p>
+      <div class="ft-brand">
+        <img src="logo.png" alt="Logo Sekolah Kebangsaan Krangan" loading="lazy">
+        <div>
+          <p id="profil-nama" class="font-display font-semibold text-white text-xl leading-snug">Sekolah Kebangsaan Krangan</p>
+          <p class="text-base text-white/60 mt-1">Kod Sekolah: <span id="profil-kod">YBB8240</span></p>
+        </div>
+      </div>
+      <p class="text-base text-white/60 leading-relaxed mt-4 flex gap-2"><span class="mt-1 text-gold shrink-0" style="width:16px;height:16px"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><span id="profil-alamat">Jalan Krangan-Balai Ringin, 94700 Serian, Sarawak</span></p>
       <div class="flex gap-3 mt-5">
         <a href="https://www.facebook.com/profile.php?id=61578234767177" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20" title="Facebook SK Krangan">
           <svg viewBox="0 0 24 24" class="w-4 h-4 text-white" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
@@ -548,7 +550,7 @@
     </div>
     <div>
       <p class="font-bold text-white text-base uppercase tracking-wider mb-3">Hubungi</p>
-      <p class="text-base text-white/60 flex items-center gap-2 mb-2"><i data-lucide="mail" class="w-4 h-4"></i> ybb8240@moe.edu.my</p>
+      <a id="profil-emel" class="ft-mail" href="mailto:ybb8240@moe.edu.my">ybb8240@moe.edu.my</a>
       <p class="font-bold text-white text-base uppercase tracking-wider mb-3 mt-5">Waktu Operasi</p>
       <p class="text-base text-white/60 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4"></i> 7.00 pagi &ndash; 3.00 petang, setiap hari</p>
     </div>
@@ -1136,6 +1138,28 @@ requestAnimationFrame(()=>{ pergiKe(PUSAT,true); kemaskini(); setTimeout(()=>{ p
       .observe(document.documentElement,{childList:true,characterData:true,subtree:true});
   }
   fix(document.body);
+})();
+</script>
+<script id="vm-js">
+(function(){
+  /* kad muncul perlahan bila discroll sampai (tanpa JS = terus kelihatan) */
+  var els=[].slice.call(document.querySelectorAll('.vm-reveal'));
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove('vm-pre'); io.unobserve(e.target); } }); },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){ el.classList.add('vm-pre'); io.observe(el); });
+  }
+  /* emel dalam footer: pautan mailto sentiasa ikut teks (termasuk bila dikemas kini dari CMS) */
+  var em=document.getElementById('profil-emel');
+  function segerak(){ if(!em) return; var t=(em.textContent||'').trim(); if(t && em.getAttribute('href')!=='mailto:'+t) em.setAttribute('href','mailto:'+t); }
+  if(em){ segerak(); if(window.MutationObserver) new MutationObserver(segerak).observe(em,{childList:true,characterData:true,subtree:true}); }
+  /* buang tanda petik di hujung teks Visi/Misi/Moto yang dimuat dari CMS (hiasan petikan sudah ada pada reka bentuk) */
+  var Q=/^["'\u201C\u201D\u2018\u2019\s]+|["'\u201C\u201D\u2018\u2019\s]+$/g;
+  ['profil-visi','profil-misi','profil-moto'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    function bersih(){ var t=el.textContent, v=t.replace(Q,''); if(v!==t) el.textContent=v; }
+    bersih(); if(window.MutationObserver) new MutationObserver(bersih).observe(el,{childList:true,characterData:true,subtree:true});
+  });
 })();
 </script>
 </body>
