@@ -6025,15 +6025,32 @@ function updatePreview() {
         // jadi hasil eksport TEPAT sama macam previu (termasuk clip-path bentuk
         // "bumbung" 2026, fon) untuk bahagian lain kad.
         if (typeof htmlToImage !== 'undefined') {
-          try {
-            const canvas = await htmlToImage.toCanvas(card, {
-              pixelRatio: 2,
-              backgroundColor: '#ffffff',
-              cacheBust: true
-            });
-            if (canvas && canvas.width > 0) canvasAsal = canvas;
-          } catch (error) {
-            console.warn('html-to-image gagal, cuba fallback html2canvas:', error);
+          // PEMBETULAN "eksport kali pertama rata, kali kedua cantik": panggilan PERTAMA
+          // html-to-image sering gagal/siap sebelum imej & fon tertanam (cache kosong),
+          // lalu kod jatuh ke html2canvas yang tak sokong clip-path/gradient (reka bentuk
+          // jadi rata). Kali kedua cache dah panas, jadi berjaya. Penyelesaian:
+          //  1) pemanasan (render buang) supaya imej/fon masuk cache dahulu;
+          //  2) cuba semula sehingga 3 kali SEBELUM jatuh ke html2canvas;
+          //  3) cacheBust dimatikan (ia menambah ?parameter pada URL imej & boleh gagal CORS).
+          const _tunggu = ms => new Promise(r => setTimeout(r, ms));
+          const _imgSiap = () => Promise.all(Array.from(card.querySelectorAll('img')).map(im =>
+            (im.complete && im.naturalWidth > 0) ? Promise.resolve() :
+            new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); setTimeout(r, 4000); })));
+          try { await _imgSiap(); } catch (e) {}
+          try { await htmlToImage.getFontEmbedCSS(card); } catch (e) {}
+          try { await htmlToImage.toCanvas(card, { pixelRatio: 1, backgroundColor: '#ffffff', cacheBust: false }); } catch (e) {}
+          for (let cuba = 1; cuba <= 3 && !canvasAsal; cuba++) {
+            try {
+              await _tunggu(cuba === 1 ? 150 : 400);
+              const canvas = await htmlToImage.toCanvas(card, {
+                pixelRatio: 2,
+                backgroundColor: '#ffffff',
+                cacheBust: false
+              });
+              if (canvas && canvas.width > 0) canvasAsal = canvas;
+            } catch (error) {
+              console.warn('html-to-image gagal (percubaan ' + cuba + '), cuba lagi:', error);
+            }
           }
         }
 
