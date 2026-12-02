@@ -872,6 +872,19 @@
 @media(max-width:1023px){.up-rgrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:819px){.up-sub{margin-bottom:44px}.up-sub-in{padding:32px 24px;flex-direction:column;align-items:flex-start;gap:22px;border-radius:24px}.up-sub-chip{width:104px;height:104px;flex-direction:row;gap:8px;width:auto;height:auto;border-radius:999px;padding:12px 22px}.up-sub-chip b{font-size:28px}.up-sub-chip span{margin:0;padding:0;text-align:left}.up-sub .up-spark.a{right:24px;top:20px}.up-rgrid{grid-template-columns:repeat(2,1fr);gap:16px}.up-mrow{flex-wrap:wrap;padding:18px}.up-mrow .up-d{margin-left:0;order:3}.up-mrow .up-go{margin-left:auto}.up-mtx{flex:1 1 60%}}
 </style>
+<style id="up-full-css">
+/* ===== Halaman unit: lebar penuh kiri-kanan (jalur latar sampai hujung skrin; kandungan sejajar di tengah) ===== */
+.unit-wrap{width:100%;padding:0 0 32px}
+.unit-wrap > .unit-page-tab-content:not(:has(> .up)){max-width:1400px;margin:0 auto;padding:32px clamp(20px,2.4vw,32px) 0}
+.up{--pad:max(clamp(20px,4.2vw,72px),calc((100% - 1480px) / 2));width:100%}
+.up > *:not(.up-hero):not(.up-sub):not(.up-dark){margin-left:var(--pad);margin-right:var(--pad)}
+.up > :first-child:not(.up-hero):not(.up-sub){margin-top:32px}
+.up > .og{margin-left:auto !important;margin-right:auto !important;max-width:min(1040px,calc(100% - 2 * var(--pad)))}
+.up .up-hero::before,.up .up-sub::before{display:none}
+.up .up-hero-in,.up .up-sub-in,.up .up-dark{border-radius:0;padding-left:var(--pad);padding-right:var(--pad)}
+.up .up-sub{margin-bottom:44px}
+@media(max-width:819px){.up{--pad:20px}.up .up-hero-in{padding-left:22px;padding-right:22px}}
+</style>
 <!-- Laman Penuh Unit -->
 <div id="section-unit-detail" class="hidden fixed inset-0 z-50 bg-white overflow-y-auto">
 
@@ -903,7 +916,7 @@
 
   <div id="unit-hero-banner"></div>
 
-  <div class="max-w-[1400px] mx-auto px-5 sm:px-8 py-8">
+  <div class="unit-wrap">
     <div id="unit-tab-content" class="unit-page-tab-content"></div>
     <div id="unit-tab-carta" class="unit-page-tab-content hidden"></div>
     <div id="unit-tab-minit" class="unit-page-tab-content hidden"></div>
