@@ -468,6 +468,7 @@
     <div class="text-center max-w-xl mx-auto mb-12 reveal">
       <span class="text-sm font-bold uppercase tracking-widest text-gold">Kepimpinan</span>
       <h3 class="font-display font-semibold text-3xl sm:text-4xl text-ink mt-2">Carta Organisasi</h3>
+      <p class="text-ink-soft text-base sm:text-lg mt-3">Kenali pimpinan, guru dan kakitangan SK Krangan.</p>
     </div>
     <div class="reveal" id="org-grid"></div>
   </div>
@@ -485,12 +486,118 @@
 </section>
 
 <!-- Modal profil staf -->
-<div id="org-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
-  <div class="bg-white rounded-3xl max-w-md w-full p-10 text-center relative shadow-2xl">
-    <button onclick="closeOrgModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full hover:bg-mist flex items-center justify-center"><i data-lucide="x" class="w-5 h-5 text-ink-soft"></i></button>
-    <div id="org-modal-avatar" class="w-36 h-36 rounded-full bg-navy-50 mx-auto mb-6 flex items-center justify-center overflow-hidden"><i data-lucide="user" class="w-14 h-14 text-navy"></i></div>
-    <h3 id="org-modal-name" class="font-display font-semibold text-3xl text-ink mb-2">Nama</h3>
-    <p id="org-modal-role" class="text-gold text-lg font-bold mb-4">Jawatan</p>
+<style id="org-css">
+/* ===== Carta Organisasi (gaya premium) - warna tetap navy & emas ===== */
+.og{--n:#1B3A6B;--nd:#0F2440;--g:#C08A3E;--gd:#A9732A;--ink:#16202E;--gap:16px;max-width:1040px;margin:0 auto;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.og-tools{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto 44px}
+.og-search{position:relative;display:flex;align-items:center;width:100%;max-width:420px;height:48px;padding:0 14px 0 44px;border-radius:999px;background:#F5F5F7;border:1px solid transparent;transition:background .25s,box-shadow .25s,border-color .25s}
+.og-search:focus-within{background:#fff;border-color:rgba(27,58,107,.25);box-shadow:0 0 0 4px rgba(27,58,107,.08),0 6px 20px -8px rgba(15,36,64,.25)}
+.og-search svg.og-i{position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;color:#86868B;pointer-events:none}
+.og-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);-webkit-appearance:none;appearance:none}
+.og-search input::placeholder{color:#86868B}
+.og-search input::-webkit-search-cancel-button{display:none}
+.og-clear{display:none;width:22px;height:22px;border:0;border-radius:50%;background:#C7C7CC;color:#fff;cursor:pointer;place-items:center;padding:0;flex:none}
+.og-clear.on{display:grid}.og-clear svg{width:12px;height:12px}
+.og-seg{position:relative;display:inline-flex;padding:4px;border-radius:999px;background:#F5F5F7;max-width:100%}
+.og-seg button{position:relative;z-index:1;border:0;background:transparent;padding:9px 18px;border-radius:999px;font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:#6E6E73;cursor:pointer;white-space:nowrap;transition:color .25s}
+.og-seg button.on{color:var(--nd)}
+.og-seg-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 4px 14px -6px rgba(15,36,64,.25);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+.og-count{margin:0;font-size:13px;color:#86868B;letter-spacing:.01em;min-height:18px}
+/* sambungan */
+.og-stem{position:relative;width:1px;height:40px;margin:0 auto;background:linear-gradient(rgba(192,138,62,.15),rgba(192,138,62,.6));transform-origin:top}
+.og-stem::after{content:"";position:absolute;left:-3px;bottom:-3px;width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(192,138,62,.16)}
+.og-bracket{display:none;position:relative;grid-template-columns:repeat(var(--n),1fr);column-gap:var(--gap);height:36px;margin:0 auto;max-width:calc(var(--n) * 270px + (var(--n) - 1) * var(--gap))}
+.og-h{position:absolute;top:0;left:calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) / 2);right:calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) / 2);height:1px;background:rgba(192,138,62,.6);transform-origin:center}
+.og-s{justify-self:center;width:1px;height:100%;background:linear-gradient(rgba(192,138,62,.6),rgba(192,138,62,.2));transform-origin:top}
+.og-eyebrow{display:flex;align-items:center;gap:16px;margin:0 auto 28px;max-width:520px;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#86868B}
+.og-eyebrow::before,.og-eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#D2D2D7)}
+.og-eyebrow::after{background:linear-gradient(270deg,transparent,#D2D2D7)}
+.og-t1{display:flex;justify-content:center}
+.og-t1 .oc{width:min(340px,100%)}
+.og-t2{display:grid;grid-template-columns:1fr;gap:var(--gap);max-width:360px;margin:0 auto}
+.og-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);--c:2}
+.og-grid>.oc{flex:0 0 calc((100% - (var(--c) - 1) * var(--gap)) / var(--c));min-width:0}
+.og-empty{text-align:center;color:#6E6E73;font-size:17px;padding:40px 0}
+/* kad */
+.oc{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:26px 14px 22px;border-radius:24px;background:#fff;border:1px solid rgba(15,36,64,.07);box-shadow:0 1px 2px rgba(15,36,64,.04),0 10px 28px -16px rgba(15,36,64,.18);cursor:pointer;font:inherit;color:inherit;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.oc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(192,138,62,.16),transparent 62%);opacity:0;transition:opacity .4s}
+.oc:hover{transform:translateY(-6px);border-color:rgba(192,138,62,.35);box-shadow:0 2px 4px rgba(15,36,64,.04),0 26px 48px -20px rgba(15,36,64,.32)}
+.oc:hover::before{opacity:1}
+.oc:active{transform:scale(.975);transition-duration:.15s}
+.oc:focus-visible{outline:3px solid rgba(192,138,62,.65);outline-offset:3px}
+.oc-ph{position:relative;display:grid;place-items:center;flex:none;width:92px;height:92px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#26508F,#0F2440);box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(15,36,64,.1),0 10px 22px -10px rgba(15,36,64,.45)}
+.oc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.oc:hover .oc-ph img{transform:scale(1.07)}
+.oc-ini{font:600 28px 'Fraunces',Georgia,serif;color:#E3BE80;letter-spacing:.02em}
+.oc-name{font:600 18px/1.28 'Fraunces',Georgia,serif;color:var(--ink);letter-spacing:-.005em;text-wrap:balance}
+.oc-role{font-size:14.5px;line-height:1.4;font-weight:600;color:var(--gd);text-wrap:balance}
+.oc-lg{padding:34px 20px 28px;gap:16px;background:linear-gradient(180deg,#fff 0%,#FBF6EC 100%);border-color:rgba(192,138,62,.3)}
+.oc-lg .oc-ph{width:128px;height:128px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--g),0 18px 34px -14px rgba(15,36,64,.5)}
+.oc-lg .oc-ini{font-size:40px}
+.oc-lg .oc-name{font-size:24px}
+.oc-lg .oc-role{font-size:15.5px}
+/* animasi masuk */
+.og-js .oc:not(.in){opacity:0}
+.og-js .og-stem:not(.in){transform:scaleY(0)}
+.og-js .og-s:not(.in){transform:scaleY(0)}
+.og-js .og-h:not(.in){transform:scaleX(0)}
+.og-js .og-eyebrow:not(.in){opacity:0}
+.oc.in{animation:ocIn .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0ms)}
+.og-stem,.og-s,.og-h,.og-eyebrow{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .8s}
+@keyframes ocIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@media(min-width:640px){
+  .og-bracket{display:grid}
+  .og-stem.og-first{height:28px}
+  .og-t2{grid-template-columns:repeat(var(--n),1fr);max-width:calc(var(--n) * 270px + (var(--n) - 1) * var(--gap))}
+  .og-grid{--c:3}
+  .oc{padding:28px 16px 24px}
+  .oc-ph{width:100px;height:100px}
+}
+@media(min-width:1024px){.og-grid{--c:4}}
+@media(max-width:639px){.og-grid{--gap:12px}.og-tools{margin-bottom:34px}.oc{padding:22px 10px 18px;gap:12px;border-radius:22px}.oc-ph{width:76px;height:76px}.oc-ini{font-size:24px}.oc-name{font-size:16px}.oc-role{font-size:13px}.og-seg button{padding:9px 13px;font-size:13.5px}.og-t2 .oc{flex-direction:row;text-align:left;padding:16px 18px;gap:16px}.og-t2 .oc-tx{align-items:flex-start}.og-t2 .oc-ph{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){.oc,.oc-ph img,.og-stem,.og-s,.og-h,.og-seg-pill{transition:none}.oc.in{animation:none}.og-js .oc:not(.in),.og-js .og-eyebrow:not(.in){opacity:1}.og-js .og-stem:not(.in),.og-js .og-s:not(.in),.og-js .og-h:not(.in){transform:none}}
+/* ===== Modal profil ===== */
+.om{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,36,64,.42);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.om.open{display:flex;animation:omFade .3s ease both}
+.om-sheet{position:relative;width:100%;max-width:420px;padding:44px 32px 26px;border-radius:32px;background:rgba(255,255,255,.96);box-shadow:0 40px 90px -30px rgba(8,20,40,.6),0 0 0 1px rgba(255,255,255,.4) inset;text-align:center;animation:omPop .5s cubic-bezier(.2,.8,.2,1) both;touch-action:pan-y}
+.om-x{position:absolute;top:16px;right:16px;width:34px;height:34px;border:0;border-radius:50%;background:#F5F5F7;color:#6E6E73;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.om-x:hover{background:#E8E8ED;transform:scale(1.06)}.om-x svg{width:16px;height:16px}
+.om-body{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.om-body.sw-l{animation:omL .4s cubic-bezier(.2,.8,.2,1) both}.om-body.sw-r{animation:omR .4s cubic-bezier(.2,.8,.2,1) both}
+.om-ph{position:relative;display:grid;place-items:center;width:168px;height:168px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#26508F,#0F2440);box-shadow:0 0 0 5px #fff,0 0 0 7px #C08A3E,0 26px 44px -18px rgba(15,36,64,.55);margin-bottom:26px}
+.om-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.om-ini{font:600 54px 'Fraunces',Georgia,serif;color:#E3BE80}
+.om-chip{display:inline-block;padding:5px 14px;border-radius:999px;background:#F3E7D3;color:#8A5A1C;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+#org-modal-name{margin:0 0 8px;font:600 28px/1.2 'Fraunces',Georgia,serif;color:#16202E;text-wrap:balance}
+#org-modal-role{margin:0;font-size:17px;line-height:1.45;font-weight:600;color:#A9732A;text-wrap:balance}
+.om-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px;padding-top:20px;border-top:1px solid #EEF0F4}
+.om-nav button{width:42px;height:42px;border:0;border-radius:50%;background:#F5F5F7;color:#1B3A6B;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.om-nav button:hover{background:#E8E8ED;transform:scale(1.07)}.om-nav button:active{transform:scale(.94)}.om-nav svg{width:18px;height:18px}
+.om-nav span{min-width:64px;font-size:14px;font-weight:600;color:#86868B;font-variant-numeric:tabular-nums}
+.om-nav.one{display:none}
+.om button:focus-visible{outline:3px solid rgba(192,138,62,.7);outline-offset:2px}
+@keyframes omFade{from{opacity:0}to{opacity:1}}
+@keyframes omPop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes omL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes omR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@media(max-width:639px){.om{align-items:flex-end;padding:0}.om-sheet{max-width:none;border-radius:30px 30px 0 0;padding:40px 24px calc(22px + env(safe-area-inset-bottom));animation:omUp .5s cubic-bezier(.2,.8,.2,1) both}.om-ph{width:148px;height:148px}.om-body{min-height:270px}@keyframes omUp{from{transform:translateY(100%)}to{transform:none}}}
+@media(prefers-reduced-motion:reduce){.om.open,.om-sheet,.om-body.sw-l,.om-body.sw-r{animation:none}}
+</style>
+<style>.oc{--ink:#16202E;--g:#C08A3E;--gd:#A9732A;--nd:#0F2440;width:100%}.oc-tx{display:flex;flex-direction:column;align-items:inherit;gap:5px;min-width:0}.og-stem+.og-eyebrow{margin-top:26px}</style>
+<div id="org-modal" class="om" role="dialog" aria-modal="true" aria-labelledby="org-modal-name" onclick="if(event.target===this)closeOrgModal()">
+  <div class="om-sheet" id="om-sheet">
+    <button type="button" class="om-x" onclick="closeOrgModal()" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="om-body" id="om-body">
+      <div id="org-modal-avatar" class="om-ph"></div>
+      <span id="om-chip" class="om-chip"></span>
+      <h3 id="org-modal-name">Nama</h3>
+      <p id="org-modal-role">Jawatan</p>
+    </div>
+    <div class="om-nav" id="om-nav">
+      <button type="button" onclick="omStep(-1,event)" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <span id="om-count">1 / 1</span>
+      <button type="button" onclick="omStep(1,event)" aria-label="Seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
   </div>
 </div>
 
@@ -514,10 +621,23 @@
     <span class="text-sm font-bold uppercase tracking-widest text-gold">Kenangan</span>
     <h2 class="font-display font-semibold text-4xl sm:text-5xl text-ink mt-2">Galeri Sekolah</h2>
   </div>
-  <div id="galeri-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 reveal-stagger">
-    <div class="col-span-full text-center text-ink-faint text-base py-10">Memuatkan galeri...</div>
+  <div id="galeri-grid" class="flex items-start gap-3 sm:gap-4">
+    <div class="w-full text-center text-ink-faint text-base py-10">Memuatkan galeri...</div>
   </div>
+  <div id="galeri-more" class="text-center mt-8"></div>
 </section>
+<style id="galeri-css">
+.gal-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}
+@media(min-width:640px){.gal-col{gap:16px}}
+.gal-card{position:relative;display:block;width:100%;overflow:hidden;border-radius:18px;background:#E9EDF3;box-shadow:0 2px 10px rgba(15,36,64,.08);cursor:pointer;text-align:left;border:0;padding:0;transition:box-shadow .3s,transform .3s;animation:galIn .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 45ms)}
+.gal-card:hover{box-shadow:0 14px 30px rgba(15,36,64,.22);transform:translateY(-3px)}
+.gal-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gal-card:hover img{transform:scale(1.06)}
+.gal-card .gal-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 11px;color:#fff;font-size:13.5px;font-weight:600;line-height:1.3;background:linear-gradient(to top,rgba(15,36,64,.88),rgba(15,36,64,0));pointer-events:none}
+.gal-card .gal-badge{position:absolute;top:9px;right:9px;display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(15,36,64,.78);color:#fff;font-size:12px;font-weight:700;backdrop-filter:blur(4px)}
+@keyframes galIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.gal-card{animation:none}.gal-card,.gal-card img{transition:none}}
+</style>
 
 <!-- Lightbox Galeri -->
 <div id="galeri-lightbox" class="hidden fixed inset-0 bg-navy-deep/95 backdrop-blur-sm z-[100] items-center justify-center p-6" onclick="closeGaleriLightbox(event)">
@@ -577,6 +697,172 @@
   </button>
 </div>
 
+<style id="up-css">
+/* ===== Halaman Unit Pengurusan (reka bentuk landas premium) - navy & emas ===== */
+.up{--n:#1B3A6B;--nd:#0F2440;--g:#C08A3E;--gd:#A9732A;--gl:#E3BE80;--ink:#16202E;--mut:#5A6577;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);padding-bottom:30px}
+.up *{box-sizing:border-box}
+.up-hero{position:relative;margin:0 0 84px}
+.up-hero::before{content:"";position:absolute;left:20px;right:20px;top:16px;bottom:-14px;border-radius:34px;background:#2D5A9E;opacity:.5}
+.up-hero-in{position:relative;overflow:hidden;border-radius:30px;display:grid;grid-template-columns:1.05fr .95fr;align-items:end;min-height:480px;padding:0 56px;background:radial-gradient(560px circle at 80% 55%,rgba(255,255,255,.09),transparent 66%),linear-gradient(135deg,#0F2440 0%,#1B3A6B 100%)}
+.up-hero-in::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,rgba(227,190,128,.35) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 45%);mask-image:linear-gradient(90deg,#000,transparent 45%)}
+.up-tx{position:relative;z-index:3;align-self:center;padding:56px 0 70px}
+.up-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gl)}
+.up-badge svg{width:15px;height:15px;color:var(--g)}
+.up-hero h2{margin:0 0 18px;font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.07;letter-spacing:-.025em;color:#fff;text-wrap:balance}
+.up-hero h2 em{font-style:normal;background:linear-gradient(100deg,#F2D9A8,#C08A3E);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.up-hero p.up-lead{margin:0 0 30px;max-width:470px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.8)}
+.up-btns{display:flex;flex-wrap:wrap;gap:12px}
+.up-btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;padding:15px 26px;border-radius:999px;font:700 15.5px 'Plus Jakarta Sans',system-ui,sans-serif;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .3s}
+.up-btn:hover{transform:translateY(-3px)}.up-btn:active{transform:scale(.97)}
+.up-btn.p{background:linear-gradient(135deg,#EBC98C,#C08A3E);color:var(--nd);box-shadow:0 12px 28px -10px rgba(192,138,62,.65)}
+.up-btn.p:hover{box-shadow:0 18px 34px -10px rgba(192,138,62,.8)}
+.up-btn.s{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);padding:11px 24px 11px 12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.up-btn.s:hover{background:rgba(255,255,255,.18)}
+.up-btn.s i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#EBC98C,#C08A3E);color:var(--nd)}
+.up-btn svg{width:16px;height:16px}
+.up-hstats{display:flex;gap:38px;margin-top:38px}
+.up-hstats b{display:block;font-size:30px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.up-hstats span{font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.35;display:block;margin-top:3px}
+.up-ph{position:relative;align-self:end;justify-self:center;width:100%;max-width:470px;height:100%;min-height:440px;display:flex;align-items:flex-end;justify-content:center}
+.up-circle{position:absolute;left:50%;bottom:6%;width:min(390px,92%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.2),rgba(255,255,255,.05) 70%);box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 0 0 26px rgba(255,255,255,.035),0 0 0 54px rgba(255,255,255,.02)}
+.up-ph img{position:relative;z-index:2;display:block;height:min(500px,100%);width:auto;max-width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 22px 26px rgba(8,20,40,.35))}
+.up-spark{position:absolute;z-index:3;color:#E3BE80;filter:drop-shadow(0 0 10px rgba(227,190,128,.8));animation:upTw 3.2s ease-in-out infinite}
+.up-spark.a{left:8%;top:16%;width:42px;height:42px}.up-spark.b{right:6%;top:30%;width:18px;height:18px;animation-delay:1.2s}.up-spark.c{left:14%;bottom:30%;width:12px;height:12px;animation-delay:2s}
+@keyframes upTw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.72) rotate(18deg);opacity:.6}}
+.up-name{position:absolute;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);padding:9px 18px;border-radius:999px;background:rgba(15,36,64,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(227,190,128,.45);color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap}
+.up-name small{display:block;font-size:11px;font-weight:600;color:var(--gl);letter-spacing:.08em;text-transform:uppercase}
+.up-tab{position:absolute;z-index:5;left:50%;bottom:-44px;transform:translateX(-50%);width:116px;height:62px;border:0;padding:0;cursor:pointer;border-radius:0 0 62px 62px;background:#1B3A6B;display:grid;place-items:start center}
+.up-tab::before,.up-tab::after{content:"";position:absolute;top:0;width:22px;height:22px}
+.up-tab::before{left:-22px;background:radial-gradient(circle at 0 100%,transparent 21px,#1B3A6B 22px)}
+.up-tab::after{right:-22px;background:radial-gradient(circle at 100% 100%,transparent 21px,#1B3A6B 22px)}
+.up-tab i{margin-top:12px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(227,190,128,.6);color:var(--gl);animation:upBob 2.2s ease-in-out infinite}
+.up-tab svg{width:16px;height:16px}
+@keyframes upBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.up-sec{margin:0 0 84px}
+.up-eye{display:block;text-align:center;margin-bottom:10px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gd)}
+.up-h{margin:0 auto 44px;text-align:center;max-width:640px;font-weight:800;font-size:clamp(26px,3.2vw,38px);line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.up-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.up-card{position:relative;padding:30px 28px 24px;border-radius:24px;background:#fff;border:1px solid rgba(15,36,64,.06);box-shadow:0 18px 44px -24px rgba(15,36,64,.3);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.up-card:hover{transform:translateY(-6px);box-shadow:0 28px 54px -24px rgba(15,36,64,.4)}
+.up-card::before,.up-card::after{content:"";position:absolute;width:64px;height:64px;pointer-events:none;transition:width .5s,height .5s}
+.up-card::before{top:-1px;right:-1px;border-top:4px solid var(--n);border-right:4px solid var(--n);border-radius:0 24px 0 0}
+.up-card::after{bottom:-1px;left:-1px;border-bottom:4px solid var(--g);border-left:4px solid var(--g);border-radius:0 0 0 24px}
+.up-card:hover::before,.up-card:hover::after{width:84px;height:84px}
+.up-ico{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;margin-bottom:18px;background:linear-gradient(145deg,#26508F,#0F2440);color:var(--gl);box-shadow:0 10px 22px -10px rgba(15,36,64,.6)}
+.up-ico svg{width:23px;height:23px}
+.up-card h3{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.up-card p{margin:0;font-size:15.5px;line-height:1.7;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.up-card.open p{-webkit-line-clamp:unset;display:block}
+.up-more{margin-top:18px;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;font:700 14.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--n)}
+.up-more svg{width:15px;height:15px;transition:transform .35s}.up-card.open .up-more svg{transform:rotate(90deg)}
+.up-more:hover{color:var(--gd)}
+.up-b{display:grid;grid-template-columns:1fr minmax(260px,350px) 1fr;gap:44px;align-items:center}
+.up-li{display:flex;align-items:center;gap:16px;width:100%;padding:22px 4px;border:0;border-top:1px solid #D9DEE7;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:padding .35s}
+.up-li:last-child{border-bottom:1px solid #D9DEE7}
+.up-li:hover{padding-left:12px}
+.up-li em{font-style:normal;font-size:13px;font-weight:700;color:var(--g);min-width:26px}
+.up-li div{flex:1;min-width:0}.up-li b{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em}.up-li small{display:block;margin-top:3px;font-size:14px;color:var(--mut);line-height:1.45}
+.up-li i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--n);color:#fff;transition:background .3s,transform .35s}
+.up-li:hover i{background:var(--g);transform:rotate(-45deg)}.up-li i svg{width:16px;height:16px}
+.up-oval{position:relative;width:100%;aspect-ratio:3/4.1;border-radius:999px;padding:10px;border:2px solid var(--n);background:#fff;margin:0 auto}
+.up-oval-in{position:relative;width:100%;height:100%;border-radius:999px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 28%,#2D5A9E,#0F2440 78%)}
+.up-oval-in img{position:relative;z-index:2;width:100%;height:92%;object-fit:contain;object-position:center bottom}
+.up-sts{display:grid;gap:0}.up-b.two{grid-template-columns:1fr minmax(260px,350px)}@media(max-width:819px){.up-b.two{grid-template-columns:1fr}}
+.up-sn{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 4px;border-top:1px solid #D9DEE7}
+.up-sn:last-child{border-bottom:1px solid #D9DEE7}
+.up-sn b{font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--n);line-height:1;font-variant-numeric:tabular-nums}
+.up-sn span{font-size:14px;font-weight:600;color:var(--mut);text-align:right;line-height:1.35}
+.up-dark{margin-bottom:60px;padding:56px 40px 48px;border-radius:30px;background:linear-gradient(160deg,#0F2440,#1B3A6B);color:#fff}
+.up-dark .up-eye{color:var(--gl)}.up-dark .up-h{color:#fff;margin-bottom:38px}
+.up-dg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.up-dc{padding:24px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.up-dc:hover{transform:translateY(-5px);background:rgba(255,255,255,.1);border-color:rgba(227,190,128,.5)}
+.up-dc .up-ico{background:rgba(255,255,255,.1);box-shadow:none;margin-bottom:16px;width:44px;height:44px}
+.up-dc h4{margin:0 0 10px;font-size:17px;font-weight:700;line-height:1.35}
+.up-dc span{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(192,138,62,.22);color:var(--gl);font-size:12.5px;font-weight:700}
+.up-quote{display:flex;align-items:center;gap:18px;padding:24px 28px;border-radius:22px;background:#F3E7D3;color:var(--nd)}
+.up-quote svg{width:30px;height:30px;color:var(--g);flex:none}.up-quote p{margin:0;font:italic 500 19px/1.5 'Playfair Display',Georgia,serif}
+.up-info{position:relative;max-width:900px;margin:0 auto;padding:36px 40px;border-radius:26px;background:linear-gradient(180deg,#FFFDF8,#FBF6EC);border:1px solid rgba(192,138,62,.25);box-shadow:0 18px 44px -28px rgba(15,36,64,.3)}
+.up-info::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:5px;border-radius:0 5px 5px 0;background:linear-gradient(var(--g),var(--gl))}
+.up-info p{margin:0 0 14px;font-size:18px;line-height:1.85;color:#3A4558}.up-info p:last-child{margin-bottom:0}
+.up-sub-l{margin:26px 0 14px!important;font-size:13px!important;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gd)!important}
+.up-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.up-chip{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid rgba(15,36,64,.07)}
+.up-chip em{font-style:normal;flex:none;font-size:13px;font-weight:800;color:var(--g);padding-top:3px}.up-chip span{font-size:16.5px;line-height:1.55;color:var(--ink);font-weight:600}
+.up-focus{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.up-fc{position:relative;padding:26px 24px;border-radius:22px;background:#fff;border:1px solid rgba(15,36,64,.07);box-shadow:0 14px 36px -24px rgba(15,36,64,.35);overflow:hidden}
+.up-fc b{display:block;margin-bottom:10px;font-size:34px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,#C08A3E,#E3BE80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.up-fc p{margin:0;font-size:16.5px;line-height:1.65;color:var(--mut)}
+@media(max-width:1023px){.up-focus{grid-template-columns:1fr 1fr}}
+@media(max-width:819px){.up-info{padding:26px 22px 26px 26px}.up-info p{font-size:17px}.up-chips,.up-focus{grid-template-columns:1fr}}
+.up-hero-in.grp{grid-template-columns:.78fr 1.22fr}.up-hero-in.grp h2{font-size:clamp(30px,3.7vw,48px)}
+.up-ph.grp{max-width:760px;align-items:flex-end;gap:0;padding:0 0 0 2%}
+.up-ph.grp img{position:relative;height:auto;width:31%;max-width:none;flex:none;margin-left:-12%;z-index:2}
+.up-ph.grp img:first-of-type{margin-left:0}
+.up-ph.grp img.gb{width:37%;z-index:4;margin-left:-13%}
+.up-ph.grp img.pk:last-of-type{z-index:3;margin-left:-9%}
+.up-ph.grp .up-circle{left:48%;width:62%;bottom:2%}
+@media(max-width:819px){.up-hero-in.grp{grid-template-columns:1fr}.up-ph.grp{min-height:0;max-width:420px;margin:0 auto}.up-ph.grp img{max-height:none}}
+.up-js .up-r{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.up-js .up-r.in{opacity:1;transform:none}
+@media(max-width:1023px){.up-b{grid-template-columns:1fr 1fr;gap:28px}.up-b .up-oval-w{grid-column:1/-1;order:-1;max-width:300px;margin:0 auto;width:100%}.up-cards,.up-dg{grid-template-columns:1fr 1fr}}
+@media(max-width:819px){
+ .up-hero{margin-bottom:76px}.up-hero-in{grid-template-columns:1fr;padding:0 22px;min-height:0;border-radius:26px}
+ .up-tx{padding:38px 0 8px}.up-hero h2{font-size:clamp(32px,9vw,42px)}.up-hero p.up-lead{font-size:16px;margin-bottom:24px}
+ .up-hstats{gap:26px;margin-top:28px}.up-hstats b{font-size:26px}
+ .up-ph{min-height:330px;max-width:380px}.up-ph img{height:340px}.up-circle{width:290px}
+ .up-sec{margin-bottom:64px}.up-cards,.up-dg{grid-template-columns:1fr}.up-b{grid-template-columns:1fr}.up-dark{padding:40px 20px 34px;border-radius:26px}
+ .up-sn b{font-size:34px}.up-quote{padding:20px}.up-quote p{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.up-spark,.up-tab i{animation:none}.up-js .up-r{opacity:1;transform:none;transition:none}.up-card,.up-btn,.up-dc,.up-li{transition:none}}
+</style>
+<style id="up-sub-css">
+/* ===== Sub-halaman Unit Pengurusan ===== */
+.up-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:9px 16px 9px 12px;border:0;border-radius:999px;background:#F5F5F7;color:var(--n);font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;transition:background .25s,transform .3s}
+.up-back:hover{background:#E8E8ED;transform:translateX(-3px)}.up-back svg{width:15px;height:15px}
+.up-sub{position:relative;margin:0 0 54px}
+.up-sub::before{content:"";position:absolute;left:18px;right:18px;top:12px;bottom:-10px;border-radius:30px;background:#2D5A9E;opacity:.45}
+.up-sub-in{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:44px 48px;border-radius:28px;background:radial-gradient(460px circle at 88% 30%,rgba(255,255,255,.09),transparent 65%),linear-gradient(135deg,#0F2440 0%,#1B3A6B 100%)}
+.up-sub-in::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,rgba(227,190,128,.35) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 50%);mask-image:linear-gradient(90deg,#000,transparent 50%)}
+.up-sub-tx{position:relative;z-index:2;min-width:0}
+.up-sub h2{margin:0 0 10px;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.025em;color:#fff;text-wrap:balance}
+.up-sub h2 em{font-style:normal;background:linear-gradient(100deg,#F2D9A8,#C08A3E);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.up-sub p{margin:0;max-width:520px;font-size:16.5px;line-height:1.65;color:rgba(255,255,255,.78)}
+.up-sub-chip{position:relative;z-index:2;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:128px;height:128px;border-radius:50%;background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(227,190,128,.45) inset,0 0 0 14px rgba(255,255,255,.035)}
+.up-sub-chip b{font-size:40px;font-weight:800;line-height:1;color:#fff;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.up-sub-chip span{margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gl);text-align:center;line-height:1.25;padding:0 10px}
+.up-sub .up-spark.a{left:auto;right:190px;top:18px;width:30px;height:30px}.up-sub .up-spark.b{right:60px;bottom:22px;top:auto}
+.up-empty{display:flex;flex-direction:column;align-items:center;gap:14px;padding:64px 24px;border-radius:26px;border:1.5px dashed #CBD3DF;background:linear-gradient(180deg,#FAFBFD,#F5F7FA);text-align:center;color:var(--mut);font-size:16.5px}
+.up-empty .up-ico{margin:0}
+.up-yr{display:flex;align-items:center;gap:16px;margin:34px 0 16px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gd)}
+.up-yr:first-child{margin-top:0}
+.up-yr::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#D9DEE7,transparent)}
+.up-mlist{display:grid;gap:14px}
+.up-mrow{position:relative;display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:22px;background:#fff;border:1px solid rgba(15,36,64,.07);box-shadow:0 14px 36px -24px rgba(15,36,64,.35);text-decoration:none;color:inherit;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s}
+.up-mrow::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--g),var(--gl));opacity:0;transition:opacity .3s}
+.up-mrow:hover{transform:translateY(-4px);border-color:rgba(192,138,62,.4);box-shadow:0 24px 44px -24px rgba(15,36,64,.45)}
+.up-mrow:hover::before{opacity:1}
+.up-mrow .up-ico{margin:0;flex:none}
+.up-mrow b{display:block;font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.up-mrow small{display:block;margin-top:3px;font-size:14px;color:var(--mut)}
+.up-mrow .up-d{margin-left:auto;flex:none;padding:6px 14px;border-radius:999px;background:#F3E7D3;color:#8A5A1C;font-size:13px;font-weight:700;white-space:nowrap}
+.up-mrow .up-go{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--n);color:#fff;transition:background .3s,transform .35s}
+.up-mrow:hover .up-go{background:var(--g);transform:rotate(-45deg)}.up-go svg{width:16px;height:16px}
+.up-mtx{min-width:0;flex:1}
+.up-rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.up-rep{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.up-rep-img{position:relative;aspect-ratio:210/297;border-radius:18px;overflow:hidden;background-color:#E9EDF3;background-size:cover;background-position:top center;border:1px solid rgba(15,36,64,.08);box-shadow:0 16px 36px -22px rgba(15,36,64,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .3s}
+.up-rep:hover .up-rep-img{transform:translateY(-6px);border-color:rgba(192,138,62,.5);box-shadow:0 28px 48px -22px rgba(15,36,64,.55)}
+.up-rep-img i{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,36,64,.0);color:#fff;opacity:0;transition:background .3s,opacity .3s}
+.up-rep:hover .up-rep-img i{background:rgba(15,36,64,.4);opacity:1}.up-rep-img svg{width:28px;height:28px}
+.up-rep b{display:block;margin-top:14px;font-size:15.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.up-rep small{display:block;margin-top:3px;font-size:13.5px;color:var(--mut)}
+.up .gal-more{margin-top:34px;text-align:center}
+.up-gal-cols{display:flex;align-items:flex-start;gap:12px}
+@media(min-width:640px){.up-gal-cols{gap:16px}}
+@media(max-width:1023px){.up-rgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:819px){.up-sub{margin-bottom:44px}.up-sub-in{padding:32px 24px;flex-direction:column;align-items:flex-start;gap:22px;border-radius:24px}.up-sub-chip{width:104px;height:104px;flex-direction:row;gap:8px;width:auto;height:auto;border-radius:999px;padding:12px 22px}.up-sub-chip b{font-size:28px}.up-sub-chip span{margin:0;padding:0;text-align:left}.up-sub .up-spark.a{right:24px;top:20px}.up-rgrid{grid-template-columns:repeat(2,1fr);gap:16px}.up-mrow{flex-wrap:wrap;padding:18px}.up-mrow .up-d{margin-left:0;order:3}.up-mrow .up-go{margin-left:auto}.up-mtx{flex:1 1 60%}}
+</style>
 <!-- Laman Penuh Unit -->
 <div id="section-unit-detail" class="hidden fixed inset-0 z-50 bg-white overflow-y-auto">
 
@@ -713,44 +999,73 @@ initHeroSlideshow();  (() => { const ls = document.getElementById('loading-scree
   }
   return html;
 }
-function orgCard(p, size){ const sz = size === 'lg' ? 'w-24 h-24' : 'w-20 h-20'; const nameSz = size === 'lg' ? 'text-xl' : 'text-lg'; return `
-      <button onclick="openOrgModal('${p.name}','${p.role}','${p.photo || ''}')" class="soft-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 w-full h-full">
-        <div class="${sz} rounded-full bg-navy-50 flex items-center justify-center shrink-0 overflow-hidden">
-          ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" class="w-full h-full object-cover">` : `<i data-lucide="user" class="w-7 h-7 text-navy"></i>`}
-        </div>
-        <div class="min-w-0"><p class="font-display font-semibold text-ink ${nameSz} leading-snug">${p.name}</p><p class="text-base text-gold font-bold mt-0.5">${p.role}</p></div>
-      </button>`; } function renderOrgChart(){ const gb = orgChart.filter(p => p.tier === 1); const gpk = orgChart.filter(p => p.tier === 2); const staf = orgChart.filter(p => p.tier === 3); const html = `
-      <!-- Tahap 1: Guru Besar -->
-      <div class="flex justify-center mb-1">
-        <div class="w-full max-w-sm">${gb.map(p => orgCard(p,'lg')).join('')}</div>
-      </div>
-
-      <!-- Penyambung GB -> GPK -->
-      <div class="w-px h-8 bg-line mx-auto"></div>
-      <div class="relative pt-0 mb-2 max-w-3xl mx-auto hidden sm:block">
-        <div class="absolute top-0 h-px bg-line" style="left:16.666%; right:16.666%;"></div>
-        <div class="grid grid-cols-3">
-          <div class="flex justify-center"><div class="w-px h-8 bg-line"></div></div>
-          <div class="flex justify-center"><div class="w-px h-8 bg-line"></div></div>
-          <div class="flex justify-center"><div class="w-px h-8 bg-line"></div></div>
-        </div>
-      </div>
-      <div class="sm:hidden w-px h-8 bg-line mx-auto"></div>
-
-      <!-- Tahap 2: 3 GPK -->
-      <div class="max-w-3xl mx-auto grid sm:grid-cols-3 gap-5 mb-2">
-        ${gpk.map(p => orgCard(p,'md')).join('')}
-      </div>
-
-      <!-- Penyambung GPK -> Staf -->
-      <div class="w-px h-8 bg-line mx-auto"></div>
-      <p class="text-center text-sm font-bold uppercase tracking-widest text-ink-faint mb-6">Guru &amp; Kakitangan</p>
-
-      <!-- Tahap 3: Guru & Kakitangan -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        ${staf.map(p => orgCard(p,'md')).join('')}
-      </div>
-    `; document.getElementById('org-grid').innerHTML = html; lucide.createIcons(); } function openOrgModal(name, role, photo){ document.getElementById('org-modal-name').innerText = name; document.getElementById('org-modal-role').innerText = role; const avatarBox = document.getElementById('org-modal-avatar'); avatarBox.innerHTML = photo ? `<img src="${photo}" alt="${name}" loading="lazy" decoding="async" class="w-full h-full object-cover">` : `<i data-lucide="user" class="w-14 h-14 text-navy"></i>`; lucide.createIcons(); const m = document.getElementById('org-modal'); m.classList.remove('hidden'); m.classList.add('flex'); } function closeOrgModal(){ const m = document.getElementById('org-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }  const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in'); revealObserver.unobserve(entry.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }); document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObserver.observe(el));  const counters = document.querySelectorAll('.counter'); const counterObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting){ const el = entry.target; const target = +el.getAttribute('data-target'); let cur = 0; const step = Math.max(1, target/60); const tick = () => { cur += step; if(cur < target){ el.innerText = Math.ceil(cur); requestAnimationFrame(tick); } else { el.innerText = target; } }; tick(); counterObserver.unobserve(el); } }); }, { threshold: 0.4 }); counters.forEach(c => counterObserver.observe(c));  document.querySelectorAll('.countdown-days').forEach(el => { const target = new Date(el.getAttribute('data-countdown') + 'T00:00:00'); const today = new Date(); today.setHours(0,0,0,0); const diffDays = Math.ceil((target - today) / (1000*60*60*24)); el.innerText = diffDays > 0 ? diffDays : (diffDays === 0 ? 'Hari ini' : 'Selesai'); });  renderTakwimEvents([ { nama: 'Matriks Tahun 4', tarikhMula: '2026-10-06', tarikhTamat: '2026-10-08' }, { nama: 'Peperiksaan UPDLP', tarikhMula: '2026-10-12', tarikhTamat: '2026-10-16' }, { nama: 'Cuti Tahun Baru Cina', tarikhMula: '2026-02-16', tarikhTamat: '2026-02-20' }, { nama: 'Cuti Penggal 1', tarikhMula: '2026-03-21', tarikhTamat: '2026-03-29' }, { nama: 'Cuti Pertengahan Tahun', tarikhMula: '2026-05-23', tarikhTamat: '2026-06-07' }, { nama: 'Cuti Penggal 2', tarikhMula: '2026-08-29', tarikhTamat: '2026-09-06' }, { nama: 'Cuti Deepavali (KPM)', tarikhMula: '2026-11-09', tarikhTamat: '2026-11-09' }, { nama: 'Cuti Akhir Persekolahan 2026', tarikhMula: '2026-12-05', tarikhTamat: '2026-12-31' }, { nama: 'Hari Sarawak', tarikhMula: '2026-07-22', tarikhTamat: '2026-07-22' }, { nama: 'Maulidur Rasul', tarikhMula: '2026-08-25', tarikhTamat: '2026-08-25' }, { nama: 'Hari Kebangsaan', tarikhMula: '2026-08-31', tarikhTamat: '2026-08-31' }, { nama: 'Hari Malaysia', tarikhMula: '2026-09-16', tarikhTamat: '2026-09-16' }, { nama: 'Harijadi Yang di-Pertua Negeri Sarawak', tarikhMula: '2026-10-10', tarikhTamat: '2026-10-10' }, { nama: 'Hari Krismas', tarikhMula: '2026-12-25', tarikhTamat: '2026-12-25' } ]);  const CMS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypJbiN7WhcGZvII2P21z5THtfMMOAi0FG33kD3Xmc-LYLlhUsKyBSVfZ4zoYD6y7JY/exec"; loadPengumumanTicker(); const defaultDb = { 'Pengurusan': { icon:'briefcase', desc:'Carta organisasi, dasar & peraturan sekolah.', content:'Sila rujuk pihak pengurusan sekolah untuk maklumat lanjut mengenai carta organisasi dan dasar sekolah.' }, 'Kurikulum': { icon:'book-open', desc:'Pengurusan akademik & peningkatan mutu pengajaran.', content:'Unit Kurikulum bertanggungjawab menyelaraskan pengajaran dan pembelajaran di seluruh sekolah.' }, 'Kokurikulum': { icon:'trophy', desc:'Sukan, permainan, kelab & persatuan.', content:'Unit Kokurikulum menguruskan aktiviti sukan, kelab dan persatuan murid sepanjang sesi persekolahan.' }, 'Hal Ehwal Murid': { icon:'shield-check', desc:'Kebajikan, disiplin & keselamatan murid.', content:'Unit Hal Ehwal Murid (HEM) menguruskan kebajikan, disiplin dan keselamatan murid di sekolah.' }, 'Prasekolah': { icon:'baby', desc:'Pendidikan awal kanak-kanak sebelum darjah satu.', content:'Kelas Prasekolah SK Krangan menyediakan asuhan dan pembelajaran awal yang menyeronokkan untuk murid.' } }; let cmsRemoteCache = null; function loadDb(){ if(cmsRemoteCache) return cmsRemoteCache; try{ const saved = JSON.parse(localStorage.getItem('skk_db')); if(saved && typeof saved==='object') return saved; }catch(e){} return {}; } function getUnitContent(name){ const db = loadDb(); if(typeof db[name] === 'string' && db[name].trim() !== '') return db[name]; if(normUnitNama(name) === 'pengurusan' && typeof db['Pentadbiran'] === 'string' && db['Pentadbiran'].trim() !== '') return db['Pentadbiran']; return defaultDb[name].content; } const CONTENT_SECTION_LABELS = ['TAGLINE HERO', 'PETIKAN MOTIVASI', 'PENGENALAN', 'OBJEKTIF UTAMA', 'PROGRAM & AKTIVITI SEPANJANG TAHUN', 'FOKUS SEMASA']; const CONTENT_SECTION_ICONS = { 'PENGENALAN':'info', 'OBJEKTIF UTAMA':'target', 'PROGRAM & AKTIVITI SEPANJANG TAHUN':'calendar-days', 'FOKUS SEMASA':'sparkles' }; const SECTION_ACCENT = { 'PENGENALAN':{bg:'bg-mist',iconBg:'bg-white shadow-sm',iconColor:'text-navy'}, 'OBJEKTIF UTAMA':{bg:'bg-mist',iconBg:'bg-white shadow-sm',iconColor:'text-gold'}, 'PROGRAM & AKTIVITI SEPANJANG TAHUN':{bg:'bg-mist',iconBg:'bg-white shadow-sm',iconColor:'text-crimson'}, 'FOKUS SEMASA':{bg:'bg-navy text-white',iconBg:'bg-white/15',iconColor:'text-gold'} }; const OBJ_ICONS = ['target','star','award','trending-up','users','check-circle','flag','lightbulb']; const CARD_COLORS = [ {bg:'bg-gold-soft',icon:'text-gold'}, {bg:'bg-blue-100',icon:'text-blue-600'}, {bg:'bg-emerald-100',icon:'text-emerald-600'}, {bg:'bg-purple-100',icon:'text-purple-600'} ]; function parseNumberedItems(raw){ const lines = raw.split('\n').map(l => l.trim()).filter(Boolean); const intro = []; const items = []; lines.forEach(line => { const m = line.match(/^(\d+)[.)]\s*(.+)/); if(m) items.push(m[2]); else if(items.length === 0) intro.push(line); else items[items.length - 1] += ' ' + line; }); return { intro, items }; } function renderColorGrid(items, big){ return `<div class="grid sm:grid-cols-2 gap-3">${items.map((it,i) => { const c = CARD_COLORS[i % CARD_COLORS.length]; return `<div class="relative bg-white rounded-2xl p-4 border border-line overflow-hidden"><div class="flex gap-3 items-start relative z-10"><div class="w-10 h-10 rounded-xl ${c.bg} flex items-center justify-center shrink-0"><i data-lucide="${OBJ_ICONS[i % OBJ_ICONS.length]}" class="w-5 h-5 ${c.icon}"></i></div><p class="text-base sm:text-lg leading-snug pt-2 flex-1 ${big ? 'pr-6' : ''}">${it}</p></div>${big ? `<span class="absolute bottom-0 right-3 text-4xl font-black ${c.icon} opacity-10 select-none">${String(i+1).padStart(2,'0')}</span>` : ''}</div>`; }).join('')}</div>`; } function renderStructuredContent(text){ const labelPattern = CONTENT_SECTION_LABELS.join('|'); const re = new RegExp(`(${labelPattern})\\n([\\s\\S]*?)(?=\\n(?:${labelPattern})\\n|$)`, 'g'); let match, html = '', found = false; while((match = re.exec(text)) !== null){ found = true; const label = match[1]; if(label === 'TAGLINE HERO' || label === 'PETIKAN MOTIVASI') continue; const raw = match[2].trim(); const icon = CONTENT_SECTION_ICONS[label] || 'file-text'; let body; if(label === 'PROGRAM & AKTIVITI SEPANJANG TAHUN' && raw){ const rows = raw.split('\n').map(l => l.trim()).filter(Boolean).map(line => { const i = line.indexOf('::'); return i > -1 ? { tarikh: line.slice(0,i).trim(), nama: line.slice(i+2).trim() } : { tarikh: '', nama: line }; }); body = `<div>${rows.map((p, idx) => `<div class="relative flex gap-4 ${idx < rows.length - 1 ? 'pb-5' : ''}">${idx < rows.length - 1 ? '<div class="absolute left-[15px] top-[34px] bottom-0 w-px bg-line"></div>' : ''}<div class="w-8 h-8 rounded-full bg-crimson-soft flex items-center justify-center shrink-0 relative z-10 ring-4 ring-white"><i data-lucide="calendar" class="w-3.5 h-3.5 text-crimson"></i></div><div class="min-w-0 flex-1 pt-0.5">${p.tarikh ? `<span class="inline-block bg-crimson-soft text-crimson text-xs font-bold px-2.5 py-1 rounded-full mb-1.5">${formatTarikhMy(p.tarikh)}</span>` : ''}<p class="text-ink-soft">${p.nama}</p></div></div>`).join('')}</div>`; } else if(label === 'OBJEKTIF UTAMA' && raw){ const { intro, items } = parseNumberedItems(raw); body = items.length ? (intro.length ? `<p class="mb-4">${intro.join(' ')}</p>` : '') + renderColorGrid(items, true) : raw.replace(/\n/g,'<br>'); } else if(label === 'FOKUS SEMASA' && raw){ const { intro, items } = parseNumberedItems(raw); body = items.length ? (intro.length ? `<p class="mb-4">${intro.join(' ')}</p>` : '') + renderColorGrid(items, false) : raw.replace(/\n/g, '<br>'); } else if(label === 'PENGENALAN' && raw){ const { intro, items } = parseNumberedItems(raw); const introHtml = intro.length ? intro.map(p => `<p class="mb-3 last:mb-0">${p}</p>`).join('') : (items.length ? '' : raw.replace(/\n/g,'<br>')); let komponenHtml = ''; if(items.length){ komponenHtml = `<div class="mt-5 pt-5 border-t border-line"><p class="text-xs font-bold uppercase tracking-wider text-ink-faint mb-2.5">Komponen Utama</p><div class="space-y-2">${items.map((it,i) => { const c = CARD_COLORS[i % CARD_COLORS.length]; return `<div class="flex items-center gap-2.5 bg-mist rounded-xl px-3 py-2.5"><div class="w-7 h-7 rounded-lg ${c.bg} flex items-center justify-center shrink-0"><i data-lucide="${OBJ_ICONS[i % OBJ_ICONS.length]}" class="w-3.5 h-3.5 ${c.icon}"></i></div><p class="text-base">${it}</p></div>`; }).join('')}</div></div>`; } body = introHtml + komponenHtml; } else { body = raw.replace(/\n/g, '<br>'); } html += `<div class="mb-6 last:mb-0 bg-mist rounded-3xl border border-line p-6 sm:p-7"><div class="flex items-center gap-2.5 mb-4"><div class="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center shrink-0"><i data-lucide="${icon}" class="w-4.5 h-4.5 text-navy"></i></div><p class="text-base font-bold uppercase tracking-wider text-gold">${label}</p></div><div>${body}</div></div>`; } return found ? html : text.replace(/\n/g, '<br>'); } function extractHeroFields(text){ const labelPattern = CONTENT_SECTION_LABELS.join('|'); const re = new RegExp(`(${labelPattern})\\n([\\s\\S]*?)(?=\\n(?:${labelPattern})\\n|$)`, 'g'); let match, tagline = '', quote = ''; while((match = re.exec(text)) !== null){ if(match[1] === 'TAGLINE HERO') tagline = match[2].trim(); if(match[1] === 'PETIKAN MOTIVASI') quote = match[2].trim(); } return { tagline, quote }; } async function syncCmsFromBackend(){ if(!CMS_SCRIPT_URL || CMS_SCRIPT_URL.includes('PLACEHOLDER')) return; try{ const res = await fetch(CMS_SCRIPT_URL); if(!res.ok) throw new Error('rangkaian gagal'); const remote = await res.json(); cmsRemoteCache = remote; localStorage.setItem('skk_db', JSON.stringify(remote)); renderUnitGrid(); }catch(e){   } } let unitImagesCache = []; let unitReportsCache = []; let unitCartaCache = []; let unitMinitCache = []; async function syncMediaFromBackend(){ if(!CMS_SCRIPT_URL || CMS_SCRIPT_URL.includes('PLACEHOLDER')) return; try{ const [imgRes, repRes, cartaRes, minitRes] = await Promise.all([ fetch(CMS_SCRIPT_URL + '?action=images'), fetch(CMS_SCRIPT_URL + '?action=reports'), fetch(CMS_SCRIPT_URL + '?action=carta'), fetch(CMS_SCRIPT_URL + '?action=minit') ]); if(imgRes.ok){ const d = await imgRes.json(); unitImagesCache = Array.isArray(d) ? d : []; } if(repRes.ok){ const d = await repRes.json(); unitReportsCache = Array.isArray(d) ? d : []; } if(cartaRes.ok){ const d = await cartaRes.json(); unitCartaCache = Array.isArray(d) ? d : []; } if(minitRes.ok){ const d = await minitRes.json(); unitMinitCache = Array.isArray(d) ? d : []; } if(currentOpenUnit) renderUnitPageContent(currentOpenUnit); }catch(e){   } } function formatTarikhMy(isoDate){ if(!isoDate) return ''; const bulanNames = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember']; const parts = String(isoDate).split('-'); if(parts.length !== 3) return isoDate; const [y,m,d] = parts; return `${parseInt(d,10)} ${bulanNames[parseInt(m,10)-1] || ''} ${y}`; }  function renderTakwimEvents(events){
+function ogEsc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function ogInitials(name){ const skip = /^(anak|bin|binti|bt|b\.?|a\/l|a\/p|@|dan|dr\.?|en\.?|pn\.?|cik)$/i; const w = String(name || '').replace(/[()]/g,' ').split(/\s+/).filter(x => x && !skip.test(x)); return (((w[0] || '')[0] || '') + ((w[1] || '')[0] || '')).toUpperCase(); }
+function ogImgFail(img){ const cur = img.getAttribute('src') || ''; if(/^(https?:|data:|blob:)/i.test(cur)){ img.remove(); return; } const tried = new Set((img.dataset.t || '').split('|').filter(Boolean)); tried.add(cur); const base = (img.dataset.base || cur).replace(/\.[a-z0-9]+$/i,''); const cands = ['.webp','.png','.jpg','.jpeg'].map(e => base + e).concat((img.dataset.extra || '').split('|').filter(Boolean)); const next = cands.find(c => !tried.has(c)); if(!next){ img.remove(); return; } img.dataset.base = base; img.dataset.t = Array.from(tried).join('|'); img.src = next; }
+const OG_GB_ALT = 'data:image/webp;base64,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';
+function orgCard(p, size){ const lg = size === 'lg'; return `<button type="button" class="oc${lg ? ' oc-lg' : ''}" data-name="${ogEsc(p.name)}" data-role="${ogEsc(p.role)}" data-photo="${ogEsc(p.photo || '')}" data-tier="${ogEsc(p.tier || 3)}" onclick="openOrgCard(this)" aria-label="${ogEsc(p.name)}, ${ogEsc(p.role)}"><span class="oc-ph"><span class="oc-ini">${ogEsc(ogInitials(p.name))}</span>${p.photo ? `<img src="${ogEsc(p.photo)}" alt="" loading="lazy" decoding="async"${(parseInt(p.tier,10) || 3) === 1 ? ' data-extra="' + OG_GB_ALT + '"' : ''} onload="this.previousElementSibling.style.visibility='hidden'" onerror="ogImgFail(this)">` : ''}</span><span class="oc-tx"><span class="oc-name">${ogEsc(p.name)}</span><span class="oc-role">${ogEsc(p.role)}</span></span></button>`; }
+const ogState = { q:'', f:'all' }; let ogIO = null;
+function ogReveal(root){ const items = root.querySelectorAll('.oc,.og-stem,.og-s,.og-h,.og-eyebrow'); if(!('IntersectionObserver' in window)){ items.forEach(el => el.classList.add('in')); return; } if(!ogIO) ogIO = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); ogIO.unobserve(e.target); } }), { threshold:.12, rootMargin:'0px 0px -40px 0px' }); root.querySelectorAll('.og-grid,.og-t1,.og-t2').forEach(row => row.querySelectorAll('.oc').forEach((c,i) => c.style.setProperty('--d', ((i % 4) * 80) + 'ms'))); items.forEach(el => ogIO.observe(el)); setTimeout(() => items.forEach(el => el.classList.add('in')), 4500); }
+function ogSegMove(){ const seg = document.getElementById('og-seg'); if(!seg) return; const on = seg.querySelector('button.on'); const pill = seg.querySelector('.og-seg-pill'); if(on && pill){ pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)'; } }
+function renderOgBody(){
+  const body = document.getElementById('og-body'); if(!body) return;
+  const q = ogState.q.trim().toLowerCase(), f = ogState.f;
+  const tier = p => parseInt(p.tier, 10) || 3;
+  const gb = orgChart.filter(p => tier(p) === 1), gpk = orgChart.filter(p => tier(p) === 2), staf = orgChart.filter(p => tier(p) >= 3);
+  let html = '', n = 0;
+  if(q){
+    const hit = orgChart.filter(p => (String(p.name) + ' ' + String(p.role)).toLowerCase().includes(q)).sort((a,b) => tier(a) - tier(b)); n = hit.length;
+    html = hit.length ? `<div class="og-grid">${hit.map(p => orgCard(p,'md')).join('')}</div>` : `<p class="og-empty">Tiada hasil untuk &ldquo;${ogEsc(ogState.q.trim())}&rdquo;.</p>`;
+  } else if(f === 'guru'){
+    n = staf.length; html = `<div class="og-grid">${staf.map(p => orgCard(p,'md')).join('')}</div>`;
+  } else {
+    n = gb.length + gpk.length + (f === 'all' ? staf.length : 0);
+    const nn = Math.min(Math.max(gpk.length,1),3);
+    if(gb.length) html += `<div class="og-t1">${gb.map(p => orgCard(p,'lg')).join('')}</div>`;
+    if(gb.length && (gpk.length || (f === 'all' && staf.length))) html += `<div class="og-stem"></div>`;
+    if(gpk.length){
+      html += `<div class="og-bracket" style="--n:${nn}"><i class="og-h"></i>${'<i class="og-s"></i>'.repeat(nn)}</div><div class="og-t2" style="--n:${nn}">${gpk.map(p => orgCard(p,'md')).join('')}</div>`;
+      if(f === 'all' && staf.length) html += `<div class="og-stem"></div>`;
+    }
+    if(f === 'all' && staf.length) html += `<p class="og-eyebrow">Guru &amp; Kakitangan</p><div class="og-grid">${staf.map(p => orgCard(p,'md')).join('')}</div>`;
+  }
+  body.innerHTML = html;
+  const cnt = document.getElementById('og-count'); if(cnt) cnt.textContent = n ? (q ? n + ' hasil' : n + ' warga sekolah') : '';
+  ogReveal(body);
+}
+function renderOrgChart(){
+  const host = document.getElementById('org-grid'); if(!host) return;
+  if(!document.getElementById('og-body')){
+    host.classList.add('og','og-js'); host.setAttribute('data-og-scope','');
+    host.innerHTML = `<div id="og-body"></div>`;
+    host.addEventListener('pointermove', e => { if(e.pointerType !== 'mouse') return; const c = e.target.closest('.oc'); if(!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+    
+  }
+  renderOgBody();
+}
+let omList = [], omIdx = 0, omLast = null, omTouchX = null;
+function omPaint(dir){
+  const b = omList[omIdx]; if(!b) return; const d = b.dataset;
+  const av = document.getElementById('org-modal-avatar'); const ini = ogInitials(d.name);
+  av.innerHTML = `<span class="om-ini">${ogEsc(ini)}</span>` + (d.photo ? `<img src="${ogEsc(d.photo)}" alt="${ogEsc(d.name)}" decoding="async"${(parseInt(d.tier,10) || 3) === 1 ? ' data-extra="' + OG_GB_ALT + '"' : ''} onload="this.previousElementSibling.style.visibility='hidden'" onerror="ogImgFail(this)">` : '');
+  document.getElementById('org-modal-name').textContent = d.name; document.getElementById('org-modal-role').textContent = d.role;
+  document.getElementById('om-chip').textContent = (parseInt(d.tier,10) || 3) <= 2 ? 'Pimpinan' : 'Guru & Kakitangan';
+  document.getElementById('om-count').textContent = (omIdx + 1) + ' / ' + omList.length;
+  document.getElementById('om-nav').classList.toggle('one', omList.length < 2);
+  const body = document.getElementById('om-body'); body.classList.remove('sw-l','sw-r'); if(dir){ void body.offsetWidth; body.classList.add(dir > 0 ? 'sw-r' : 'sw-l'); }
+}
+function openOrgCard(btn){
+  const scope = btn.closest('[data-og-scope]') || btn.closest('.unit-page-tab-content') || document;
+  omList = Array.from(scope.querySelectorAll('.oc')).filter(x => x.offsetParent !== null); omIdx = Math.max(0, omList.indexOf(btn)); omLast = btn;
+  omPaint(0); const m = document.getElementById('org-modal'); m.classList.add('open'); document.body.style.overflow = 'hidden';
+  setTimeout(() => { const c = m.querySelector('.om-x'); if(c) c.focus({ preventScroll:true }); }, 60);
+}
+function omStep(d, ev){ if(ev) ev.stopPropagation(); if(omList.length < 2) return; omIdx = (omIdx + d + omList.length) % omList.length; omPaint(d); }
+function closeOrgModal(){ const m = document.getElementById('org-modal'); if(!m) return; m.classList.remove('open'); document.body.style.overflow = ''; if(omLast && omLast.focus) omLast.focus({ preventScroll:true }); }
+document.addEventListener('keydown', e => { const m = document.getElementById('org-modal'); if(!m || !m.classList.contains('open')) return; if(e.key === 'Escape') closeOrgModal(); else if(e.key === 'ArrowLeft') omStep(-1); else if(e.key === 'ArrowRight') omStep(1); else if(e.key === 'Tab'){ const f = Array.from(m.querySelectorAll('button')).filter(x => x.offsetParent !== null); if(!f.length) return; const i = f.indexOf(document.activeElement); if(e.shiftKey && i <= 0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey && i === f.length - 1){ e.preventDefault(); f[0].focus(); } } });
+(() => { const sh = document.getElementById('om-sheet'); if(!sh) return; sh.addEventListener('touchstart', e => { omTouchX = e.touches[0].clientX; omTouchY = e.touches[0].clientY; }, { passive:true }); sh.addEventListener('touchend', e => { if(omTouchX == null) return; const dx = e.changedTouches[0].clientX - omTouchX, dy = e.changedTouches[0].clientY - omTouchY; omTouchX = null; if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) omStep(dx > 0 ? -1 : 1); else if(dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.4 && window.innerWidth < 640) closeOrgModal(); }, { passive:true }); })();
+let omTouchY = 0;
+  const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in'); revealObserver.unobserve(entry.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }); document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObserver.observe(el));  const counters = document.querySelectorAll('.counter'); const counterObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting){ const el = entry.target; const target = +el.getAttribute('data-target'); let cur = 0; const step = Math.max(1, target/60); const tick = () => { cur += step; if(cur < target){ el.innerText = Math.ceil(cur); requestAnimationFrame(tick); } else { el.innerText = target; } }; tick(); counterObserver.unobserve(el); } }); }, { threshold: 0.4 }); counters.forEach(c => counterObserver.observe(c));  document.querySelectorAll('.countdown-days').forEach(el => { const target = new Date(el.getAttribute('data-countdown') + 'T00:00:00'); const today = new Date(); today.setHours(0,0,0,0); const diffDays = Math.ceil((target - today) / (1000*60*60*24)); el.innerText = diffDays > 0 ? diffDays : (diffDays === 0 ? 'Hari ini' : 'Selesai'); });  renderTakwimEvents([ { nama: 'Matriks Tahun 4', tarikhMula: '2026-10-06', tarikhTamat: '2026-10-08' }, { nama: 'Peperiksaan UPDLP', tarikhMula: '2026-10-12', tarikhTamat: '2026-10-16' }, { nama: 'Cuti Tahun Baru Cina', tarikhMula: '2026-02-16', tarikhTamat: '2026-02-20' }, { nama: 'Cuti Penggal 1', tarikhMula: '2026-03-21', tarikhTamat: '2026-03-29' }, { nama: 'Cuti Pertengahan Tahun', tarikhMula: '2026-05-23', tarikhTamat: '2026-06-07' }, { nama: 'Cuti Penggal 2', tarikhMula: '2026-08-29', tarikhTamat: '2026-09-06' }, { nama: 'Cuti Deepavali (KPM)', tarikhMula: '2026-11-09', tarikhTamat: '2026-11-09' }, { nama: 'Cuti Akhir Persekolahan 2026', tarikhMula: '2026-12-05', tarikhTamat: '2026-12-31' }, { nama: 'Hari Sarawak', tarikhMula: '2026-07-22', tarikhTamat: '2026-07-22' }, { nama: 'Maulidur Rasul', tarikhMula: '2026-08-25', tarikhTamat: '2026-08-25' }, { nama: 'Hari Kebangsaan', tarikhMula: '2026-08-31', tarikhTamat: '2026-08-31' }, { nama: 'Hari Malaysia', tarikhMula: '2026-09-16', tarikhTamat: '2026-09-16' }, { nama: 'Harijadi Yang di-Pertua Negeri Sarawak', tarikhMula: '2026-10-10', tarikhTamat: '2026-10-10' }, { nama: 'Hari Krismas', tarikhMula: '2026-12-25', tarikhTamat: '2026-12-25' } ]);  const CMS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypJbiN7WhcGZvII2P21z5THtfMMOAi0FG33kD3Xmc-LYLlhUsKyBSVfZ4zoYD6y7JY/exec"; loadPengumumanTicker(); const defaultDb = { 'Pengurusan': { icon:'briefcase', desc:'Carta organisasi, dasar & peraturan sekolah.', content:'Sila rujuk pihak pengurusan sekolah untuk maklumat lanjut mengenai carta organisasi dan dasar sekolah.' }, 'Kurikulum': { icon:'book-open', desc:'Pengurusan akademik & peningkatan mutu pengajaran.', content:'Unit Kurikulum bertanggungjawab menyelaraskan pengajaran dan pembelajaran di seluruh sekolah.' }, 'Kokurikulum': { icon:'trophy', desc:'Sukan, permainan, kelab & persatuan.', content:'Unit Kokurikulum menguruskan aktiviti sukan, kelab dan persatuan murid sepanjang sesi persekolahan.' }, 'Hal Ehwal Murid': { icon:'shield-check', desc:'Kebajikan, disiplin & keselamatan murid.', content:'Unit Hal Ehwal Murid (HEM) menguruskan kebajikan, disiplin dan keselamatan murid di sekolah.' }, 'Prasekolah': { icon:'baby', desc:'Pendidikan awal kanak-kanak sebelum darjah satu.', content:'Kelas Prasekolah SK Krangan menyediakan asuhan dan pembelajaran awal yang menyeronokkan untuk murid.' } }; let cmsRemoteCache = null; function loadDb(){ if(cmsRemoteCache) return cmsRemoteCache; try{ const saved = JSON.parse(localStorage.getItem('skk_db')); if(saved && typeof saved==='object') return saved; }catch(e){} return {}; } function getUnitContent(name){ const db = loadDb(); if(typeof db[name] === 'string' && db[name].trim() !== '') return db[name]; if(normUnitNama(name) === 'pengurusan' && typeof db['Pentadbiran'] === 'string' && db['Pentadbiran'].trim() !== '') return db['Pentadbiran']; return defaultDb[name].content; } const CONTENT_SECTION_LABELS = ['TAGLINE HERO', 'PETIKAN MOTIVASI', 'PENGENALAN', 'OBJEKTIF UTAMA', 'PROGRAM & AKTIVITI SEPANJANG TAHUN', 'FOKUS SEMASA']; const CONTENT_SECTION_ICONS = { 'PENGENALAN':'info', 'OBJEKTIF UTAMA':'target', 'PROGRAM & AKTIVITI SEPANJANG TAHUN':'calendar-days', 'FOKUS SEMASA':'sparkles' }; const SECTION_ACCENT = { 'PENGENALAN':{bg:'bg-mist',iconBg:'bg-white shadow-sm',iconColor:'text-navy'}, 'OBJEKTIF UTAMA':{bg:'bg-mist',iconBg:'bg-white shadow-sm',iconColor:'text-gold'}, 'PROGRAM & AKTIVITI SEPANJANG TAHUN':{bg:'bg-mist',iconBg:'bg-white shadow-sm',iconColor:'text-crimson'}, 'FOKUS SEMASA':{bg:'bg-navy text-white',iconBg:'bg-white/15',iconColor:'text-gold'} }; const OBJ_ICONS = ['target','star','award','trending-up','users','check-circle','flag','lightbulb']; const CARD_COLORS = [ {bg:'bg-gold-soft',icon:'text-gold'}, {bg:'bg-blue-100',icon:'text-blue-600'}, {bg:'bg-emerald-100',icon:'text-emerald-600'}, {bg:'bg-purple-100',icon:'text-purple-600'} ]; function parseNumberedItems(raw){ const lines = raw.split('\n').map(l => l.trim()).filter(Boolean); const intro = []; const items = []; lines.forEach(line => { const m = line.match(/^(\d+)[.)]\s*(.+)/); if(m) items.push(m[2]); else if(items.length === 0) intro.push(line); else items[items.length - 1] += ' ' + line; }); return { intro, items }; } function renderColorGrid(items, big){ return `<div class="grid sm:grid-cols-2 gap-3">${items.map((it,i) => { const c = CARD_COLORS[i % CARD_COLORS.length]; return `<div class="relative bg-white rounded-2xl p-4 border border-line overflow-hidden"><div class="flex gap-3 items-start relative z-10"><div class="w-10 h-10 rounded-xl ${c.bg} flex items-center justify-center shrink-0"><i data-lucide="${OBJ_ICONS[i % OBJ_ICONS.length]}" class="w-5 h-5 ${c.icon}"></i></div><p class="text-base sm:text-lg leading-snug pt-2 flex-1 ${big ? 'pr-6' : ''}">${it}</p></div>${big ? `<span class="absolute bottom-0 right-3 text-4xl font-black ${c.icon} opacity-10 select-none">${String(i+1).padStart(2,'0')}</span>` : ''}</div>`; }).join('')}</div>`; } function renderStructuredContent(text){ const labelPattern = CONTENT_SECTION_LABELS.join('|'); const re = new RegExp(`(${labelPattern})\\n([\\s\\S]*?)(?=\\n(?:${labelPattern})\\n|$)`, 'g'); let match, html = '', found = false; while((match = re.exec(text)) !== null){ found = true; const label = match[1]; if(label === 'TAGLINE HERO' || label === 'PETIKAN MOTIVASI') continue; const raw = match[2].trim(); const icon = CONTENT_SECTION_ICONS[label] || 'file-text'; let body; if(label === 'PROGRAM & AKTIVITI SEPANJANG TAHUN' && raw){ const rows = raw.split('\n').map(l => l.trim()).filter(Boolean).map(line => { const i = line.indexOf('::'); return i > -1 ? { tarikh: line.slice(0,i).trim(), nama: line.slice(i+2).trim() } : { tarikh: '', nama: line }; }); body = `<div>${rows.map((p, idx) => `<div class="relative flex gap-4 ${idx < rows.length - 1 ? 'pb-5' : ''}">${idx < rows.length - 1 ? '<div class="absolute left-[15px] top-[34px] bottom-0 w-px bg-line"></div>' : ''}<div class="w-8 h-8 rounded-full bg-crimson-soft flex items-center justify-center shrink-0 relative z-10 ring-4 ring-white"><i data-lucide="calendar" class="w-3.5 h-3.5 text-crimson"></i></div><div class="min-w-0 flex-1 pt-0.5">${p.tarikh ? `<span class="inline-block bg-crimson-soft text-crimson text-xs font-bold px-2.5 py-1 rounded-full mb-1.5">${formatTarikhMy(p.tarikh)}</span>` : ''}<p class="text-ink-soft">${p.nama}</p></div></div>`).join('')}</div>`; } else if(label === 'OBJEKTIF UTAMA' && raw){ const { intro, items } = parseNumberedItems(raw); body = items.length ? (intro.length ? `<p class="mb-4">${intro.join(' ')}</p>` : '') + renderColorGrid(items, true) : raw.replace(/\n/g,'<br>'); } else if(label === 'FOKUS SEMASA' && raw){ const { intro, items } = parseNumberedItems(raw); body = items.length ? (intro.length ? `<p class="mb-4">${intro.join(' ')}</p>` : '') + renderColorGrid(items, false) : raw.replace(/\n/g, '<br>'); } else if(label === 'PENGENALAN' && raw){ const { intro, items } = parseNumberedItems(raw); const introHtml = intro.length ? intro.map(p => `<p class="mb-3 last:mb-0">${p}</p>`).join('') : (items.length ? '' : raw.replace(/\n/g,'<br>')); let komponenHtml = ''; if(items.length){ komponenHtml = `<div class="mt-5 pt-5 border-t border-line"><p class="text-xs font-bold uppercase tracking-wider text-ink-faint mb-2.5">Komponen Utama</p><div class="space-y-2">${items.map((it,i) => { const c = CARD_COLORS[i % CARD_COLORS.length]; return `<div class="flex items-center gap-2.5 bg-mist rounded-xl px-3 py-2.5"><div class="w-7 h-7 rounded-lg ${c.bg} flex items-center justify-center shrink-0"><i data-lucide="${OBJ_ICONS[i % OBJ_ICONS.length]}" class="w-3.5 h-3.5 ${c.icon}"></i></div><p class="text-base">${it}</p></div>`; }).join('')}</div></div>`; } body = introHtml + komponenHtml; } else { body = raw.replace(/\n/g, '<br>'); } html += `<div class="mb-6 last:mb-0 bg-mist rounded-3xl border border-line p-6 sm:p-7"><div class="flex items-center gap-2.5 mb-4"><div class="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center shrink-0"><i data-lucide="${icon}" class="w-4.5 h-4.5 text-navy"></i></div><p class="text-base font-bold uppercase tracking-wider text-gold">${label}</p></div><div>${body}</div></div>`; } return found ? html : text.replace(/\n/g, '<br>'); } function extractHeroFields(text){ const labelPattern = CONTENT_SECTION_LABELS.join('|'); const re = new RegExp(`(${labelPattern})\\n([\\s\\S]*?)(?=\\n(?:${labelPattern})\\n|$)`, 'g'); let match, tagline = '', quote = ''; while((match = re.exec(text)) !== null){ if(match[1] === 'TAGLINE HERO') tagline = match[2].trim(); if(match[1] === 'PETIKAN MOTIVASI') quote = match[2].trim(); } return { tagline, quote }; } async function syncCmsFromBackend(){ if(!CMS_SCRIPT_URL || CMS_SCRIPT_URL.includes('PLACEHOLDER')) return; try{ const res = await fetch(CMS_SCRIPT_URL); if(!res.ok) throw new Error('rangkaian gagal'); const remote = await res.json(); cmsRemoteCache = remote; localStorage.setItem('skk_db', JSON.stringify(remote)); renderUnitGrid(); }catch(e){   } } let unitImagesCache = []; let unitReportsCache = []; let unitCartaCache = []; let unitMinitCache = []; async function syncMediaFromBackend(){ if(!CMS_SCRIPT_URL || CMS_SCRIPT_URL.includes('PLACEHOLDER')) return; try{ const [imgRes, repRes, cartaRes, minitRes] = await Promise.all([ fetch(CMS_SCRIPT_URL + '?action=images'), fetch(CMS_SCRIPT_URL + '?action=reports'), fetch(CMS_SCRIPT_URL + '?action=carta'), fetch(CMS_SCRIPT_URL + '?action=minit') ]); if(imgRes.ok){ const d = await imgRes.json(); unitImagesCache = Array.isArray(d) ? d : []; } if(repRes.ok){ const d = await repRes.json(); unitReportsCache = Array.isArray(d) ? d : []; } if(cartaRes.ok){ const d = await cartaRes.json(); unitCartaCache = Array.isArray(d) ? d : []; } if(minitRes.ok){ const d = await minitRes.json(); unitMinitCache = Array.isArray(d) ? d : []; } if(currentOpenUnit) renderUnitPageContent(currentOpenUnit); }catch(e){   } } function formatTarikhMy(isoDate){ if(!isoDate) return ''; const bulanNames = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember']; const parts = String(isoDate).split('-'); if(parts.length !== 3) return isoDate; const [y,m,d] = parts; return `${parseInt(d,10)} ${bulanNames[parseInt(m,10)-1] || ''} ${y}`; }  function renderTakwimEvents(events){
   const today = new Date(); today.setHours(0,0,0,0);
   const upcoming = events.filter(ev => { const endDate = new Date((ev.tarikhTamat || ev.tarikhMula) + 'T23:59:59'); return endDate >= today; }).sort((a, b) => new Date(a.tarikhMula) - new Date(b.tarikhMula));
   latestUpcomingTakwim = upcoming;
@@ -834,26 +1149,38 @@ function groupGaleriPhotos(photos){
   });
   return order.map(k => groupsMap.get(k));
 }
+let galeriShown = 16, galeriToken = 0, galeriLastCols = 0; const galeriRatioCache = {};
+function galeriCols(){ const w = window.innerWidth; return w >= 1024 ? 4 : (w >= 640 ? 3 : 2); }
+function galeriGetRatio(url){ if(galeriRatioCache[url]) return Promise.resolve(galeriRatioCache[url]); return new Promise(res => { const im = new Image(); const done = r => { galeriRatioCache[url] = r; res(r); }; im.onload = () => done(im.naturalWidth ? im.naturalHeight / im.naturalWidth : 1); im.onerror = () => done(1); setTimeout(() => { if(!galeriRatioCache[url]) done(0.75); }, 12000); im.src = url; }); }
 function renderGaleriGrid(photos){
   galeriGroups = groupGaleriPhotos(photos);
   const grid = document.getElementById('galeri-grid');
   if(!grid) return;
-  if(!photos.length){ grid.innerHTML = `<div class="col-span-full text-center text-ink-faint text-base py-10">Tiada foto galeri lagi.</div>`; return; }
-  grid.innerHTML = galeriGroups.map((g, gi) => {
-    const cover = g.photos[0];
-    const label = [g.namaProgram, g.tempat].filter(Boolean).join(' &bull; ');
-    const isAlbum = g.photos.length > 1;
-    return `
-      <button onclick="openGaleriAlbum(${gi})" class="lazy-bg aspect-square rounded-2xl overflow-hidden relative group" data-bg="${cover.urlFoto}">
-        <div class="absolute inset-0 bg-navy-deep/0 group-hover:bg-navy-deep/30 transition-all flex items-center justify-center">
-          <i data-lucide="${isAlbum ? 'images' : 'search'}" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-all"></i>
-        </div>
-        ${isAlbum ? `<div class="absolute top-2 right-2 bg-navy-deep/80 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><i data-lucide="images" class="w-3 h-3"></i>${g.photos.length}</div>` : ''}
-        ${label ? `<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-navy-deep/90 to-transparent text-white text-sm font-semibold px-3 py-3 pt-8 text-left truncate">${label}</div>` : ''}
-      </button>`;
-  }).join('');
-  lucide.createIcons(); observeLazyBg(grid);
+  if(!photos.length){ grid.innerHTML = `<div class="w-full text-center text-ink-faint text-base py-10">Tiada foto galeri lagi.</div>`; const m = document.getElementById('galeri-more'); if(m) m.innerHTML = ''; return; }
+  galeriLayout();
 }
+/* Susunan gaya Pinterest: foto masuk ke lajur yang paling pendek; nisbah asal gambar dikekalkan (dihadkan supaya tak terlalu tinggi/pendek) */
+function galeriLayout(){
+  const grid = document.getElementById('galeri-grid'); if(!grid || !galeriGroups.length) return;
+  const token = ++galeriToken; const list = galeriGroups.slice(0, galeriShown);
+  Promise.all(list.map(g => galeriGetRatio(g.photos[0].urlFoto))).then(ratios => {
+    if(token !== galeriToken) return;
+    const n = galeriCols(); galeriLastCols = n;
+    const cols = Array.from({length:n}, () => ({ h:0, html:'' }));
+    list.forEach((g, gi) => {
+      const r = Math.min(1.5, Math.max(0.66, ratios[gi] || 1));
+      let c = cols[0]; cols.forEach(x => { if(x.h < c.h - 0.001) c = x; });
+      c.h += r + 0.04;
+      const cover = g.photos[0]; const label = [g.namaProgram, g.tempat].filter(Boolean).join(' &bull; '); const isAlbum = g.photos.length > 1;
+      c.html += `<button type="button" onclick="openGaleriAlbum(${gi})" class="gal-card group" style="aspect-ratio:1 / ${r.toFixed(3)};--d:${gi % 8}" aria-label="${(label || 'Foto galeri').replace(/<[^>]*>/g,'').replace(/"/g,'&quot;')}"><img src="${cover.urlFoto}" alt="${(label || 'Foto galeri sekolah').replace(/<[^>]*>/g,'').replace(/"/g,'&quot;')}" loading="lazy" decoding="async">${isAlbum ? `<div class="gal-badge"><i data-lucide="images" class="w-3 h-3"></i>${g.photos.length}</div>` : ''}${label ? `<div class="gal-cap">${label}</div>` : ''}</button>`;
+    });
+    grid.innerHTML = cols.map(c => `<div class="gal-col">${c.html}</div>`).join('');
+    const more = document.getElementById('galeri-more');
+    if(more) more.innerHTML = galeriGroups.length > galeriShown ? `<button type="button" onclick="galeriShown += 12; galeriLayout();" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-navy text-white font-bold text-base shadow-lg hover:bg-navy-deep transition-colors">Lihat lagi <span class="text-white/70 font-semibold">(${galeriGroups.length - galeriShown})</span></button>` : '';
+    lucide.createIcons();
+  });
+}
+(() => { let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if(galeriGroups.length && galeriCols() !== galeriLastCols) galeriLayout(); }, 250); }); })();
 function openGaleriAlbum(groupIndex, photoIndex){
   currentGaleriGroupIdx = groupIndex; currentGaleriPhotoIdx = photoIndex || 0;
   renderGaleriLightboxPhoto();
@@ -887,7 +1214,138 @@ function closeGaleriLightbox(event){ if(event && event.target.closest('img')) re
       <button onclick="openUnitPage('${name}')" class="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-ink-soft hover:bg-mist hover:text-ink text-base font-semibold text-left">
         <i data-lucide="${defaultDb[name].icon}" class="w-4 h-4 text-navy shrink-0"></i> ${name}
       </button>`).join(''); const navUnitDropdown = document.getElementById('nav-unit-dropdown'); if(navUnitDropdown) navUnitDropdown.innerHTML = navDropdownHtml; const mobileUnitDropdown = document.getElementById('mobile-unit-dropdown'); if(mobileUnitDropdown){ mobileUnitDropdown.innerHTML = Object.keys(defaultDb).map(name => `
-        <button onclick="document.getElementById('mobile-menu').classList.add('hidden'); openUnitPage('${name}')" class="py-2 text-left text-base text-ink-faint">&rarr; ${name}</button>`).join(''); } lucide.createIcons(); } let currentOpenUnit = null; let currentUnitTab = 'content'; const UNIT_TABS = ['content', 'carta', 'minit', 'galeri', 'reports']; function normUnitNama(x){ x = (x || '').trim().toLowerCase(); return x === 'pentadbiran' ? 'pengurusan' : x; } /* nama lama "Pentadbiran" disamakan dengan "Pengurusan" */ function unitMatches(a, b){ return normUnitNama(a) === normUnitNama(b); } function renderUnitPageContent(name){ const images = unitImagesCache.filter(i => unitMatches(i.unit, name)); const contentText = getUnitContent(name); const hero = extractHeroFields(contentText); const heroBox = document.getElementById('unit-hero-banner'); if(heroBox){ heroBox.innerHTML = `
+        <button onclick="document.getElementById('mobile-menu').classList.add('hidden'); openUnitPage('${name}')" class="py-2 text-left text-base text-ink-faint">&rarr; ${name}</button>`).join(''); } lucide.createIcons(); } let currentOpenUnit = null; let currentUnitTab = 'content'; const UNIT_TABS = ['content', 'carta', 'minit', 'galeri', 'reports']; function normUnitNama(x){ x = (x || '').trim().toLowerCase(); return x === 'pentadbiran' ? 'pengurusan' : x; } /* nama lama "Pentadbiran" disamakan dengan "Pengurusan" */ function unitMatches(a, b){ return normUnitNama(a) === normUnitNama(b); } const UP_CFG = {
+  'pengurusan': { label:'Pengurusan', h1:'Pengurusan Cekap,', h2:'Sekolah Cemerlang.', who:['utama'], lead:'Merancang, menyelaras, melaksana dan memantau segala aspek pentadbiran bagi memastikan sekolah berjalan lancar dan berkesan.', pTitle:'Tiga Tonggak Pengurusan Sekolah', carta:'Kenali pasukan yang menggerakkan pengurusan sekolah.',
+    pillars:[ { t:'Merancang & Menyelaras', x:'Menyusun hala tuju dan menyelaras segala aspek pentadbiran sekolah supaya setiap unit bergerak seiring.', i:'compass' }, { t:'Melaksana', x:'Melaksanakan program dan operasi harian dengan teratur bagi memastikan pengoperasian sekolah berjalan lancar dan berkesan.', i:'clipboard-check' }, { t:'Memantau', x:'Memantau kemajuan secara berterusan bagi menyokong pencapaian visi, misi dan matlamat sekolah.', i:'chart-no-axes-combined' } ] },
+  'kurikulum': { label:'Kurikulum', h1:'Pembelajaran Bermakna,', h2:'Murid Cemerlang.', who:['kuri'], lead:'Menyelaraskan pengajaran dan pembelajaran di seluruh sekolah bagi meningkatkan mutu akademik murid.', pTitle:'Tiga Tonggak Kurikulum', carta:'Kenali pasukan yang menggerakkan kurikulum sekolah.',
+    pillars:[ { t:'Pengajaran & Pembelajaran', x:'Menyelaraskan pengajaran dan pembelajaran di seluruh sekolah supaya setiap murid mendapat pengalaman belajar yang bermakna.', i:'book-open' }, { t:'Mutu Akademik', x:'Merancang dan melaksanakan program peningkatan mutu akademik untuk mengukuhkan pencapaian murid.', i:'trending-up' }, { t:'Pemantauan & Penilaian', x:'Memantau pelaksanaan kurikulum dan kemajuan murid secara berterusan.', i:'clipboard-check' } ] },
+  'hal ehwal murid': { label:'Hal Ehwal Murid', h1:'Murid Terjaga,', h2:'Sekolah Sejahtera.', who:['hem'], lead:'Menguruskan kebajikan, disiplin dan keselamatan murid supaya mereka belajar dalam suasana yang selamat dan kondusif.', pTitle:'Tiga Tonggak Hal Ehwal Murid', carta:'Kenali pasukan yang menjaga kebajikan murid.',
+    pillars:[ { t:'Kebajikan Murid', x:'Memastikan kebajikan dan keperluan asas murid diberi perhatian sewajarnya.', i:'heart-handshake' }, { t:'Disiplin Murid', x:'Memupuk disiplin dan sahsiah murid melalui pendekatan yang positif dan berterusan.', i:'shield-check' }, { t:'Keselamatan Murid', x:'Menjaga keselamatan murid sepanjang berada di dalam dan di sekitar kawasan sekolah.', i:'life-buoy' } ] },
+  'kokurikulum': { label:'Kokurikulum', h1:'Aktif Bersama,', h2:'Berjaya Bersama.', who:['koko'], lead:'Menguruskan aktiviti sukan, permainan, kelab dan persatuan murid sepanjang sesi persekolahan.', pTitle:'Tiga Tonggak Kokurikulum', carta:'Kenali pasukan yang menggerakkan aktiviti kokurikulum.',
+    pillars:[ { t:'Sukan & Permainan', x:'Menganjurkan aktiviti sukan dan permainan bagi membina kecergasan dan semangat berpasukan.', i:'trophy' }, { t:'Kelab & Persatuan', x:'Menggalakkan penglibatan murid dalam kelab dan persatuan mengikut minat masing-masing.', i:'users' }, { t:'Pembangunan Sahsiah', x:'Mengembangkan bakat, kepimpinan dan sahsiah murid melalui pelbagai aktiviti.', i:'sparkles' } ] },
+  'prasekolah': { label:'Prasekolah', h1:'Permulaan Ceria,', h2:'Masa Depan Gemilang.', who:['kuri','hem','utama','koko'], group:true, lead:'Memberi asuhan dan pembelajaran awal yang menyeronokkan untuk murid sebelum melangkah ke Tahun 1.', pTitle:'Tiga Tonggak Prasekolah', carta:'Kenali pasukan yang membimbing murid prasekolah.',
+    pillars:[ { t:'Asuhan Awal', x:'Memberi asuhan yang penyayang supaya murid berasa selamat dan seronok datang ke sekolah.', i:'baby' }, { t:'Belajar Melalui Bermain', x:'Merancang pembelajaran yang menyeronokkan bagi menyuburkan rasa ingin tahu murid.', i:'puzzle' }, { t:'Persediaan ke Tahun 1', x:'Menyediakan murid dari segi kemahiran asas dan sosial sebelum memasuki Tahun 1.', i:'graduation-cap' } ] }
+};
+function upCfg(name){ return UP_CFG[normUnitNama(name)] || null; }
+const UP_WHO = { utama:{ src:'pk-gb.png', cap:'Guru Besar', find:p => parseInt(p.tier,10) === 1 }, kuri:{ src:'pk-kurikulum.png', cap:'PK Kurikulum', find:p => /kanan\s+kurikulum/i.test(p.role || '') }, hem:{ src:'pk-hem.png', cap:'PK Hal Ehwal Murid', find:p => /hal\s+ehwal\s+murid/i.test(p.role || '') && parseInt(p.tier,10) === 2 }, koko:{ src:'pk-koko.png', cap:'PK Kokurikulum', find:p => /kokurikulum/i.test(p.role || '') } };
+function upWho(key){ const w = UP_WHO[key]; const list = (typeof orgChart !== 'undefined' ? orgChart : []); const p = list.find(w.find) || { name:'' }; return { key:key, src:w.src, alt:(window.PK_ALT || {})[key] || '', cap:w.cap, name:p.name }; }
+function upImg(w, cls, hi){ const first = w.alt || w.src; return `<img ${cls ? 'class="' + cls + '" ' : ''}src="${first}" alt="${upPlain(w.name || w.cap)}" decoding="async"${(hi && w.alt) ? ' data-hi="' + w.src + '"' : ''} onerror="this.style.visibility='hidden'">`; }
+function upSecRaw(text, label){ const lp = CONTENT_SECTION_LABELS.join('|'); const re = new RegExp(`(${lp})\\n([\\s\\S]*?)(?=\\n(?:${lp})\\n|$)`, 'g'); let m; while((m = re.exec(text)) !== null){ if(m[1] === label) return m[2].trim(); } return ''; }
+function upStat(k){ const e = document.getElementById('stat-' + k); if(!e) return ''; const v = (e.getAttribute('data-target') || e.innerText || '').toString().trim(); return /^\d+$/.test(v) ? v : ''; }
+function upPlain(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function upLanding(name, contentText, hero){
+  const cfg = upCfg(name) || upCfg('Pengurusan'); const label = cfg.label;
+  const intro = upSecRaw(contentText, 'PENGENALAN'); const hasSec = /^(PENGENALAN|OBJEKTIF UTAMA|PROGRAM & AKTIVITI SEPANJANG TAHUN|FOKUS SEMASA)$/m.test(contentText);
+  let lead = intro ? parseNumberedItems(intro).intro.join(' ') || intro.replace(/\n/g,' ') : (hasSec ? '' : String(contentText || '').replace(/\n/g,' '));
+  if(!lead) lead = cfg.lead;
+  if(lead.length > 230) lead = lead.slice(0, 227).replace(/\s+\S*$/, '') + '…';
+  let headline = upPlain(cfg.h1) + '<br><em>' + upPlain(cfg.h2) + '</em>';
+  if(hero && hero.tagline){ const w = upPlain(hero.tagline).trim().split(/\s+/); const last = w.splice(Math.max(1, w.length - 2)).join(' '); headline = (w.join(' ') + ' <em>' + last + '</em>').trim(); }
+  const people = cfg.who.map(upWho); const main = people.find(w => w.key === (cfg.group ? 'utama' : cfg.who[0])) || people[0]; const gbW = upWho('utama');
+  const hst = [['murid','Murid'],['guru','Guru'],['staf','Kakitangan']].map(([k,l]) => [upStat(k), l]).filter(x => x[0]);
+  const spark = (c) => `<svg class="up-spark ${c}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg>`;
+  const star = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>';
+  const obj = upSecRaw(contentText, 'OBJEKTIF UTAMA'); const objItems = obj ? parseNumberedItems(obj).items : [];
+  const defaults = cfg.pillars;
+  const ICONS = ['compass','clipboard-check','chart-no-axes-combined','target','users','lightbulb'];
+  const objPara = (obj && !objItems.length); const cards = (objItems.length ? objItems.map((x, i) => ({ t:'Objektif ' + (i + 1), x:x, i:ICONS[i % ICONS.length] })) : (objPara ? [] : defaults));
+  const cardsHtml = cards.map((c, i) => `<article class="up-card up-r" style="--d:${(i % 3) * 110}ms"><div class="up-ico"><i data-lucide="${c.i}"></i></div><h3>${upPlain(c.t)}</h3><p>${upPlain(c.x)}</p>${String(c.x).length > 110 ? `<button type="button" class="up-more" onclick="upToggle(this)"><span>Baca lagi</span><i data-lucide="chevron-right"></i></button>` : ''}</article>`).join('');
+  const images = unitImagesCache.filter(i => unitMatches(i.unit, name)); const reports = unitReportsCache.filter(r => unitMatches(r.unit, name)); const minit = unitMinitCache.filter(m => unitMatches(m.unit, name)); const carta = unitCartaCache.filter(m => unitMatches(m.unit, name));
+  const albums = groupUnitImages(images).length;
+  const stats = [[carta.length,'Ahli pasukan unit'],[minit.length,'Minit mesyuarat dimuat naik'],[albums,'Album galeri aktiviti'],[reports.length,'Laporan eOPR']].filter(x => x[0] > 0);
+  const go = [['carta','Carta Organisasi','Kenali pasukan unit ini'],['minit','Minit Mesyuarat','Rujuk catatan dan keputusan mesyuarat'],['galeri','Galeri & Laporan','Lihat aktiviti dan laporan eOPR']];
+  const prog = upSecRaw(contentText, 'PROGRAM & AKTIVITI SEPANJANG TAHUN'); const progRows = prog ? prog.split('\n').map(l => l.trim()).filter(Boolean).map(line => { const k = line.indexOf('::'); return k > -1 ? { d: line.slice(0,k).trim(), n: line.slice(k+2).trim() } : { d:'', n: line }; }) : [];
+  const dark = progRows.length ? `<section class="up-dark up-r"><span class="up-eye">Sepanjang Tahun</span><h3 class="up-h">Program &amp; Aktiviti ${upPlain(label)}</h3><div class="up-dg">${progRows.map((p, i) => `<div class="up-dc up-r" style="--d:${(i % 3) * 100}ms"><div class="up-ico"><i data-lucide="calendar-days"></i></div><h4>${upPlain(p.n)}</h4>${p.d ? `<span>${upPlain(formatTarikhMy(p.d))}</span>` : ''}</div>`).join('')}</div></section>` : '';
+  const paras = t => String(t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${upPlain(x)}</p>`).join('');
+  const pen = intro ? parseNumberedItems(intro) : { intro: [], items: [] };
+  const penHtml = intro ? (pen.intro.map(x => `<p>${upPlain(x)}</p>`).join('') || (pen.items.length ? '' : paras(intro))) : (hasSec ? '' : paras(contentText));
+  const komp = pen.items.length ? `<div class="up-chips">${pen.items.map((x, i) => `<div class="up-chip"><em>${String(i + 1).padStart(2,'0')}</em><span>${upPlain(x)}</span></div>`).join('')}</div>` : '';
+  const infoSec = (penHtml || komp) ? `<section class="up-sec"><span class="up-eye up-r">Pengenalan</span><h3 class="up-h up-r">Tentang Unit ${upPlain(label)}</h3><div class="up-info up-r">${penHtml}${komp ? `<p class="up-sub-l">Komponen Utama</p>` + komp : ''}</div></section>` : '';
+  const focus = upSecRaw(contentText, 'FOKUS SEMASA'); const fp = focus ? parseNumberedItems(focus) : { intro: [], items: [] };
+  const focusSec = focus ? `<section class="up-sec"><span class="up-eye up-r">Hala Tuju</span><h3 class="up-h up-r">Fokus Semasa</h3>${fp.intro.length ? `<div class="up-info up-r" style="margin-bottom:22px">${fp.intro.map(x => `<p>${upPlain(x)}</p>`).join('')}</div>` : ''}${fp.items.length ? `<div class="up-focus">${fp.items.map((x, i) => `<div class="up-fc up-r" style="--d:${(i % 3) * 90}ms"><b>${String(i + 1).padStart(2,'0')}</b><p>${upPlain(x)}</p></div>`).join('')}</div>` : (fp.intro.length ? '' : `<div class="up-info up-r">${paras(focus)}</div>`)}</section>` : '';
+  const objParaSec = objPara ? `<section class="up-sec"><span class="up-eye up-r">Tonggak Utama</span><h3 class="up-h up-r">Objektif Utama Unit ${upPlain(label)}</h3><div class="up-info up-r">${paras(obj)}</div></section>` : '';
+  return `<div class="up">
+  <div class="up-hero up-r"><div class="up-hero-in${cfg.group ? ' grp' : ''}">
+    <div class="up-tx"><span class="up-badge">Unit Sekolah &bull; SK Krangan</span><h2>${headline}</h2><p class="up-lead">${upPlain(lead)}</p>
+      <div class="up-btns"><button type="button" class="up-btn p" onclick="switchUnitPageTab('carta')">Carta Organisasi <i data-lucide="arrow-right"></i></button><button type="button" class="up-btn s" onclick="switchUnitPageTab('galeri')"><i data-lucide="play"></i> Galeri Aktiviti</button></div>
+      ${hst.length ? `<div class="up-hstats">${hst.map(s => `<div><b>${upPlain(s[0])}</b><span>${s[1]}</span></div>`).join('')}</div>` : ''}</div>
+    ${cfg.group ? `<div class="up-ph grp"><div class="up-circle"></div>${people.map(w => upImg(w, w.key === 'utama' ? 'gb' : 'pk', false)).join('')}</div>` : `<div class="up-ph"><div class="up-circle"></div>${upImg(main, '', true)}<div class="up-name"><small>${upPlain(main.cap)}</small>${upPlain(main.name)}</div></div>`}
+  </div><button type="button" class="up-tab" aria-label="Tatal ke bawah" onclick="document.getElementById('up-s1').scrollIntoView({behavior:'smooth',block:'start'})"><i data-lucide="chevron-down"></i></button></div>
+  ${infoSec}
+  ${objParaSec}
+  ${cards.length ? `<section class="up-sec" id="up-s1"><span class="up-eye up-r">Tonggak Utama</span><h3 class="up-h up-r">${objItems.length ? 'Objektif Utama Unit ' + upPlain(label) : cfg.pTitle}</h3><div class="up-cards">${cardsHtml}</div></section>` : '<span id="up-s1"></span>'}
+  ${focusSec}
+  <section class="up-sec"><span class="up-eye up-r">Terokai</span><h3 class="up-h up-r">Segala Maklumat ${upPlain(label)} Dalam Satu Tempat</h3>
+    <div class="up-b${stats.length ? '' : ' two'}"><div class="up-r">${go.map((g, i) => `<button type="button" class="up-li" onclick="switchUnitPageTab('${g[0]}')"><em>0${i + 1}/</em><div><b>${g[1]}</b><small>${g[2]}</small></div><i data-lucide="arrow-right"></i></button>`).join('')}</div>
+      <div class="up-oval-w up-r" style="--d:120ms"><div class="up-oval"><div class="up-oval-in">${upImg(cfg.group ? gbW : main, '', true)}</div></div></div>
+      ${stats.length ? `<div class="up-sts up-r" style="--d:200ms">${stats.map(s => `<div class="up-sn"><b data-to="${s[0]}">0</b><span>${s[1]}</span></div>`).join('')}</div>` : ''}</div></section>
+  ${dark}
+  ${hero && hero.quote ? `<div class="up-quote up-r"><i data-lucide="quote"></i><p>&ldquo;${upPlain(hero.quote)}&rdquo;</p></div>` : ''}
+  </div>`;
+}
+function ogTree(list){
+  const seen = new Set(); list = (list || []).filter(m => { const k = String(m.name || '').trim().toLowerCase() + '|' + String(m.role || '').trim().toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
+  const tier = p => parseInt(p.tier, 10) || 3;
+  const gb = list.filter(p => tier(p) === 1), gpk = list.filter(p => tier(p) === 2), staf = list.filter(p => tier(p) >= 3); let html = '';
+  const nn = Math.min(Math.max(gpk.length,1),3);
+  if(gb.length) html += `<div class="og-t1">${gb.map(p => orgCard(p,'lg')).join('')}</div>`;
+  if(gb.length && (gpk.length || staf.length)) html += `<div class="og-stem"></div>`;
+  if(gpk.length){ html += `<div class="og-bracket" style="--n:${nn}"><i class="og-h"></i>${'<i class="og-s"></i>'.repeat(nn)}</div><div class="og-t2" style="--n:${nn}">${gpk.map(p => orgCard(p,'md')).join('')}</div>`; if(staf.length) html += `<div class="og-stem"></div>`; }
+  if(staf.length) html += `${(gb.length || gpk.length) ? '<p class="og-eyebrow">Ahli Pasukan</p>' : ''}<div class="og-grid">${staf.map(p => orgCard(p,'md')).join('')}</div>`;
+  return html;
+}
+function upHead(title, em, desc, n, label, unitLabel){
+  return `<div class="up-sub up-r"><div class="up-sub-in"><div class="up-sub-tx"><span class="up-badge">Unit ${upPlain(unitLabel)}</span><h2>${title} <em>${em}</em></h2><p>${desc}</p></div><div class="up-sub-chip"><b data-to="${n}">${n}</b><span>${label}</span></div></div></div>`;
+}
+function upEmpty(icon, txt){ return `<div class="up-empty up-r"><div class="up-ico"><i data-lucide="${icon}"></i></div><p style="margin:0">${txt}</p></div>`; }
+const upMas = { host:null, groups:[], shown:18, token:0, cols:0, fn:'openUnitGalleryAlbum' };
+function upMasLayout(){
+  const host = upMas.host; if(!host || !document.body.contains(host)) return; const token = ++upMas.token; const list = upMas.groups.slice(0, upMas.shown);
+  Promise.all(list.map(g => galeriGetRatio(g.photos[0].urlFoto))).then(ratios => {
+    if(token !== upMas.token) return; const n = galeriCols(); upMas.cols = n; const cols = Array.from({length:n}, () => ({ h:0, html:'' }));
+    list.forEach((g, gi) => { const r = Math.min(1.5, Math.max(0.66, ratios[gi] || 1)); let c = cols[0]; cols.forEach(x => { if(x.h < c.h - 0.001) c = x; }); c.h += r + 0.04; const cover = g.photos[0]; const label = upPlain([g.namaProgram, g.tempat].filter(Boolean).join(' • ')); const isAlbum = g.photos.length > 1;
+      c.html += `<button type="button" onclick="${upMas.fn}(${gi})" class="gal-card group" style="aspect-ratio:1 / ${r.toFixed(3)};--d:${gi % 8}" aria-label="${label || 'Foto galeri'}"><img src="${ogEsc(cover.urlFoto)}" alt="${label || 'Foto galeri unit'}" loading="lazy" decoding="async">${isAlbum ? `<div class="gal-badge"><i data-lucide="images" class="w-3 h-3"></i>${g.photos.length}</div>` : ''}${label ? `<div class="gal-cap">${label}</div>` : ''}</button>`; });
+    host.innerHTML = cols.map(c => `<div class="gal-col">${c.html}</div>`).join('');
+    const more = document.getElementById('up-gal-more'); if(more) more.innerHTML = upMas.groups.length > upMas.shown ? `<button type="button" onclick="upMas.shown += 12; upMasLayout();" class="up-btn p">Lihat lagi (${upMas.groups.length - upMas.shown})</button>` : '';
+    lucide.createIcons();
+  });
+}
+(() => { let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if(upMas.host && upMas.groups.length && galeriCols() !== upMas.cols) upMasLayout(); }, 250); }); })();
+function upSubPages(name){
+  const cfg = upCfg(name) || upCfg('Pengurusan');
+  const carta = unitCartaCache.filter(m => unitMatches(m.unit, name)).map(m => ({ name: m.nama, role: m.jawatan, tier: m.tier, photo: m.urlFoto }));
+  const minit = unitMinitCache.filter(m => unitMatches(m.unit, name)); const reports = unitReportsCache.filter(r => unitMatches(r.unit, name)); const groups = groupUnitImages(unitImagesCache.filter(i => unitMatches(i.unit, name)));
+  const wrap = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = `<div class="up">${html}</div>`; };
+  // Carta
+  wrap('unit-tab-carta', upHead('Carta', 'Organisasi', cfg.carta, carta.length, 'Ahli pasukan', cfg.label) + (carta.length ? `<div class="og og-js" data-og-scope>${ogTree(carta)}</div>` : upEmpty('users', 'Carta organisasi bagi unit ini belum tersedia.')));
+  const og = document.querySelector('#unit-tab-carta .og'); if(og) ogReveal(og);
+  // Minit
+  const ts = d => { const t = Date.parse(String(d || '').slice(0, 10)); return isNaN(t) ? 0 : t; };
+  const sorted = minit.slice().sort((a, b) => ts(b.meetingDate) - ts(a.meetingDate)); let body = '', lastY = null;
+  sorted.forEach((m, i) => { const t = ts(m.meetingDate); const y = t ? new Date(t).getFullYear() : 'Tanpa tarikh'; if(y !== lastY){ lastY = y; body += `<div class="up-yr">${y}</div>`; }
+    const dt = t ? formatTarikhMy(String(m.meetingDate).slice(0, 10)) : upPlain(m.meetingDate || '');
+    body += `<a href="${ogEsc(m.fileUrl)}" target="_blank" rel="noopener" class="up-mrow up-r" style="--d:${(i % 5) * 70}ms"><div class="up-ico"><i data-lucide="file-text"></i></div><div class="up-mtx"><b>${upPlain(m.title || 'Minit Mesyuarat')}</b><small>Mesyuarat Unit ${upPlain(cfg.label)}</small></div>${dt ? `<span class="up-d">${dt}</span>` : ''}<span class="up-go"><i data-lucide="arrow-up-right"></i></span></a>`; });
+  wrap('unit-tab-minit', upHead('Minit', 'Mesyuarat', 'Rekod dan catatan mesyuarat unit untuk rujukan warga sekolah.', minit.length, 'Dokumen', cfg.label) + (minit.length ? `<div class="up-mlist">${body}</div>` : upEmpty('file-text', 'Tiada minit mesyuarat dimuat naik bagi unit ini.')));
+  // Galeri
+  wrap('unit-tab-galeri', upHead('Galeri', 'Aktiviti', 'Detik-detik program dan aktiviti yang dilaksanakan.', groups.length, 'Album', cfg.label) + (groups.length ? `<div class="up-gal-cols" id="up-gal-host"></div><div class="gal-more" id="up-gal-more"></div>` : upEmpty('images', 'Galeri aktiviti bagi unit ini belum tersedia.')));
+  upMas.host = document.getElementById('up-gal-host'); upMas.groups = groups; upMas.shown = 18; if(upMas.host) upMasLayout();
+  // Laporan
+  window.currentUnitReportsForLightbox = reports;
+  wrap('unit-tab-reports', upHead('Laporan', 'eOPR', 'Laporan aktiviti eOPR yang disimpan bagi unit ini.', reports.length, 'Laporan', cfg.label) + (reports.length ? `<div class="up-rgrid">${reports.map((r, i) => `<button type="button" class="up-rep up-r" style="--d:${(i % 4) * 80}ms" onclick="openReportLightbox(${i})"><div class="up-rep-img lazy-bg lazy-bg-top" data-bg="${ogEsc(r.imageUrl)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i></div><b>${upPlain(r.title || 'Laporan')}</b>${r.programDate ? `<small>${upPlain(/^\d{4}-\d{2}-\d{2}/.test(String(r.programDate)) ? formatTarikhMy(String(r.programDate).slice(0,10)) : r.programDate)}</small>` : ''}</button>`).join('')}</div>` : upEmpty('image', 'Tiada laporan aktiviti disimpan bagi unit ini.')));
+  observeLazyBg(document.getElementById('unit-tab-reports'));
+}
+function upToggle(btn){ const c = btn.closest('.up-card'); const open = c.classList.toggle('open'); const sp = btn.querySelector('span'); if(sp) sp.textContent = open ? 'Tutup' : 'Baca lagi'; }
+function upInit(){
+  const roots = Array.from(document.querySelectorAll('.unit-page-tab-content .up')); if(!roots.length) return;
+  roots.forEach(r => r.querySelectorAll('img[data-hi]').forEach(im => { if(im.dataset.up) return; im.dataset.up = 1; const hi = new Image(); hi.onload = () => { im.src = hi.src; }; hi.src = im.dataset.hi; }));
+  const items = roots.flatMap(r => Array.from(r.querySelectorAll('.up-r'))); const showAll = () => items.forEach(el => el.classList.add('in'));
+  if(!('IntersectionObserver' in window)){ showAll(); return; }
+  roots.forEach(r => r.classList.add('up-js'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); e.target.querySelectorAll && e.target.querySelectorAll('[data-to]').forEach(upCount); if(e.target.hasAttribute && e.target.hasAttribute('data-to')) upCount(e.target); }), { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+  items.forEach(el => io.observe(el)); setTimeout(showAll, 5000);
+}
+function upCount(el){ const to = parseInt(el.getAttribute('data-to'), 10); if(!(to > 0) || el.dataset.done) return; el.dataset.done = 1; const t0 = performance.now(), dur = 1100; const tick = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+function renderUnitPageContent(name){ const images = unitImagesCache.filter(i => unitMatches(i.unit, name)); const contentText = getUnitContent(name); const hero = extractHeroFields(contentText); const heroBox = document.getElementById('unit-hero-banner'); if(heroBox){ heroBox.innerHTML = `
       <div class="relative overflow-hidden" style="background:linear-gradient(135deg,#0F2A4A,#16385E);">
         <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 80% 20%, white 1px, transparent 1px);background-size:22px 22px;"></div>
         <div class="max-w-[1400px] mx-auto px-5 sm:px-8 py-10 sm:py-14 relative z-10">
@@ -903,7 +1361,7 @@ function closeGaleriLightbox(event){ if(event && event.target.closest('img')) re
           <i data-lucide="quote" class="w-7 h-7 sm:w-8 sm:h-8 text-gold shrink-0"></i>
           <p class="text-white italic text-base sm:text-lg leading-snug">"${hero.quote}"</p>
         </div>` : ''}
-    `; observeLazyBg(document.getElementById('unit-tab-content'));
+    `; observeLazyBg(document.getElementById('unit-tab-content')); if(upCfg(name)){ document.getElementById('unit-tab-content').innerHTML = upLanding(name, contentText, hero); }
     document.getElementById('unit-tab-galeri').innerHTML = images.length ? `
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
           ${groupUnitImages(images).map((g, gi) => {
@@ -938,7 +1396,7 @@ function closeGaleriLightbox(event){ if(event && event.target.closest('img')) re
             </div>
             <p class="text-sm text-ink-soft mt-2 truncate font-semibold">${r.title || 'Laporan'}</p>
           </button>`).join('')}
-      </div>` : `<p class="text-center text-ink-faint text-base py-16">Tiada laporan aktiviti disimpan bagi unit ini.</p>`; lucide.createIcons(); observeLazyBg(document.getElementById('unit-tab-reports')); } function openReportLightbox(index){ const r = (window.currentUnitReportsForLightbox || [])[index]; if(!r) return; document.getElementById('galeri-lightbox-img').src = r.imageUrl; const parts = []; if(r.title) parts.push(r.title); if(r.programDate) parts.push(r.programDate); document.getElementById('galeri-lightbox-caption').innerText = parts.join(' \u2022 '); const lb = document.getElementById('galeri-lightbox'); lb.classList.remove('hidden'); lb.classList.add('flex'); } function switchUnitPageTab(tab){ currentUnitTab = tab; UNIT_TABS.forEach(t => { document.getElementById('unit-tab-' + t).classList.toggle('hidden', t !== tab); document.getElementById('unit-tab-btn-' + t).classList.toggle('active', t === tab); }); window.scrollTo({top:0, behavior:'instant'}); } let unitDataLoaded = false; function openUnitPage(name){ currentOpenUnit = name; document.getElementById('unit-page-title').innerText = name; renderUnitPageContent(name); switchUnitPageTab('content'); document.getElementById('section-unit-detail').classList.remove('hidden'); document.body.style.overflow = 'hidden';    if(!unitDataLoaded){ unitDataLoaded = true; Promise.all([syncCmsFromBackend(), syncMediaFromBackend()]).then(() => { renderUnitPageContent(currentOpenUnit); }); } } function closeUnitPage(){ currentOpenUnit = null; document.getElementById('section-unit-detail').classList.add('hidden'); document.body.style.overflow = ''; } renderUnitGrid(); renderOrgChart(); syncHomepageFromBackend();     if('requestIdleCallback' in window){ requestIdleCallback(() => syncGaleriFromBackend(), { timeout: 3000 }); } else { setTimeout(() => syncGaleriFromBackend(), 800); }
+      </div>` : `<p class="text-center text-ink-faint text-base py-16">Tiada laporan aktiviti disimpan bagi unit ini.</p>`; lucide.createIcons(); observeLazyBg(document.getElementById('unit-tab-reports')); if(upCfg(name)){ upSubPages(name); upInit(); } } function openReportLightbox(index){ const r = (window.currentUnitReportsForLightbox || [])[index]; if(!r) return; document.getElementById('galeri-lightbox-img').src = r.imageUrl; const parts = []; if(r.title) parts.push(r.title); if(r.programDate) parts.push(r.programDate); document.getElementById('galeri-lightbox-caption').innerText = parts.join(' \u2022 '); const lb = document.getElementById('galeri-lightbox'); lb.classList.remove('hidden'); lb.classList.add('flex'); } function switchUnitPageTab(tab){ currentUnitTab = tab; UNIT_TABS.forEach(t => { document.getElementById('unit-tab-' + t).classList.toggle('hidden', t !== tab); document.getElementById('unit-tab-btn-' + t).classList.toggle('active', t === tab); }); const hb = document.getElementById('unit-hero-banner'); if(hb) hb.style.display = upCfg(currentOpenUnit) ? 'none' : ''; window.scrollTo({top:0, behavior:'instant'}); const sd = document.getElementById('section-unit-detail'); if(sd) sd.scrollTo({top:0, behavior:'instant'}); } let unitDataLoaded = false; function openUnitPage(name){ currentOpenUnit = name; document.getElementById('unit-page-title').innerText = name; renderUnitPageContent(name); switchUnitPageTab('content'); document.getElementById('section-unit-detail').classList.remove('hidden'); document.body.style.overflow = 'hidden';    if(!unitDataLoaded){ unitDataLoaded = true; Promise.all([syncCmsFromBackend(), syncMediaFromBackend()]).then(() => { renderUnitPageContent(currentOpenUnit); }); } } function closeUnitPage(){ currentOpenUnit = null; document.getElementById('section-unit-detail').classList.add('hidden'); document.body.style.overflow = ''; } renderUnitGrid(); renderOrgChart(); syncHomepageFromBackend();     if('requestIdleCallback' in window){ requestIdleCallback(() => syncGaleriFromBackend(), { timeout: 3000 }); } else { setTimeout(() => syncGaleriFromBackend(), 800); }
 </script>
 <script id="pentadbir-js">
 (function(){
@@ -959,6 +1417,8 @@ const PENTADBIR_SEMUA = [
     teks:'Menyelia kokurikulum: persatuan, kelab, unit beruniform, sukan dan permainan bagi membina sahsiah dan bakat murid.',
     stiker:[['ball','circle','#C08A3E'],['trophy','round','#1B3A6B'],['flag','blob','#E3BE80'],['award','star','#2D5A9E']] }
 ];
+window.PK_ALT = {}; PENTADBIR_SEMUA.forEach(p => { if(p.alt && String(p.alt).indexOf('data:') === 0) window.PK_ALT[p.key] = p.alt; });
+
 
 
 /* ---------- ikon (garis) ---------- */
