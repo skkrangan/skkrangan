@@ -1230,6 +1230,7 @@ function upCfg(name){ return UP_CFG[normUnitNama(name)] || null; }
 const UP_WHO = { utama:{ src:'pk-gb.png', cap:'Guru Besar', find:p => parseInt(p.tier,10) === 1 }, kuri:{ src:'pk-kurikulum.png', cap:'PK Kurikulum', find:p => /kanan\s+kurikulum/i.test(p.role || '') }, hem:{ src:'pk-hem.png', cap:'PK Hal Ehwal Murid', find:p => /hal\s+ehwal\s+murid/i.test(p.role || '') && parseInt(p.tier,10) === 2 }, koko:{ src:'pk-koko.png', cap:'PK Kokurikulum', find:p => /kokurikulum/i.test(p.role || '') } };
 function upWho(key){ const w = UP_WHO[key]; const list = (typeof orgChart !== 'undefined' ? orgChart : []); const p = list.find(w.find) || { name:'' }; return { key:key, src:w.src, alt:(window.PK_ALT || {})[key] || '', cap:w.cap, name:p.name }; }
 function upImg(w, cls, hi){ const first = w.alt || w.src; return `<img ${cls ? 'class="' + cls + '" ' : ''}src="${first}" alt="${upPlain(w.name || w.cap)}" decoding="async"${(hi && w.alt) ? ' data-hi="' + w.src + '"' : ''} onerror="this.style.visibility='hidden'">`; }
+function upUniq(list){ const seen = new Set(); return (list || []).filter(m => { const k = String(m.name || m.nama || '').trim().toLowerCase() + '|' + String(m.role || m.jawatan || '').trim().toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; }); }
 function upSecRaw(text, label){ const lp = CONTENT_SECTION_LABELS.join('|'); const re = new RegExp(`(${lp})\\n([\\s\\S]*?)(?=\\n(?:${lp})\\n|$)`, 'g'); let m; while((m = re.exec(text)) !== null){ if(m[1] === label) return m[2].trim(); } return ''; }
 function upStat(k){ const e = document.getElementById('stat-' + k); if(!e) return ''; const v = (e.getAttribute('data-target') || e.innerText || '').toString().trim(); return /^\d+$/.test(v) ? v : ''; }
 function upPlain(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -1252,7 +1253,7 @@ function upLanding(name, contentText, hero){
   const cardsHtml = cards.map((c, i) => `<article class="up-card up-r" style="--d:${(i % 3) * 110}ms"><div class="up-ico"><i data-lucide="${c.i}"></i></div><h3>${upPlain(c.t)}</h3><p>${upPlain(c.x)}</p>${String(c.x).length > 110 ? `<button type="button" class="up-more" onclick="upToggle(this)"><span>Baca lagi</span><i data-lucide="chevron-right"></i></button>` : ''}</article>`).join('');
   const images = unitImagesCache.filter(i => unitMatches(i.unit, name)); const reports = unitReportsCache.filter(r => unitMatches(r.unit, name)); const minit = unitMinitCache.filter(m => unitMatches(m.unit, name)); const carta = unitCartaCache.filter(m => unitMatches(m.unit, name));
   const albums = groupUnitImages(images).length;
-  const stats = [[carta.length,'Ahli pasukan unit'],[minit.length,'Minit mesyuarat dimuat naik'],[albums,'Album galeri aktiviti'],[reports.length,'Laporan eOPR']].filter(x => x[0] > 0);
+  const stats = [[upUniq(carta).length,'Ahli pasukan unit'],[minit.length,'Minit mesyuarat dimuat naik'],[albums,'Album galeri aktiviti'],[reports.length,'Laporan eOPR']].filter(x => x[0] > 0);
   const go = [['carta','Carta Organisasi','Kenali pasukan unit ini'],['minit','Minit Mesyuarat','Rujuk catatan dan keputusan mesyuarat'],['galeri','Galeri & Laporan','Lihat aktiviti dan laporan eOPR']];
   const prog = upSecRaw(contentText, 'PROGRAM & AKTIVITI SEPANJANG TAHUN'); const progRows = prog ? prog.split('\n').map(l => l.trim()).filter(Boolean).map(line => { const k = line.indexOf('::'); return k > -1 ? { d: line.slice(0,k).trim(), n: line.slice(k+2).trim() } : { d:'', n: line }; }) : [];
   const dark = progRows.length ? `<section class="up-dark up-r"><span class="up-eye">Sepanjang Tahun</span><h3 class="up-h">Program &amp; Aktiviti ${upPlain(label)}</h3><div class="up-dg">${progRows.map((p, i) => `<div class="up-dc up-r" style="--d:${(i % 3) * 100}ms"><div class="up-ico"><i data-lucide="calendar-days"></i></div><h4>${upPlain(p.n)}</h4>${p.d ? `<span>${upPlain(formatTarikhMy(p.d))}</span>` : ''}</div>`).join('')}</div></section>` : '';
@@ -1317,7 +1318,7 @@ function upSubPages(name){
   const minit = unitMinitCache.filter(m => unitMatches(m.unit, name)); const reports = unitReportsCache.filter(r => unitMatches(r.unit, name)); const groups = groupUnitImages(unitImagesCache.filter(i => unitMatches(i.unit, name)));
   const wrap = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = `<div class="up">${html}</div>`; };
   // Carta
-  wrap('unit-tab-carta', upHead('Carta', 'Organisasi', cfg.carta, carta.length, 'Ahli pasukan', cfg.label) + (carta.length ? `<div class="og og-js" data-og-scope>${ogTree(carta)}</div>` : upEmpty('users', 'Carta organisasi bagi unit ini belum tersedia.')));
+  wrap('unit-tab-carta', upHead('Carta', 'Organisasi', cfg.carta, upUniq(carta).length, 'Ahli pasukan', cfg.label) + (carta.length ? `<div class="og og-js" data-og-scope>${ogTree(carta)}</div>` : upEmpty('users', 'Carta organisasi bagi unit ini belum tersedia.')));
   const og = document.querySelector('#unit-tab-carta .og'); if(og) ogReveal(og);
   // Minit
   const ts = d => { const t = Date.parse(String(d || '').slice(0, 10)); return isNaN(t) ? 0 : t; };
