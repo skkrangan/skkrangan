@@ -257,7 +257,7 @@
       <button onclick="masukPratontonTempatan()" class="w-full py-2.5 rounded-full border-2 border-dashed border-amber-400 text-amber-600 text-xs font-bold hover:bg-amber-50 transition-colors">
         🧪 Pratonton Tempatan (Aimuni Athirah - Guru ICT)
       </button>
-      <p class="text-[10px] text-amber-500 mt-1.5">Hanya untuk ujian tempatan - tak berfungsi di laman langsung.</p>
+      <p class="text-[10px] text-amber-500 mt-1.5">Hanya untuk ujian tempatan - tidak berfungsi di laman langsung.</p>
     </div>
 
     <div id="login-error" class="hidden text-left bg-crimson-soft border border-crimson/20 text-crimson text-sm rounded-2xl p-4 mt-2 flex gap-3">
@@ -336,14 +336,14 @@
           <div class="grid lg:grid-cols-2 gap-6 lg:items-start">
             <div class="space-y-5 min-w-0">
               <div class="bg-navy-50 rounded-2xl p-4 border border-navy-100 space-y-3">
-                <p class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i> Banner Hero Unit (pilihan)</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i> Sepanduk Utama Unit (pilihan)</p>
                 <div>
-                  <label class="text-[11px] font-bold text-ink-soft block mb-1">Tag Line Hero</label>
-                  <input type="text" id="cms-field-heroTagline" oninput="updateCmsContentPreview()" placeholder="Cth: Membangunkan Potensi Murid Melalui Sukan, Persatuan dan Badan Beruniform" class="w-full bg-white border border-line rounded-xl px-3 py-2.5 text-xs text-ink placeholder-ink-faint focus:ring-2 focus:ring-navy focus:outline-none">
+                  <label class="text-[11px] font-bold text-ink-soft block mb-1">Slogan Utama</label>
+                  <input type="text" id="cms-field-heroTagline" oninput="updateCmsContentPreview()" placeholder="Contoh: Membangunkan Potensi Murid Melalui Sukan, Persatuan dan Badan Beruniform" class="w-full bg-white border border-line rounded-xl px-3 py-2.5 text-xs text-ink placeholder-ink-faint focus:ring-2 focus:ring-navy focus:outline-none">
                 </div>
                 <div>
                   <label class="text-[11px] font-bold text-ink-soft block mb-1">Petikan Motivasi (dipaparkan di penghujung halaman unit)</label>
-                  <input type="text" id="cms-field-petikanMotivasi" oninput="updateCmsContentPreview()" placeholder="Cth: Kokurikulum Teras Kecemerlangan, Melahirkan Generasi Seimbang dan Berdaya Saing." class="w-full bg-white border border-line rounded-xl px-3 py-2.5 text-xs text-ink placeholder-ink-faint focus:ring-2 focus:ring-navy focus:outline-none">
+                  <input type="text" id="cms-field-petikanMotivasi" oninput="updateCmsContentPreview()" placeholder="Contoh: Kokurikulum Teras Kecemerlangan, Melahirkan Generasi Seimbang dan Berdaya Saing." class="w-full bg-white border border-line rounded-xl px-3 py-2.5 text-xs text-ink placeholder-ink-faint focus:ring-2 focus:ring-navy focus:outline-none">
                 </div>
               </div>
               <div>
@@ -356,7 +356,7 @@
                     <p class="text-[10px] font-bold uppercase tracking-wider text-navy mb-1">Cadangan AI</p>
                     <p class="ai-suggestion-text text-xs text-ink-soft leading-relaxed whitespace-pre-line"></p>
                     <div class="flex gap-2 mt-2">
-                      <button onclick="acceptAiSuggestion('cms-field-pengenalan')" class="text-[11px] font-bold text-white bg-navy hover:bg-navy-deep px-3 py-1.5 rounded-full">Guna Cadangan Ini</button>
+                      <button onclick="acceptAiSuggestion('cms-field-pengenalan')" class="text-[11px] font-bold text-white bg-navy hover:bg-navy-deep px-3 py-1.5 rounded-full">Gunakan Cadangan Ini</button>
                       <button onclick="dismissAiSuggestion('cms-field-pengenalan')" class="text-[11px] font-bold text-ink-soft hover:text-ink px-3 py-1.5">Buang</button>
                     </div>
                   </div>
@@ -389,7 +389,7 @@
                     <p class="text-[10px] font-bold uppercase tracking-wider text-navy mb-1">Cadangan AI</p>
                     <p class="ai-suggestion-text text-xs text-ink-soft leading-relaxed whitespace-pre-line"></p>
                     <div class="flex gap-2 mt-2">
-                      <button onclick="acceptAiSuggestion('cms-field-fokus')" class="text-[11px] font-bold text-white bg-navy hover:bg-navy-deep px-3 py-1.5 rounded-full">Guna Cadangan Ini</button>
+                      <button onclick="acceptAiSuggestion('cms-field-fokus')" class="text-[11px] font-bold text-white bg-navy hover:bg-navy-deep px-3 py-1.5 rounded-full">Gunakan Cadangan Ini</button>
                       <button onclick="dismissAiSuggestion('cms-field-fokus')" class="text-[11px] font-bold text-ink-soft hover:text-ink px-3 py-1.5">Buang</button>
                     </div>
                   </div>
@@ -398,9 +398,9 @@
               </div>
             </div>
             <div class="lg:sticky lg:top-6 lg:self-start">
-              <p class="text-xs font-bold uppercase tracking-wider text-ink-soft mb-3 flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Previu Laman Awam</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-ink-soft mb-3 flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Pratonton Laman Awam</p>
               <div id="cms-content-preview" class="bg-mist rounded-2xl p-6 text-sm text-ink-soft leading-relaxed max-h-[70vh] overflow-y-auto">
-                <p class="text-ink-faint italic">Previu akan terpapar di sini bila anda mula menaip...</p>
+                <p class="text-ink-faint italic">Pratonton akan terpapar di sini apabila anda mula menaip...</p>
               </div>
             </div>
           </div>
@@ -453,9 +453,9 @@
                 <span id="cms-carta-status" class="text-xs text-ink-faint ml-2"></span>
               </div>
               <div class="lg:sticky lg:top-6 lg:self-start">
-                <p class="text-xs font-bold uppercase tracking-wider text-ink-soft mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Previu Laman Awam</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-ink-soft mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Pratonton Laman Awam</p>
                 <div id="cms-carta-preview" class="grid sm:grid-cols-2 gap-2">
-                  <p class="text-xs text-ink-faint italic col-span-full">Previu senarai ahli akan terpapar di sini...</p>
+                  <p class="text-xs text-ink-faint italic col-span-full">Pratonton senarai ahli akan terpapar di sini...</p>
                 </div>
               </div>
             </div>
@@ -468,7 +468,7 @@
               <h3 class="text-sm font-bold uppercase tracking-wider text-ink">Minit Mesyuarat</h3>
             </div>
             <div class="grid sm:grid-cols-2 gap-3 mb-3">
-              <input id="minit-title" type="text" placeholder="Tajuk mesyuarat (cth. Mesyuarat Panitia Bil.1)" class="w-full bg-mist border border-line rounded-xl px-4 py-2.5 text-sm text-ink placeholder-ink-faint focus:ring-2 focus:ring-sky focus:outline-none">
+              <input id="minit-title" type="text" placeholder="Tajuk mesyuarat (contoh: Mesyuarat Panitia Bil. 1)" class="w-full bg-mist border border-line rounded-xl px-4 py-2.5 text-sm text-ink placeholder-ink-faint focus:ring-2 focus:ring-sky focus:outline-none">
               <input id="minit-date" type="date" class="w-full bg-mist border border-line rounded-xl px-4 py-2.5 text-sm text-ink focus:ring-2 focus:ring-navy focus:outline-none">
             </div>
             <div class="flex items-center gap-3 mb-4">
@@ -491,7 +491,7 @@
               <i data-lucide="clipboard-list" class="w-4 h-4 text-navy"></i>
               <h3 class="text-sm font-bold uppercase tracking-wider text-ink">Laporan eOPR</h3>
             </div>
-            <p class="text-[11px] text-ink-faint mb-3">Laporan dicipta melalui modul eOPR (butang "Simpan ke Portal"). Di sini anda boleh lihat, muat turun (Download OPR) &amp; padam.</p>
+            <p class="text-[11px] text-ink-faint mb-3">Laporan dicipta melalui modul eOPR (butang "Simpan ke Portal"). Di sini anda boleh melihat, memuat turun (Muat Turun OPR) dan memadam laporan.</p>
             <div id="cms-report-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
           </div>
 
@@ -530,7 +530,7 @@
                     <label class="text-[10px] font-bold uppercase text-ink-faint block mb-1">Kelas (Jumlah)</label>
                     <input type="number" id="hp-stat-kelas" oninput="updateHpStatistikPreview()" class="w-full bg-white border border-line rounded-lg px-3 py-2 text-sm text-ink focus:ring-2 focus:ring-navy focus:outline-none mb-2">
                     <div class="grid grid-cols-2 gap-2">
-                      <div><label class="text-[9px] font-bold uppercase text-ink-faint block mb-1">Pra Sekolah</label><input type="number" id="hp-stat-kelas-pra" oninput="updateHpStatistikPreview()" class="w-full bg-white border border-line rounded-lg px-2 py-1.5 text-xs text-ink focus:ring-2 focus:ring-navy focus:outline-none"></div>
+                      <div><label class="text-[9px] font-bold uppercase text-ink-faint block mb-1">Prasekolah</label><input type="number" id="hp-stat-kelas-pra" oninput="updateHpStatistikPreview()" class="w-full bg-white border border-line rounded-lg px-2 py-1.5 text-xs text-ink focus:ring-2 focus:ring-navy focus:outline-none"></div>
                       <div><label class="text-[9px] font-bold uppercase text-ink-faint block mb-1">Tahun 1-6</label><input type="number" id="hp-stat-kelas-tahun16" oninput="updateHpStatistikPreview()" class="w-full bg-white border border-line rounded-lg px-2 py-1.5 text-xs text-ink focus:ring-2 focus:ring-navy focus:outline-none"></div>
                     </div>
                   </div>
@@ -538,7 +538,7 @@
                 <button onclick="saveHpStatistik()" class="mt-3 text-xs font-bold bg-navy text-white px-4 py-2 rounded-full hover:bg-navy-deep transition-all">Simpan Statistik</button>
               </div>
               <div class="lg:sticky lg:top-6 lg:self-start">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Previu Laman Awam</p>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Pratonton Laman Awam</p>
                 <div id="hp-statistik-preview" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
               </div>
             </div>
@@ -575,7 +575,7 @@
                       <input type="text" id="hp-profil-kod" oninput="updateHpProfilPreview()" class="w-full bg-mist border border-line rounded-xl px-3 py-2.5 text-sm text-ink focus:ring-2 focus:ring-navy focus:outline-none">
                     </div>
                     <div>
-                      <label class="text-[10px] font-bold uppercase text-ink-faint block mb-1">Emel</label>
+                      <label class="text-[10px] font-bold uppercase text-ink-faint block mb-1">E-mel</label>
                       <input type="text" id="hp-profil-emel" oninput="updateHpProfilPreview()" class="w-full bg-mist border border-line rounded-xl px-3 py-2.5 text-sm text-ink focus:ring-2 focus:ring-navy focus:outline-none">
                     </div>
                     <div class="col-span-2">
@@ -591,7 +591,7 @@
                     <p class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-1.5"><i data-lucide="message-circle-heart" class="w-3.5 h-3.5"></i> Kata Alu-aluan Guru Besar (dipaparkan di laman utama)</p>
                     <div>
                       <label class="text-[11px] font-bold text-ink-soft block mb-1">Nama Guru Besar</label>
-                      <input type="text" id="hp-profil-nama-gb" oninput="updateHpProfilPreview()" placeholder="Cth: Stanley anak Ngawah" class="w-full bg-white border border-line rounded-xl px-3 py-2.5 text-xs text-ink placeholder-ink-faint focus:ring-2 focus:ring-navy focus:outline-none">
+                      <input type="text" id="hp-profil-nama-gb" oninput="updateHpProfilPreview()" placeholder="Contoh: Stanley anak Ngawah" class="w-full bg-white border border-line rounded-xl px-3 py-2.5 text-xs text-ink placeholder-ink-faint focus:ring-2 focus:ring-navy focus:outline-none">
                     </div>
                     <div>
                       <label class="text-[11px] font-bold text-ink-soft block mb-1">Foto Guru Besar</label>
@@ -611,14 +611,14 @@
                     </div>
                     <div>
                       <label class="text-[11px] font-bold text-ink-soft block mb-1">Kata Alu-aluan</label>
-                      <textarea id="hp-profil-kata-aluan" oninput="updateHpProfilPreview()" rows="4" placeholder="Cth: Assalamualaikum dan salam sejahtera. Selamat datang ke laman web rasmi SK Krangan..." class="w-full bg-white border border-line rounded-xl px-3 py-2.5 text-xs text-ink placeholder-ink-faint focus:ring-2 focus:ring-navy focus:outline-none"></textarea>
+                      <textarea id="hp-profil-kata-aluan" oninput="updateHpProfilPreview()" rows="4" placeholder="Contoh: Assalamualaikum dan salam sejahtera. Selamat datang ke laman web rasmi SK Krangan..." class="w-full bg-white border border-line rounded-xl px-3 py-2.5 text-xs text-ink placeholder-ink-faint focus:ring-2 focus:ring-navy focus:outline-none"></textarea>
                     </div>
                   </div>
                 </div>
                 <button onclick="saveHpProfil()" class="mt-3 text-xs font-bold bg-navy text-white px-4 py-2 rounded-full hover:bg-navy-deep transition-all">Simpan Profil</button>
               </div>
               <div class="lg:sticky lg:top-6 lg:self-start">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Previu Laman Awam</p>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Pratonton Laman Awam</p>
                 <div id="hp-profil-preview" class="bg-mist rounded-2xl p-5 text-sm text-ink-soft leading-relaxed space-y-2 max-h-[70vh] overflow-y-auto"></div>
               </div>
             </div>
@@ -637,7 +637,7 @@
                 <div><button onclick="saveHpTakwim()" class="mt-3 text-xs font-bold bg-navy text-white px-4 py-2 rounded-full hover:bg-navy-deep transition-all">Simpan Takwim</button></div>
               </div>
               <div class="lg:sticky lg:top-6 lg:self-start">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Previu Laman Awam</p>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Pratonton Laman Awam</p>
                 <div id="hp-takwim-preview" class="space-y-2"></div>
               </div>
             </div>
@@ -648,7 +648,7 @@
           <!-- Pengumuman (jalur atas laman utama) -->
           <div>
             <h3 class="font-bold text-ink mb-1">Pengumuman Penting (Jalur Atas)</h3>
-            <p class="text-[11px] text-ink-faint mb-3">Papar di jalur navy paling atas laman utama. Bila tiada pengumuman aktif, jalur automatik papar acara Takwim terdekat.</p>
+            <p class="text-[11px] text-ink-faint mb-3">Dipaparkan pada jalur biru tua di bahagian paling atas laman utama. Apabila tiada pengumuman aktif, jalur ini akan memaparkan acara Takwim yang terdekat secara automatik.</p>
             <div class="grid lg:grid-cols-2 gap-6 lg:items-start">
               <div class="min-w-0">
                 <div id="hp-pengumuman-list" class="space-y-3"></div>
@@ -656,7 +656,7 @@
                 <div><button onclick="saveHpPengumuman()" class="mt-3 text-xs font-bold bg-navy text-white px-4 py-2 rounded-full hover:bg-navy-deep transition-all">Simpan Pengumuman</button></div>
               </div>
               <div class="lg:sticky lg:top-6 lg:self-start">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Previu Jalur Atas</p>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Pratonton Jalur Atas</p>
                 <div id="hp-pengumuman-preview" class="space-y-2"></div>
               </div>
             </div>
@@ -675,7 +675,7 @@
                 <div><button onclick="saveHpCartaUtama()" class="mt-3 text-xs font-bold bg-navy text-white px-4 py-2 rounded-full hover:bg-navy-deep transition-all">Simpan Carta Organisasi</button></div>
               </div>
               <div class="lg:sticky lg:top-6 lg:self-start">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Previu Laman Awam</p>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2 flex items-center gap-1.5"><i data-lucide="eye" class="w-3 h-3"></i> Pratonton Laman Awam</p>
                 <div id="hp-cartautama-preview" class="grid sm:grid-cols-2 gap-2"></div>
               </div>
             </div>
@@ -683,26 +683,26 @@
 
           <div class="border-t border-line"></div>
 
-          <!-- Foto Hero -->
+          <!-- Gambar Slaid Utama -->
           <div>
-            <h3 class="font-bold text-ink mb-1">Foto Hero (Slaid Halaman Utama)</h3>
+            <h3 class="font-bold text-ink mb-1">Gambar Slaid Halaman Utama</h3>
             <p class="text-[11px] text-ink-faint mb-3">Foto yang beralih automatik di bahagian atas laman utama.</p>
             <p id="hp-hero-no-access" class="hidden text-xs text-ink-soft bg-mist rounded-xl px-4 py-3 flex items-center gap-2">
-              <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> Hanya Guru Besar, GPK dan Guru ICT boleh urus Foto Hero.
+              <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> Hanya Guru Besar, GPK dan Guru ICT boleh mengurus Gambar Slaid Utama.
             </p>
             <div id="hp-hero-controls">
               <div id="hp-hero-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 mb-3"></div>
               <div class="flex flex-wrap items-center gap-2 mb-3">
                 <label class="inline-flex items-center gap-2 text-xs font-bold bg-mist hover:bg-navy-50 text-ink px-4 py-2.5 rounded-full cursor-pointer transition-all">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Muat Naik Foto Hero
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Muat Naik Gambar Slaid Utama
                   <input type="file" accept="image/*" class="hidden" onchange="uploadHpHeroPhoto(event)">
                 </label>
                 <button type="button" onclick="toggleHpHeroGaleriPicker()" id="hp-hero-galeri-picker-btn" class="inline-flex items-center gap-2 text-xs font-bold bg-mist hover:bg-navy-50 text-ink px-4 py-2.5 rounded-full transition-all">
-                  <i data-lucide="images" class="w-3.5 h-3.5"></i> Pilih dari Galeri Sekolah
+                  <i data-lucide="images" class="w-3.5 h-3.5"></i> Pilih daripada Galeri Sekolah
                 </button>
               </div>
               <div id="hp-hero-galeri-picker" class="hidden bg-mist rounded-2xl p-4">
-                <p class="text-[11px] text-ink-faint mb-3">Tandakan (tick) foto Galeri Sekolah yang nak dipaparkan dalam slaid hero. Nyahtanda untuk buang daripada slaid.</p>
+                <p class="text-[11px] text-ink-faint mb-3">Tandakan gambar Galeri Sekolah yang ingin dipaparkan dalam slaid utama. Nyahtanda untuk membuang daripada slaid.</p>
                 <div id="hp-hero-galeri-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
               </div>
             </div>
@@ -759,6 +759,26 @@
     </div>
   </div>
 
+  <!-- ============ MODUL: MINIT MESYUARAT (paparan staf) ============ -->
+  <div id="section-minit" class="tab-content max-w-[1400px] mx-auto px-5 sm:px-8 py-10">
+    <button onclick="showModule('picker')" class="mb-6 inline-flex items-center gap-2 text-sm font-bold text-ink-soft hover:text-ink"><i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Papan Pemuka</button>
+    <div class="glass rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
+        <div>
+          <h2 class="font-display font-semibold text-2xl text-ink">Minit Mesyuarat</h2>
+          <p class="text-sm text-ink-soft mt-1">Rekod mesyuarat semua unit. Paparan ini untuk staf sahaja dan tidak dipaparkan di laman awam.</p>
+        </div>
+        <button onclick="loadMinitStaff(true)" class="inline-flex items-center gap-1.5 text-xs font-bold text-navy bg-white border border-line hover:bg-mist px-4 py-2.5 rounded-full transition-all"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Muat semula</button>
+      </div>
+      <div class="mt-5 flex flex-col sm:flex-row gap-3 sm:items-center">
+        <input id="minit-staff-q" type="search" oninput="renderMinitStaff()" placeholder="Cari tajuk mesyuarat..." class="w-full sm:max-w-xs bg-mist border border-line rounded-xl px-4 py-2.5 text-sm text-ink placeholder-ink-faint focus:ring-2 focus:ring-navy focus:outline-none">
+        <div id="minit-staff-chips" class="flex flex-wrap gap-2"></div>
+      </div>
+      <span id="minit-staff-status" class="text-xs text-ink-faint block mt-4 mb-3"></span>
+      <div id="minit-staff-list" class="space-y-2"></div>
+    </div>
+  </div>
+
   <!-- ============ MODUL: URUS STAF ============ -->
   <div id="section-staf" class="tab-content max-w-[1400px] mx-auto px-5 sm:px-8 py-10">
     <button onclick="showModule('picker')" class="mb-6 inline-flex items-center gap-2 text-sm font-bold text-ink-soft hover:text-ink"><i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Papan Pemuka</button>
@@ -769,7 +789,7 @@
           <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Tambah Staf Baharu
         </button>
       </div>
-      <p class="text-sm text-ink-soft mb-6">Tambah staf baharu atau kemas kini akses staf sedia ada. Perubahan disimpan ke storan dikongsi dan staf boleh terus log masuk (guna emel DELIMA sebenar mereka) selepas disimpan &mdash; tiada PIN atau langkah tambahan diperlukan.</p>
+      <p class="text-sm text-ink-soft mb-6">Tambah staf baharu atau kemas kini akses staf sedia ada. Perubahan disimpan ke storan dikongsi dan staf boleh terus log masuk (menggunakan e-mel DELIMA sebenar mereka) selepas disimpan &mdash; tiada PIN atau langkah tambahan diperlukan.</p>
       <p id="staf-status-note" class="text-xs text-ink-faint mb-4"></p>
       <div id="staf-list" class="space-y-4"></div>
     </div>
@@ -780,7 +800,7 @@
     <div id="erph-reauth" class="hidden absolute inset-0 z-10 bg-white/95 flex items-center justify-center p-6">
       <div class="text-center max-w-md">
         <p class="font-display font-semibold text-lg text-ink mb-1">Sahkan identiti anda untuk iRISE</p>
-        <p class="text-sm text-ink-soft mb-4">Sesi Google untuk InRPH telah tamat (token Google sah kira-kira satu jam). Tekan butang di bawah dengan akaun DELIMA yang sama. Anda tidak perlu log masuk portal semula.</p>
+        <p class="text-sm text-ink-soft mb-4">Sesi Google untuk InRPH telah tamat (token Google sah kira-kira satu jam). Tekan butang di bawah dengan akaun DELIMA yang sama. Anda tidak perlu log masuk ke portal semula.</p>
         <div id="erph-gbtn" class="flex justify-center"></div>
         <button onclick="inrphKembali()" class="mt-5 text-sm font-bold text-ink-soft hover:text-ink">&larr; Kembali</button>
       </div>
@@ -817,7 +837,7 @@
                 <div class="max-w-[1400px] mx-auto px-4">
                     <div class="flex space-x-1 sm:space-x-4">
                         <button onclick="switchTab('dashboard')" id="btn-dashboard" class="py-4 px-3 sm:px-5 font-bold text-sm border-b-4 border-navy text-navy dark:text-indigo-400 flex items-center gap-2 transition-all">
-                            <i class="fa-solid fa-gauge-high"></i> Dashboard
+                            <i class="fa-solid fa-gauge-high"></i> Papan Pemuka
                         </button>
                         <button onclick="switchTab('status')" id="btn-status" class="py-4 px-3 sm:px-5 font-semibold text-sm border-b-4 border-transparent text-slate-500 dark:text-slate-400 hover:text-navy dark:hover:text-indigo-400 hover:border-slate-300 flex items-center gap-2 transition-all">
                             <i class="fa-solid fa-pen-to-square"></i> Kemas Kini Status
@@ -873,7 +893,7 @@
 
                     <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                         <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-3"><i class="fa-solid fa-bullhorn text-indigo-600 dark:text-indigo-400"></i> Pengumuman</h3>
-                        <p class="text-xs text-slate-400 dark:text-slate-500 italic">Tiada pengumuman baharu buat masa ini.</p>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 italic">Tiada pengumuman baharu pada masa ini.</p>
                     </div>
 
                     <div id="admin-dashboard-section" class="space-y-6">
@@ -907,7 +927,7 @@
                             <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm lg:col-span-2">
                                 <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
                                     <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-table-list text-indigo-600 dark:text-indigo-400"></i> <span id="status-table-title">Senarai Staf</span></h3>
-                                    <span class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2 py-1 rounded-md font-semibold uppercase tracking-wider">Klik status di kiri untuk tapis</span>
+                                    <span class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2 py-1 rounded-md font-semibold uppercase tracking-wider">Klik status di sebelah kiri untuk menapis</span>
                                 </div>
                                 <div class="max-h-72 overflow-y-auto">
                                     <table class="w-full text-sm">
@@ -1011,7 +1031,7 @@
                                 <div>
                                     <h3 class="school-title text-base font-black text-slate-950 tracking-tight uppercase">SEKOLAH KEBANGSAAN KRANGAN, SERIAN</h3>
                                     <p class="school-subtitle text-xs text-slate-700 font-bold uppercase">Jalan Krangan-Balai Ringin, 94700 Serian, Sarawak</p>
-                                    <p class="school-subtitle text-[10px] text-slate-500">Kod Sekolah: <strong>YBB8240</strong> &bull; Emel: <strong>ybb8240@moe.edu.my</strong></p>
+                                    <p class="school-subtitle text-[10px] text-slate-500">Kod Sekolah: <strong>YBB8240</strong> &bull; E-mel: <strong>ybb8240@moe.edu.my</strong></p>
                                 </div>
                             </div>
                             <div class="text-right text-[10px] text-slate-500 font-semibold uppercase"><div>Dokumen Rasmi</div><div class="text-slate-950 font-black text-xs" id="report-meta-month">Bulan: -</div></div>
@@ -1146,7 +1166,7 @@
               <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 mb-1">Cadangan AI</p>
               <p class="ai-suggestion-text text-xs text-slate-700 leading-relaxed whitespace-pre-line"></p>
               <div class="flex gap-2 mt-2">
-                <button onclick="acceptAiSuggestion('input-title')" class="text-[11px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded-full">Guna Cadangan Ini</button>
+                <button onclick="acceptAiSuggestion('input-title')" class="text-[11px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded-full">Gunakan Cadangan Ini</button>
                 <button onclick="dismissAiSuggestion('input-title')" class="text-[11px] font-bold text-slate-500 hover:text-slate-700 px-3 py-1.5">Buang</button>
               </div>
             </div>
@@ -1253,7 +1273,7 @@
       <div id="opr-card" class="print-container relative w-[210mm] h-[297mm] bg-white shadow-2xl rounded-sm border border-slate-200 overflow-hidden select-none px-[12mm] py-[14mm] flex flex-col shrink-0">
 
         <!-- LAPISAN PUTIH PEPEJAL (bukan CSS bg-white sahaja) - jaminan tambahan
-             sebab sesetengah penghurai PDF ringkas (cth. pratonton WhatsApp) kadang
+             sebab sesetengah penghurai PDF ringkas (contoh: pratonton WhatsApp) kadang
              salah tafsir kawasan mix-blend-mode/filter:blur() sebagai lutsinar,
              lalu papar hitam. Div kosong pepejal ni sentiasa jadi lapisan PALING
              bawah (z-index paling rendah), jadi walau apa pun berlaku pada lapisan
@@ -1420,7 +1440,7 @@
         <h3 class="text-lg font-bold text-slate-800">Draf Saya</h3>
         <button onclick="closeDrafListModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <p class="text-xs text-slate-500 mb-4">Draf disimpan tempatan untuk akaun anda sahaja. Nota: gambar aktiviti <strong>tidak</strong> disimpan dalam draf - perlu dimuat naik semula bila sambung kerja.</p>
+      <p class="text-xs text-slate-500 mb-4">Draf disimpan tempatan untuk akaun anda sahaja. Nota: gambar aktiviti <strong>tidak</strong> disimpan dalam draf - perlu dimuat naik semula apabila kerja disambung.</p>
       <div id="draf-list-body" class="overflow-y-auto space-y-2 flex-1">
         <p class="text-sm text-slate-400 italic text-center py-6">Memuatkan draf...</p>
       </div>
@@ -1436,7 +1456,7 @@
   <div id="crop-adjust-modal" class="no-print hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[90] items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5">
       <h3 class="font-bold text-slate-900 text-sm mb-1 flex items-center gap-2"><i class="fa-solid fa-crop-simple text-indigo-600"></i> Laraskan Kedudukan Foto</h3>
-      <p class="text-xs text-slate-500 mb-3">Ini foto PENUH anda. Guna gelangsar di bawah untuk pilih bahagian yang akan dipaparkan &mdash; bahagian gelap akan dipotong.</p>
+      <p class="text-xs text-slate-500 mb-3">Ini gambar penuh anda. Gunakan peluncur di bawah untuk memilih bahagian yang akan dipaparkan &mdash; bahagian gelap akan dipotong.</p>
       <div id="crop-stage" class="relative bg-slate-900 rounded-xl overflow-hidden mx-auto select-none" style="max-height:320px;">
         <img id="crop-source-img" class="block w-full h-auto select-none pointer-events-none" draggable="false" alt="Foto penuh">
         <div id="crop-frame-overlay" class="absolute border-2 border-white rounded-md touch-none" style="box-shadow:0 0 0 2000px rgba(15,23,42,0.65); cursor:grab;">
@@ -1527,7 +1547,7 @@ if(pf){
 
 /* =====================================================================
    DATA STAF - SUMBER TUNGGAL untuk eHadir DAN kebenaran CMS.
-   Emel DELIMA di bawah masih PLACEHOLDER - tukar ke emel sebenar staf.
+   E-mel DELIMA di bawah masih PLACEHOLDER - tukar ke emel sebenar staf.
    ===================================================================== */
 let staffData = [
   { id: 1,  name: 'Stanley anak Ngawah',                position: 'Guru Besar',                                   status: 'Di Sekolah', delimaEmail: 'g-85307134@moe-dl.edu.my',    cmsUnits: ['Pengurusan','Kurikulum','Kokurikulum','Hal Ehwal Murid','Prasekolah'], canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-stanley.webp' },
@@ -1588,7 +1608,7 @@ async function syncStaffFromBackend(){
       // Tindihan julat tarikh PERKHIDMATAN (tarikhMulaKehadiran/tarikhTamatKehadiran)
       // bagi staf tertentu - medan ni KHUSUS kod ini sahaja, TIADA dalam skema Google
       // Sheets "Staf", jadi ia takkan automatik ada pada rekod yang datang daripada
-      // Sheet (cth. selepas staf berkenaan disimpan/dikemaskini melalui borang Urus
+      // Sheet (contoh: selepas staf berkenaan disimpan/dikemaskini melalui borang Urus
       // Staf). Padan ikut NAMA (bukan id) - ID yang Sheet auto-jana bila staf baharu
       // ditambah melalui borang TIDAK semestinya sama dengan id yang dijangka di sini,
       // jadi padanan ikut id boleh terlepas pandang/tersasar ke rekod lain. Tindih
@@ -1652,12 +1672,12 @@ function renderStaffManagementList(){
           <input type="text" id="staf-${idx}-position" value="${(s.position||'').replace(/"/g,'&quot;')}" class="w-full bg-white border border-line rounded-xl px-3 py-2 text-sm text-ink focus:ring-2 focus:ring-navy focus:outline-none">
         </div>
         <div class="sm:col-span-2">
-          <label class="text-[10px] font-bold uppercase text-ink-faint block mb-1">Emel DELIMA <span class="text-rose-500">(wajib betul - guna emel sebenar staf)</span></label>
+          <label class="text-[10px] font-bold uppercase text-ink-faint block mb-1">E-mel DELIMA <span class="text-rose-500">(wajib betul - guna emel sebenar staf)</span></label>
           <input type="email" id="staf-${idx}-email" value="${(s.delimaEmail||'').replace(/"/g,'&quot;')}" placeholder="g-XXXXXXXX@moe-dl.edu.my" class="w-full bg-white border border-line rounded-xl px-3 py-2 text-sm text-ink focus:ring-2 focus:ring-navy focus:outline-none">
         </div>
         <div>
           <label class="text-[10px] font-bold uppercase text-ink-faint block mb-1">Label Peranan <span class="text-ink-faint normal-case font-normal">(pilihan)</span></label>
-          <input type="text" id="staf-${idx}-rolelabel" value="${(s.cmsRoleLabel||'').replace(/"/g,'&quot;')}" placeholder="cth. Guru ICT" class="w-full bg-white border border-line rounded-xl px-3 py-2 text-sm text-ink focus:ring-2 focus:ring-navy focus:outline-none">
+          <input type="text" id="staf-${idx}-rolelabel" value="${(s.cmsRoleLabel||'').replace(/"/g,'&quot;')}" placeholder="contoh: Guru ICT" class="w-full bg-white border border-line rounded-xl px-3 py-2 text-sm text-ink focus:ring-2 focus:ring-navy focus:outline-none">
         </div>
         <div>
           <label class="text-[10px] font-bold uppercase text-ink-faint block mb-1">Gambar Staf <span class="text-ink-faint normal-case font-normal">(pilihan)</span></label>
@@ -1692,7 +1712,7 @@ function renderStaffManagementList(){
         </label>
         <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink cursor-pointer">
           <input type="checkbox" id="staf-${idx}-exclude" ${s.excludeFromAttendance ? 'checked' : ''} class="rounded border-line text-navy focus:ring-navy">
-          Kecualikan daripada eHadir (cth. akaun sistem)
+          Kecualikan daripada eHadir (contoh: akaun sistem)
         </label>
       </div>
       <div class="flex items-center gap-2">
@@ -1749,7 +1769,7 @@ function kecilkanFotoStaf(file){
       resolve(out);
       }catch(err){ URL.revokeObjectURL(url); reject(err); }
     };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Fail ini tidak boleh dibaca pelayar. Guna gambar JPG, PNG atau WEBP (gambar HEIC iPhone: tukar ke JPG dahulu).')); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Fail ini tidak boleh dibaca pelayar. Gunakan gambar JPG, PNG atau WEBP (gambar HEIC iPhone: tukar ke JPG dahulu).')); };
     img.src = url;
   });
 }
@@ -1774,7 +1794,7 @@ async function uploadFotoStaf(idx, event){
       if(ok){ showToast('Gambar disimpan.', 'success'); }
       else { if(inp) inp.value = lama; kemasPreviewFotoStaf(idx); const se = document.getElementById(`staf-${idx}-status`); showToast('Gambar tidak dapat disimpan. ' + (se && se.innerText ? se.innerText : 'Lihat mesej di bawah kad staf.'), 'error'); }
     } else {
-      showToast('Gambar sedia. Klik "Tambah Staf Ini" untuk simpan.', 'success');
+      showToast('Gambar sedia. Klik "Tambah Staf Ini" untuk menyimpan.', 'success');
     }
   }catch(err){
     kemasPreviewFotoStaf(idx);
@@ -1796,7 +1816,7 @@ async function saveStaffCard(idx){
   const name = document.getElementById(`staf-${idx}-name`).value.trim();
   const email = document.getElementById(`staf-${idx}-email`).value.trim();
   if(!name || !email){
-    if(statusEl){ statusEl.innerText = 'Nama dan Emel DELIMA wajib diisi.'; statusEl.className = 'text-xs text-rose-600'; }
+    if(statusEl){ statusEl.innerText = 'Nama dan E-mel DELIMA wajib diisi.'; statusEl.className = 'text-xs text-rose-600'; }
     return false;
   }
   const cmsUnits = CMS_UNIT_OPTIONS.filter(u => {
@@ -1837,7 +1857,7 @@ async function saveStaffCard(idx){
     let data;
     try{ data = JSON.parse(teks); }
     catch(_){
-      if(statusEl){ statusEl.innerText = 'Gagal simpan: skrip Google tidak membalas dengan betul (semak Deploy skrip: Execute as Me, Who has access: Anyone).'; statusEl.className = 'text-xs text-rose-600'; }
+      if(statusEl){ statusEl.innerText = 'Gagal menyimpan: skrip Google tidak membalas dengan betul (semak Deploy skrip: Execute as Me, Who has access: Anyone).'; statusEl.className = 'text-xs text-rose-600'; }
       return false;
     }
     if(data && data.success){
@@ -1846,7 +1866,7 @@ async function saveStaffCard(idx){
       renderStaffManagementList();
       return true;
     } else {
-      if(statusEl){ statusEl.innerText = 'Gagal simpan: ' + (data.error || 'ralat tidak diketahui'); statusEl.className = 'text-xs text-rose-600'; }
+      if(statusEl){ statusEl.innerText = 'Gagal menyimpan: ' + (data.error || 'ralat tidak diketahui'); statusEl.className = 'text-xs text-rose-600'; }
       return false;
     }
   }catch(e){
@@ -1857,7 +1877,7 @@ async function saveStaffCard(idx){
 
 async function deleteStaffCard(idx){
   const s = staffData[idx];
-  if(!confirm(`Padam staf "${s.name}"? Tindakan ini tak boleh dibuat asal.`)) return;
+  if(!confirm(`Padamkan staf "${s.name}"? Tindakan ini tidak boleh dibatalkan.`)) return;
   try{
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST',
@@ -1905,7 +1925,7 @@ function handleGoogleCredential(response){
 
   // Semak dahulu jika emel ni SUDAH terdaftar dalam senarai staf (Urus Staf) -
   // kalau ya, BENARKAN log masuk walaupun bukan domain DELIMA. Ini penting
-  // untuk staf sokongan (cth. Pembantu) yang mungkin tiada akaun DELIMA rasmi
+  // untuk staf sokongan (contoh: Pembantu) yang mungkin tiada akaun DELIMA rasmi
   // dan guna Gmail peribadi yang telah didaftarkan admin.
   const staff = findStaffByEmail(email);
   if(staff){
@@ -1969,7 +1989,7 @@ function enterDashboard(){
   }
 
   // "Kemas Kini Status" (borang peribadi) dipaparkan untuk SEMUA staf KECUALI akaun
-  // yang ditanda excludeFromAttendance (cth. Akaun Pentadbir Sistem - bukan orang sebenar).
+  // yang ditanda excludeFromAttendance (contoh: Akaun Pentadbir Sistem - bukan orang sebenar).
   // Bahagian pentadbir dalam Dashboard, "Rekod" & "Log Audit" dihadkan mengikut peranan
   // (canViewAttendanceDashboard). "Laporan Bulanan" guna kebenaran BERASINGAN & LEBIH
   // KETAT (canViewMonthlyReport) - HANYA Guru Besar, GPK, dan Penyelaras Digital sahaja,
@@ -2064,7 +2084,17 @@ function renderModuleGrid(){
       <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#F3E7D3;"><i data-lucide="layout-template" class="w-7 h-7" style="color:#C08A3E;"></i></div>
       <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">Kandungan Laman Web</h3>
       <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#C08A3E;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#C08A3E;"></span></div>
-      <p class="relative text-sm text-ink-soft pr-10">${(currentUser.cmsUnits && currentUser.cmsUnits.length) ? 'Edit kandungan: ' + currentUser.cmsUnits.join(', ') + ', dan Galeri Sekolah.' : 'Muat naik gambar untuk Galeri Sekolah.'}</p>
+      <p class="relative text-sm text-ink-soft pr-10">${(currentUser.cmsUnits && currentUser.cmsUnits.length) ? 'Sunting kandungan: ' + currentUser.cmsUnits.join(', ') + ', dan Galeri Sekolah.' : 'Muat naik gambar untuk Galeri Sekolah.'}</p>
+      <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-navy-deep flex items-center justify-center"><i data-lucide="chevrons-right" class="w-4 h-4 text-white"></i></span>
+    </button>`;
+  idx++;
+  cards += `
+    <button onclick="showModule('minit')" class="module-card soft-card pop-in stagger-${Math.min(idx,3)} text-left rounded-3xl p-8 relative overflow-hidden border-b-4" style="border-bottom-color:#0E7490;">
+      <i data-lucide="file-text" class="absolute -right-3 -bottom-3 w-24 h-24 text-mist pointer-events-none"></i>
+      <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#CFFAFE;"><i data-lucide="file-text" class="w-7 h-7" style="color:#0E7490;"></i></div>
+      <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">Minit Mesyuarat</h3>
+      <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#0E7490;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#0E7490;"></span></div>
+      <p class="relative text-sm text-ink-soft pr-10">Rujuk minit mesyuarat semua unit (staf sahaja).</p>
       <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-navy-deep flex items-center justify-center"><i data-lucide="chevrons-right" class="w-4 h-4 text-white"></i></span>
     </button>`;
   idx++;
@@ -2158,6 +2188,7 @@ function showModule(id){
   document.body.style.overflow = (id === 'eopr' || id === 'erph') ? 'hidden' : '';
   if(id === 'cms') renderCmsTabs();
   if(id === 'staf') renderStaffManagementList();
+  if(id === 'minit') loadMinitStaff();
 }
 
 /* =====================================================================
@@ -2177,7 +2208,7 @@ const DASHBOARD_API_SECRET = "M6L1NmeZ_IaHsIJf6SQ-y98KSakyuaiJ";
 const AI_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4QdeYhpP2fDG5yJYDl4vcEc4qBGN12rXB3fvpwwsaQEusXmQzZuD3qtbEu62A9lrQNw/exec";
 
 const cmsUnitMeta = {
-  'Pengurusan':      'Sila edit kandungan carta organisasi, dasar dan peraturan sekolah di sini.',
+  'Pengurusan':      'Sila sunting kandungan carta organisasi, dasar dan peraturan sekolah di sini.',
   'Kurikulum':       'Unit Kurikulum bertanggungjawab menyelaraskan pengajaran dan pembelajaran di seluruh sekolah.',
   'Kokurikulum':     'Unit Kokurikulum menguruskan aktiviti sukan, kelab dan persatuan murid sepanjang sesi persekolahan.',
   'Hal Ehwal Murid': 'Unit Hal Ehwal Murid (HEM) menguruskan kebajikan, disiplin dan keselamatan murid di sekolah.',
@@ -2190,34 +2221,34 @@ const cmsUnitMeta = {
 // kandungan sebenar.
 const cmsFieldGuides = {
   'Pengurusan': {
-    pengenalan: 'Cth: Skop unit Pengurusan (dasar, pentadbiran am, hubungan PPD/JPN) - siapa ketuai?',
-    objektif:   'Cth: 2-4 fokus pentadbiran utama tahun ini (pematuhan dasar KPM, pengurusan aset, dll.)',
-    program:    'Cth: Mesyuarat/audit/program pentadbiran yang berjalan sepanjang tahun.',
-    fokus:      'Cth: Ada projek/perubahan pentadbiran istimewa sedang dijalankan?'
+    pengenalan: 'Contoh: Skop unit Pengurusan (dasar, pentadbiran am, hubungan PPD/JPN) - siapa ketuai?',
+    objektif:   'Contoh: 2-4 fokus pentadbiran utama tahun ini (pematuhan dasar KPM, pengurusan aset, dll.)',
+    program:    'Contoh: Mesyuarat/audit/program pentadbiran yang berjalan sepanjang tahun.',
+    fokus:      'Contoh: Ada projek/perubahan pentadbiran istimewa sedang dijalankan?'
   },
   'Kurikulum': {
-    pengenalan: 'Cth: Skop kerja unit Kurikulum (pengajaran & pembelajaran, peperiksaan, prestasi akademik).',
-    objektif:   'Cth: Sasaran akademik utama tahun ini (peratus lulus UPDLP, literasi/numerasi, dll.)',
-    program:    'Cth: Program akademik tetap (kelas tambahan, program pemulihan, bengkel guru, dll.)',
-    fokus:      'Cth: Ada strategi/program baharu sedang dilaksanakan (PAK21, digital learning, dll.)?'
+    pengenalan: 'Contoh: Skop kerja unit Kurikulum (pengajaran & pembelajaran, peperiksaan, prestasi akademik).',
+    objektif:   'Contoh: Sasaran akademik utama tahun ini (peratus lulus UPDLP, literasi/numerasi, dll.)',
+    program:    'Contoh: Program akademik tetap (kelas tambahan, program pemulihan, bengkel guru, dll.)',
+    fokus:      'Contoh: Ada strategi/program baharu sedang dilaksanakan (PAK21, digital learning, dll.)?'
   },
   'Kokurikulum': {
-    pengenalan: 'Cth: Skop unit Kokurikulum (sukan, permainan, kelab, persatuan, badan beruniform).',
-    objektif:   'Cth: Matlamat kokurikulum tahun ini (penyertaan pertandingan, kecergasan murid, dll.)',
-    program:    'Cth: Aktiviti tetap sepanjang tahun (Hari Sukan, latihan mingguan, perkhemahan).',
-    fokus:      'Cth: Ada pencapaian/pertandingan terkini yang nak ditonjolkan?'
+    pengenalan: 'Contoh: Skop unit Kokurikulum (sukan, permainan, kelab, persatuan, badan beruniform).',
+    objektif:   'Contoh: Matlamat kokurikulum tahun ini (penyertaan pertandingan, kecergasan murid, dll.)',
+    program:    'Contoh: Aktiviti tetap sepanjang tahun (Hari Sukan, latihan mingguan, perkhemahan).',
+    fokus:      'Contoh: Ada pencapaian/pertandingan terkini yang ingin ditonjolkan?'
   },
   'Hal Ehwal Murid': {
-    pengenalan: 'Cth: Skop unit HEM (disiplin, kebajikan, keselamatan murid, PIBG).',
-    objektif:   'Cth: Fokus utama HEM tahun ini (disiplin positif, kebajikan murid B40, dll.)',
-    program:    'Cth: Program tetap (Program Sarapan, kaunseling, program disiplin, dll.)',
-    fokus:      'Cth: Ada inisiatif kebajikan/keselamatan baharu?'
+    pengenalan: 'Contoh: Skop unit HEM (disiplin, kebajikan, keselamatan murid, PIBG).',
+    objektif:   'Contoh: Fokus utama HEM tahun ini (disiplin positif, kebajikan murid B40, dll.)',
+    program:    'Contoh: Program tetap (Program Sarapan, kaunseling, program disiplin, dll.)',
+    fokus:      'Contoh: Ada inisiatif kebajikan/keselamatan baharu?'
   },
   'Prasekolah': {
-    pengenalan: 'Cth: Skop kelas Prasekolah SK Krangan (bilangan murid, pendekatan pembelajaran).',
-    objektif:   'Cth: Matlamat perkembangan murid prasekolah tahun ini (kesediaan ke Tahun 1, kemahiran asas, dll.)',
-    program:    'Cth: Aktiviti tetap (Program Transisi, projek mini buku, aktiviti motor halus).',
-    fokus:      'Cth: Ada program/projek prasekolah istimewa sedang dijalankan?'
+    pengenalan: 'Contoh: Skop kelas Prasekolah SK Krangan (bilangan murid, pendekatan pembelajaran).',
+    objektif:   'Contoh: Matlamat perkembangan murid prasekolah tahun ini (kesediaan ke Tahun 1, kemahiran asas, dll.)',
+    program:    'Contoh: Aktiviti tetap (Program Transisi, projek mini buku, aktiviti motor halus).',
+    fokus:      'Contoh: Ada program/projek prasekolah istimewa sedang dijalankan?'
   }
 };
 /* Nama unit "Pentadbiran" ditukar kepada "Pengurusan". Data lama dalam Sheet (kandungan, gambar, laporan, carta, minit)
@@ -2339,7 +2370,7 @@ async function aiAssist(fieldId, contextLabel){
     if(e.name === 'AbortError'){
       aiToastAny('AI mengambil masa terlalu lama (>25 saat) - kemungkinan rangkaian perlahan. Cuba lagi.', 'error');
     } else {
-      aiToastAny('Ralat sambungan ke AI. Semak skrip AI Proxy sudah di-deploy dengan betul.', 'error');
+      aiToastAny('Ralat sambungan ke AI. Semak sama ada skrip AI Proxy telah diterbitkan dengan betul.', 'error');
     }
   }finally{
     if(btn){ btn.disabled = false; btn.innerHTML = originalBtnHtml; lucide.createIcons(); }
@@ -2362,7 +2393,7 @@ function aiToastAny(msg, type){
   else if(typeof showToastOPR === 'function') showToastOPR(msg, type === 'error' ? 'bg-rose-600' : 'bg-slate-900');
 }
 
-// Format tarikh ISO (yyyy-MM-dd, dari input kalendar) -> Bahasa Melayu (cth. "15 Mac 2026").
+// Format tarikh ISO (yyyy-MM-dd, dari input kalendar) -> Bahasa Melayu (contoh: "15 Mac 2026").
 // Nilai bukan-ISO (kandungan lama sebelum ciri kalendar ini) dikembalikan macam asal.
 function formatTarikhMy(isoDate){
   if(!isoDate) return '';
@@ -2384,7 +2415,7 @@ function renderProgramRows(){
   const box = document.getElementById('cms-program-rows');
   if(!box) return;
   if(!programState.length){
-    box.innerHTML = `<p class="text-xs text-ink-faint italic">Tiada program lagi. Klik "Tambah Program" untuk mula.</p>`;
+    box.innerHTML = `<p class="text-xs text-ink-faint italic">Belum ada program. Klik "Tambah Program" untuk mula.</p>`;
     return;
   }
   box.innerHTML = programState.map((p, idx) => `
@@ -2424,14 +2455,14 @@ function parseProgramTextToState(text){
 
 /* ===== Objektif Utama (senarai berstruktur, satu kotak setiap objektif) =====
    Disimpan dalam textarea tersembunyi #cms-field-objektif guna format
-   "1. ...\n2. ..." (nombor eksplisit) - format ni SAMA dengan yang previu &
+   "1. ...\n2. ..." (nombor eksplisit) - format ni SAMA dengan yang pratonton &
    portal awam dah sedia faham, jadi tiada perubahan lain diperlukan. */
 let objektifState = [];
 function renderObjektifRows(){
   const box = document.getElementById('cms-objektif-rows');
   if(!box) return;
   if(!objektifState.length){
-    box.innerHTML = `<p class="text-xs text-ink-faint italic">Tiada objektif lagi. Klik "Tambah Objektif" untuk mula.</p>`;
+    box.innerHTML = `<p class="text-xs text-ink-faint italic">Belum ada objektif. Klik "Tambah Objektif" untuk bermula.</p>`;
     return;
   }
   box.innerHTML = objektifState.map((obj, idx) => {
@@ -2449,7 +2480,7 @@ function renderObjektifRows(){
           <p class="text-[9px] font-bold uppercase tracking-wider text-navy mb-1">Cadangan AI</p>
           <p class="ai-suggestion-text text-xs text-ink-soft leading-relaxed whitespace-pre-line"></p>
           <div class="flex gap-2 mt-1.5">
-            <button onclick="acceptObjektifAiSuggestion('${fieldId}', ${idx})" class="text-[10px] font-bold text-white bg-navy hover:bg-navy-deep px-2.5 py-1 rounded-full">Guna Cadangan Ini</button>
+            <button onclick="acceptObjektifAiSuggestion('${fieldId}', ${idx})" class="text-[10px] font-bold text-white bg-navy hover:bg-navy-deep px-2.5 py-1 rounded-full">Gunakan Cadangan Ini</button>
             <button onclick="dismissAiSuggestion('${fieldId}')" class="text-[10px] font-bold text-ink-soft hover:text-ink px-2.5 py-1">Buang</button>
           </div>
         </div>
@@ -2522,7 +2553,7 @@ function fillCmsFields(unit, text){
   updateCmsContentPreview();
 }
 
-// Previu kandungan unit - macam mana ia akan nampak di laman awam sebenar,
+// Pratonton kandungan unit - macam mana ia akan nampak di laman awam sebenar,
 // dikemas kini secara langsung (live) setiap kali SU menaip.
 const CMS_SECTION_ICONS = { 'PENGENALAN':'info', 'OBJEKTIF UTAMA':'target', 'PROGRAM & AKTIVITI SEPANJANG TAHUN':'calendar-days', 'FOKUS SEMASA':'sparkles' };
 const CMS_SECTION_ACCENT = { 'PENGENALAN':{bg:'bg-white',iconBg:'bg-mist',iconColor:'text-navy'}, 'OBJEKTIF UTAMA':{bg:'bg-white',iconBg:'bg-mist',iconColor:'text-gold'}, 'PROGRAM & AKTIVITI SEPANJANG TAHUN':{bg:'bg-white',iconBg:'bg-mist',iconColor:'text-crimson'}, 'FOKUS SEMASA':{bg:'bg-navy text-white',iconBg:'bg-white/15',iconColor:'text-gold'} };
@@ -2541,12 +2572,12 @@ function updateCmsContentPreview(){
   ];
   const filled = sections.filter(([,v]) => v !== '');
   if(!filled.length && !heroTagline && !petikanMotivasi){
-    box.innerHTML = '<p class="text-ink-faint italic">Previu akan terpapar di sini bila anda mula menaip...</p>';
+    box.innerHTML = '<p class="text-ink-faint italic">Pratonton akan terpapar di sini apabila anda mula menaip...</p>';
     return;
   }
   const heroPreview = heroTagline ? `
     <div class="mb-3 bg-navy rounded-2xl p-4">
-      <p class="text-[9px] font-bold uppercase tracking-widest text-gold mb-1">Banner Hero</p>
+      <p class="text-[9px] font-bold uppercase tracking-widest text-gold mb-1">Sepanduk Utama</p>
       <p class="text-white text-xs leading-snug">${heroTagline.replace(/</g,'&lt;')}</p>
     </div>` : '';
   const quotePreview = petikanMotivasi ? `
@@ -2635,7 +2666,7 @@ async function selectCmsUnit(unit){
         statusEl.innerText = '';
       }
     } else {
-      statusEl.innerText = 'Gagal sambung ke storan dikongsi - memapar salinan tempatan';
+      statusEl.innerText = 'Gagal menyambung ke storan dikongsi - memapar salinan tempatan';
     }
     loadCartaForUnit(unit);
     loadMinitForUnit(unit);
@@ -2660,7 +2691,7 @@ function renderCmsReportGrid(reports){
   const grid = document.getElementById('cms-report-grid');
   if(!grid) return;
   if(!reports.length){
-    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Tiada laporan aktiviti disimpan lagi untuk unit ini.</p>`;
+    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Belum ada laporan aktiviti disimpan untuk unit ini.</p>`;
     return;
   }
   grid.innerHTML = reports.map(r => `
@@ -2696,7 +2727,7 @@ function muatTurunLaporanCms(imageUrl, tajuk){
 }
 
 async function deleteCmsReport(imageUrl){
-  if(!confirm('Padam laporan aktiviti ini? Tindakan ini tidak boleh diundur.')) return;
+  if(!confirm('Padamkan laporan aktiviti ini? Tindakan ini tidak boleh diundur.')) return;
   showToast('Memadam laporan...', 'info');
   try{
     await fetch(CMS_SCRIPT_URL, {
@@ -2707,12 +2738,12 @@ async function deleteCmsReport(imageUrl){
     showToast('Laporan berjaya dipadam.', 'success');
     setTimeout(() => loadCmsReports(cmsActiveUnit), 1000);
   }catch(e){
-    showToast('Gagal padam laporan.', 'error');
+    showToast('Gagal memadam laporan.', 'error');
   }
 }
 
 /* ============================================================
-   PANEL LAMAN UTAMA - Statistik, Profil, Takwim, Carta Utama, Foto Hero
+   PANEL LAMAN UTAMA - Statistik, Profil, Takwim, Carta Utama, Gambar Slaid Utama
    ============================================================ */
 /* ---- Bantuan generik: drag-and-drop untuk susun semula senarai ----
    Panggil selepas render setiap kali. containerEl = bekas ibu, selector = elemen yang boleh diseret
@@ -2795,7 +2826,7 @@ async function loadHpStatistik(){
   }catch(e){ /* senyap - kekal kosong jika gagal */ }
   updateHpStatistikPreview();
 }
-// Previu statistik - macam mana 4 kad akan nampak di laman utama.
+// Pratonton statistik - macam mana 4 kad akan nampak di laman utama.
 function updateHpStatistikPreview(){
   const box = document.getElementById('hp-statistik-preview');
   if(!box) return;
@@ -2804,7 +2835,7 @@ function updateHpStatistikPreview(){
     { label:'Murid', val:v('hp-stat-murid'), color:'#2563EB', sub:`Lelaki: ${v('hp-stat-murid-lelaki')||0} | Perempuan: ${v('hp-stat-murid-perempuan')||0}` },
     { label:'Guru', val:v('hp-stat-guru'), color:'#16A34A', sub:null },
     { label:'Staf', val:v('hp-stat-staf'), color:'#7C3AED', sub:null },
-    { label:'Kelas', val:v('hp-stat-kelas'), color:'#EA7A1E', sub:`Pra Sekolah: ${v('hp-stat-kelas-pra')||0} | Tahun 1-6: ${v('hp-stat-kelas-tahun16')||0}` }
+    { label:'Kelas', val:v('hp-stat-kelas'), color:'#EA7A1E', sub:`Prasekolah: ${v('hp-stat-kelas-pra')||0} | Tahun 1-6: ${v('hp-stat-kelas-tahun16')||0}` }
   ];
   box.innerHTML = items.map(it => `
     <div class="bg-white border border-line rounded-xl p-3">
@@ -2829,7 +2860,7 @@ async function saveHpStatistik(){
       })
     });
     showToast('Statistik berjaya disimpan.', 'success');
-  }catch(e){ showToast('Gagal simpan statistik.', 'error'); }
+  }catch(e){ showToast('Gagal menyimpan statistik.', 'error'); }
 }
 
 /* ---- Profil Sekolah ---- */
@@ -2854,7 +2885,7 @@ async function loadHpProfil(){
   }catch(e){ /* senyap */ }
   updateHpProfilPreview();
 }
-// Previu profil sekolah - macam mana Visi/Misi/Moto/Maklumat Asas akan nampak.
+// Pratonton profil sekolah - macam mana Visi/Misi/Moto/Maklumat Asas akan nampak.
 function updateHpProfilPreview(){
   const box = document.getElementById('hp-profil-preview');
   if(!box) return;
@@ -2875,7 +2906,7 @@ function updateHpProfilPreview(){
       <p><strong class="text-ink">Nama:</strong> ${nama || '-'}</p>
       <p><strong class="text-ink">Kod Sekolah:</strong> ${kod || '-'}</p>
       <p><strong class="text-ink">Alamat:</strong> ${alamat || '-'}</p>
-      <p><strong class="text-ink">Emel:</strong> ${emel || '-'}</p>
+      <p><strong class="text-ink">E-mel:</strong> ${emel || '-'}</p>
     </div>
     ${(namaGb || kataAluan) ? `
     <div class="pt-2 border-t border-line text-xs">
@@ -2921,9 +2952,9 @@ function uploadFotoGuruBesar(event){
         updateHpProfilPreview();
         showToast('Foto berjaya dimuat naik. Jangan lupa klik Simpan Profil.', 'success');
       } else {
-        showToast('Gagal muat naik foto: ' + (data && data.error ? data.error : 'ralat tidak diketahui'), 'error');
+        showToast('Gagal memuat naik foto: ' + (data && data.error ? data.error : 'ralat tidak diketahui'), 'error');
       }
-    }catch(err){ showToast('Gagal muat naik foto. Semak sambungan internet.', 'error'); }
+    }catch(err){ showToast('Gagal memuat naik foto. Semak sambungan internet.', 'error'); }
   };
   reader.readAsDataURL(file);
 }
@@ -2955,7 +2986,7 @@ async function saveHpProfil(){
       })
     });
     showToast('Profil sekolah berjaya disimpan.', 'success');
-  }catch(e){ showToast('Gagal simpan profil.', 'error'); }
+  }catch(e){ showToast('Gagal menyimpan profil.', 'error'); }
 }
 
 /* ---- Takwim Sekolah ---- */
@@ -2971,7 +3002,7 @@ async function loadHpTakwim(){
 function renderHpTakwimList(){
   const container = document.getElementById('hp-takwim-list');
   if(!hpTakwimData.length){
-    container.innerHTML = `<p class="text-xs text-ink-faint italic">Tiada acara lagi. Klik "Tambah Acara".</p>`;
+    container.innerHTML = `<p class="text-xs text-ink-faint italic">Belum ada acara. Klik "Tambah Acara".</p>`;
     updateHpTakwimPreview();
     return;
   }
@@ -2986,13 +3017,13 @@ function renderHpTakwimList(){
   lucide.createIcons();
   updateHpTakwimPreview();
 }
-// Previu takwim - senarai acara + kiraan detik macam di laman utama.
+// Pratonton takwim - senarai acara + kiraan detik macam di laman utama.
 function updateHpTakwimPreview(){
   const box = document.getElementById('hp-takwim-preview');
   if(!box) return;
   const valid = hpTakwimData.filter(ev => ev.nama && ev.nama.trim() !== '' && ev.tarikhMula);
   if(!valid.length){
-    box.innerHTML = '<p class="text-xs text-ink-faint italic">Previu senarai acara akan terpapar di sini...</p>';
+    box.innerHTML = '<p class="text-xs text-ink-faint italic">Pratonton senarai acara akan terpapar di sini...</p>';
     return;
   }
   const today = new Date(); today.setHours(0,0,0,0);
@@ -3024,7 +3055,7 @@ async function saveHpTakwim(){
       body: JSON.stringify({ action: 'saveTakwim', apiSecret: DASHBOARD_API_SECRET, events: hpTakwimData, editor: currentUser.name })
     });
     showToast('Takwim berjaya disimpan.', 'success');
-  }catch(e){ showToast('Gagal simpan takwim.', 'error'); }
+  }catch(e){ showToast('Gagal menyimpan takwim.', 'error'); }
 }
 
 /* ---- Pengumuman Penting (jalur atas laman utama) ---- */
@@ -3041,13 +3072,13 @@ function renderHpPengumumanList(){
   const container = document.getElementById('hp-pengumuman-list');
   if(!container) return;
   if(!hpPengumumanData.length){
-    container.innerHTML = `<p class="text-xs text-ink-faint italic">Tiada pengumuman lagi. Klik "Tambah Pengumuman".</p>`;
+    container.innerHTML = `<p class="text-xs text-ink-faint italic">Belum ada pengumuman. Klik "Tambah Pengumuman".</p>`;
     updateHpPengumumanPreview();
     return;
   }
   container.innerHTML = hpPengumumanData.map((it, idx) => `
     <div class="bg-mist rounded-xl p-3 space-y-2">
-      <input type="text" value="${(it.tajuk||'').replace(/"/g,'&quot;')}" placeholder="Teks pengumuman (cth. Mesyuarat PIBG pada 5 Ogos)" oninput="hpPengumumanData[${idx}].tajuk=this.value; updateHpPengumumanPreview()" class="w-full bg-white border border-line rounded-lg px-3 py-2 text-xs text-ink focus:ring-2 focus:ring-navy focus:outline-none">
+      <input type="text" value="${(it.tajuk||'').replace(/"/g,'&quot;')}" placeholder="Teks pengumuman (contoh: Mesyuarat PIBG pada 5 Ogos)" oninput="hpPengumumanData[${idx}].tajuk=this.value; updateHpPengumumanPreview()" class="w-full bg-white border border-line rounded-lg px-3 py-2 text-xs text-ink focus:ring-2 focus:ring-navy focus:outline-none">
       <div class="grid grid-cols-2 xl:grid-cols-[1fr_1fr_auto_auto_auto] gap-2 items-center">
         <input type="date" value="${it.tarikhMula||''}" oninput="hpPengumumanData[${idx}].tarikhMula=this.value; updateHpPengumumanPreview()" title="Mula papar" class="bg-white border border-line rounded-lg px-2 py-2 text-xs text-ink focus:ring-2 focus:ring-navy focus:outline-none">
         <input type="date" value="${it.tarikhTamat||''}" oninput="hpPengumumanData[${idx}].tarikhTamat=this.value; updateHpPengumumanPreview()" title="Luput selepas" class="bg-white border border-line rounded-lg px-2 py-2 text-xs text-ink focus:ring-2 focus:ring-navy focus:outline-none">
@@ -3060,7 +3091,7 @@ function renderHpPengumumanList(){
   lucide.createIcons();
   updateHpPengumumanPreview();
 }
-// Previu - tiru logik laman awam: pengumuman aktif & belum luput, keutamaan tertinggi dulu.
+// Pratonton - tiru logik laman awam: pengumuman aktif & belum luput, keutamaan tertinggi dulu.
 function updateHpPengumumanPreview(){
   const box = document.getElementById('hp-pengumuman-preview');
   if(!box) return;
@@ -3073,7 +3104,7 @@ function updateHpPengumumanPreview(){
     return true;
   }).sort((a,b) => (b.keutamaan||0) - (a.keutamaan||0));
   if(!valid.length){
-    box.innerHTML = '<p class="text-xs text-ink-faint italic">Tiada pengumuman aktif - jalur atas akan papar acara Takwim terdekat secara automatik.</p>';
+    box.innerHTML = '<p class="text-xs text-ink-faint italic">Tiada pengumuman aktif - jalur atas akan memaparkan acara Takwim yang terdekat secara automatik.</p>';
     return;
   }
   box.innerHTML = valid.map((it, i) => `
@@ -3101,7 +3132,7 @@ async function saveHpPengumuman(){
       body: JSON.stringify({ action: 'savePengumuman', apiSecret: DASHBOARD_API_SECRET, items: hpPengumumanData, editor: currentUser.name })
     });
     showToast('Pengumuman berjaya disimpan.', 'success');
-  }catch(e){ showToast('Gagal simpan pengumuman.', 'error'); }
+  }catch(e){ showToast('Gagal menyimpan pengumuman.', 'error'); }
 }
 
 /* ---- Carta Organisasi Utama ---- */
@@ -3117,13 +3148,13 @@ async function loadHpCartaUtama(){
 function renderHpCartaList(){
   const container = document.getElementById('hp-carta-list');
   if(!hpCartaData.length){
-    container.innerHTML = `<p class="text-xs text-ink-faint italic">Tiada ahli lagi. Klik "Tambah Ahli".</p>`;
+    container.innerHTML = `<p class="text-xs text-ink-faint italic">Belum ada ahli. Klik "Tambah Ahli".</p>`;
     updateHpCartaUtamaPreview();
     return;
   }
   container.innerHTML = hpCartaData.map((m, idx) => `
     <div class="bg-mist rounded-xl p-3 flex flex-col xl:flex-row gap-2 xl:items-center" data-drag-idx="${idx}">
-      <i data-lucide="grip-vertical" class="w-4 h-4 text-ink-faint cursor-grab shrink-0 hidden xl:block" title="Seret untuk susun semula"></i>
+      <i data-lucide="grip-vertical" class="w-4 h-4 text-ink-faint cursor-grab shrink-0 hidden xl:block" title="Seret untuk menyusun semula"></i>
       <div class="relative w-14 h-14 rounded-full overflow-hidden bg-white border border-line shrink-0 mx-auto sm:mx-0" style="background-image:url('${m.urlFoto||''}'); background-size:cover; background-position:center;">
         ${!m.urlFoto ? '<div class="w-full h-full flex items-center justify-center text-ink-faint"><i data-lucide="user" class="w-5 h-5"></i></div>' : ''}
         <label class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center cursor-pointer transition-all">
@@ -3151,13 +3182,13 @@ function renderHpCartaList(){
     renderHpCartaList();
   });
 }
-// Previu Carta Organisasi Utama - macam mana kad hierarki akan nampak di laman utama.
+// Pratonton Carta Organisasi Utama - macam mana kad hierarki akan nampak di laman utama.
 function updateHpCartaUtamaPreview(){
   const box = document.getElementById('hp-cartautama-preview');
   if(!box) return;
   const valid = hpCartaData.filter(m => m.nama && m.nama.trim() !== '');
   if(!valid.length){
-    box.innerHTML = '<p class="text-xs text-ink-faint italic col-span-full">Previu carta akan terpapar di sini...</p>';
+    box.innerHTML = '<p class="text-xs text-ink-faint italic col-span-full">Pratonton carta akan terpapar di sini...</p>';
     return;
   }
   const tierLabel = t => t==1 ? 'Guru Besar' : (t==2 ? 'GPK' : 'Guru/Staf');
@@ -3196,7 +3227,7 @@ function uploadHpCartaPhoto(idx, event){
         renderHpCartaList();
         showToast('Foto berjaya dimuat naik. Jangan lupa klik Simpan.', 'success');
       }
-    }catch(err){ showToast('Gagal muat naik foto.', 'error'); }
+    }catch(err){ showToast('Gagal memuat naik foto.', 'error'); }
   };
   reader.readAsDataURL(file);
 }
@@ -3209,10 +3240,10 @@ async function saveHpCartaUtama(){
       body: JSON.stringify({ action: 'saveCartaUtama', apiSecret: DASHBOARD_API_SECRET, members: hpCartaData, editor: currentUser.name })
     });
     showToast('Carta organisasi berjaya disimpan.', 'success');
-  }catch(e){ showToast('Gagal simpan carta organisasi.', 'error'); }
+  }catch(e){ showToast('Gagal menyimpan carta organisasi.', 'error'); }
 }
 
-/* ---- Foto Hero: akses terhad kepada Guru Besar, GPK & Guru ICT ----
+/* ---- Gambar Slaid Utama: akses terhad kepada Guru Besar, GPK & Guru ICT ----
    Semakan guna LabelPeranan (cmsRoleLabel) 'Guru ICT' pada rekod staf. */
 const HERO_MANAGER_ROLE_LABEL = 'Guru ICT';
 function canManageHeroPhotos(){
@@ -3240,7 +3271,7 @@ async function loadHpHeroPhotos(){
 function renderHpHeroGrid(photos){
   const grid = document.getElementById('hp-hero-grid');
   if(!photos.length){
-    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Tiada foto hero dimuat naik lagi.</p>`;
+    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Belum ada gambar slaid utama dimuat naik.</p>`;
     return;
   }
   hpHeroPhotosCache = photos;
@@ -3263,17 +3294,17 @@ function renderHpHeroGrid(photos){
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'reorderFotoHero', apiSecret: DASHBOARD_API_SECRET, urutan: hpHeroPhotosCache.map(p => p.urlFoto), editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
       });
-      showToast('Susunan Foto Hero disimpan.', 'success');
-    }catch(e){ showToast('Gagal simpan susunan. Cuba lagi.', 'error'); }
+      showToast('Susunan Gambar Slaid Utama disimpan.', 'success');
+    }catch(e){ showToast('Gagal menyimpan susunan. Cuba lagi.', 'error'); }
   });
 }
 function uploadHpHeroPhoto(event){
-  if(!canManageHeroPhotos()){ showToast('Anda tiada akses untuk urus Foto Hero.', 'error'); return; }
+  if(!canManageHeroPhotos()){ showToast('Anda tiada akses untuk mengurus Gambar Slaid Utama.', 'error'); return; }
   const file = event.target.files[0];
   if(!file) return;
   const reader = new FileReader();
   reader.onload = async function(e){
-    showToast('Memuat naik foto hero...', 'info');
+    showToast('Memuat naik gambar slaid utama...', 'info');
     try{
       await fetch(CMS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
@@ -3282,13 +3313,13 @@ function uploadHpHeroPhoto(event){
       });
       showToast('Foto hero berjaya dimuat naik.', 'success');
       setTimeout(loadHpHeroPhotos, 1200);
-    }catch(err){ showToast('Gagal muat naik foto hero.', 'error'); }
+    }catch(err){ showToast('Gagal memuat naik gambar slaid utama.', 'error'); }
   };
   reader.readAsDataURL(file);
 }
 async function deleteHpHeroPhoto(urlFoto){
-  if(!canManageHeroPhotos()){ showToast('Anda tiada akses untuk urus Foto Hero.', 'error'); return; }
-  if(!confirm('Padam foto hero ini?')) return;
+  if(!canManageHeroPhotos()){ showToast('Anda tiada akses untuk mengurus Gambar Slaid Utama.', 'error'); return; }
+  if(!confirm('Padamkan gambar slaid utama ini?')) return;
   try{
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
@@ -3297,16 +3328,16 @@ async function deleteHpHeroPhoto(urlFoto){
     });
     showToast('Foto hero dipadam.', 'success');
     setTimeout(loadHpHeroPhotos, 1000);
-  }catch(e){ showToast('Gagal padam foto hero.', 'error'); }
+  }catch(e){ showToast('Gagal memadam gambar slaid utama.', 'error'); }
 }
 
-/* ---- Foto Hero: pilih terus dari Galeri Sekolah (tick/nyahtick), tanpa muat naik semula ---- */
+/* ---- Gambar Slaid Utama: pilih terus dari Galeri Sekolah (tick/nyahtick), tanpa muat naik semula ---- */
 let hpHeroGaleriPickerOpen = false;
 let hpHeroGaleriPhotosCache = [];
 let hpHeroUrlSet = new Set();
 
 function toggleHpHeroGaleriPicker(){
-  if(!canManageHeroPhotos()){ showToast('Anda tiada akses untuk urus Foto Hero.', 'error'); return; }
+  if(!canManageHeroPhotos()){ showToast('Anda tiada akses untuk mengurus Gambar Slaid Utama.', 'error'); return; }
   hpHeroGaleriPickerOpen = !hpHeroGaleriPickerOpen;
   const box = document.getElementById('hp-hero-galeri-picker');
   if(box) box.classList.toggle('hidden', !hpHeroGaleriPickerOpen);
@@ -3334,7 +3365,7 @@ function renderHpHeroGaleriGrid(){
   const grid = document.getElementById('hp-hero-galeri-grid');
   if(!grid) return;
   if(!hpHeroGaleriPhotosCache.length){
-    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Tiada foto dalam Galeri Sekolah lagi.</p>`;
+    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Belum ada foto dalam Galeri Sekolah.</p>`;
     return;
   }
   grid.innerHTML = hpHeroGaleriPhotosCache.map(p => {
@@ -3354,7 +3385,7 @@ function renderHpHeroGaleriGrid(){
 }
 
 async function toggleHpHeroFromGaleri(urlFoto){
-  if(!canManageHeroPhotos()){ showToast('Anda tiada akses untuk urus Foto Hero.', 'error'); return; }
+  if(!canManageHeroPhotos()){ showToast('Anda tiada akses untuk mengurus Gambar Slaid Utama.', 'error'); return; }
   const alreadyIn = hpHeroUrlSet.has(urlFoto);
   // Optimistik: kemas kini paparan dahulu, hantar permintaan pada masa sama
   if(alreadyIn) hpHeroUrlSet.delete(urlFoto); else hpHeroUrlSet.add(urlFoto);
@@ -3389,7 +3420,7 @@ function renderCmsImageGrid(images){
   const grid = document.getElementById('cms-image-grid');
   if(!grid) return;
   if(!images.length){
-    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Tiada gambar dimuat naik lagi untuk unit ini.</p>`;
+    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Belum ada gambar dimuat naik untuk unit ini.</p>`;
     return;
   }
   grid.innerHTML = images.map(img => `
@@ -3425,7 +3456,7 @@ function handleCmsImagesChosen(event){
 async function uploadCmsImagePhotos(){
   if(!cmsActiveUnit) return;
   if(!isCmsBackendConfigured()){
-    showToast('Storan dikongsi belum disediakan lagi. Sila hubungi Guru ICT.', 'error');
+    showToast('Storan dikongsi belum disediakan. Sila hubungi Guru ICT.', 'error');
     return;
   }
   const files = cmsImageSelectedFiles;
@@ -3468,7 +3499,7 @@ async function uploadCmsImagePhotos(){
 }
 
 async function deleteCmsImage(imageUrl){
-  if(!confirm('Padam gambar ini? Tindakan ini tidak boleh diundur.')) return;
+  if(!confirm('Padamkan gambar ini? Tindakan ini tidak boleh diundur.')) return;
   showToast('Memadam gambar...', 'info');
   try{
     await fetch(CMS_SCRIPT_URL, {
@@ -3479,7 +3510,7 @@ async function deleteCmsImage(imageUrl){
     showToast('Gambar berjaya dipadam.', 'success');
     setTimeout(() => loadCmsImages(cmsActiveUnit), 1000);
   }catch(e){
-    showToast('Gagal padam gambar.', 'error');
+    showToast('Gagal memadam gambar.', 'error');
   }
 }
 
@@ -3496,7 +3527,7 @@ function renderHpGaleriGrid(photos){
   const grid = document.getElementById('hp-galeri-grid');
   if(!grid) return;
   if(!photos.length){
-    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Tiada foto galeri dimuat naik lagi.</p>`;
+    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Belum ada foto galeri dimuat naik.</p>`;
     return;
   }
   grid.innerHTML = photos.map(p => {
@@ -3560,7 +3591,7 @@ async function uploadHpGaleriPhotos(event){
   setTimeout(() => { progressEl.classList.add('hidden'); loadHpGaleri(); loadCmsGaleriTab(); }, 1500);
 }
 async function deleteHpGaleriPhoto(urlFoto){
-  if(!confirm('Padam foto galeri ini?')) return;
+  if(!confirm('Padamkan foto galeri ini?')) return;
   try{
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
@@ -3569,7 +3600,7 @@ async function deleteHpGaleriPhoto(urlFoto){
     });
     showToast('Foto galeri dipadam.', 'success');
     setTimeout(() => { loadHpGaleri(); loadCmsGaleriTab(); }, 1000);
-  }catch(e){ showToast('Gagal padam foto galeri.', 'error'); }
+  }catch(e){ showToast('Gagal memadam foto galeri.', 'error'); }
 }
 
 /* ---- Galeri Sekolah (tab berasingan - boleh diakses SEMUA staf) ---- */
@@ -3587,7 +3618,7 @@ function renderCmsGaleriTabGrid(photos){
   const grid = document.getElementById('cms-galeri-tab-grid');
   if(!grid) return;
   if(!photos.length){
-    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Tiada foto galeri dimuat naik lagi.</p>`;
+    grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Belum ada foto galeri dimuat naik.</p>`;
     return;
   }
   grid.innerHTML = photos.map(p => {
@@ -3641,7 +3672,7 @@ async function uploadCmsGaleriTabPhotos(event){
   setTimeout(() => { progressEl.classList.add('hidden'); loadCmsGaleriTab(); loadHpGaleri(); }, 1500);
 }
 async function deleteCmsGaleriTabPhoto(urlFoto){
-  if(!confirm('Padam foto galeri ini?')) return;
+  if(!confirm('Padamkan foto galeri ini?')) return;
   try{
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
@@ -3650,7 +3681,7 @@ async function deleteCmsGaleriTabPhoto(urlFoto){
     });
     showToast('Foto galeri dipadam.', 'success');
     setTimeout(() => { loadCmsGaleriTab(); loadHpGaleri(); }, 1000);
-  }catch(e){ showToast('Gagal padam foto galeri.', 'error'); }
+  }catch(e){ showToast('Gagal memadam foto galeri.', 'error'); }
 }
 
 
@@ -3693,13 +3724,13 @@ function renderCartaRows(){
   const box = document.getElementById('cms-carta-rows');
   if(!box) return;
   if(!cartaState.length){
-    box.innerHTML = `<p class="text-xs text-ink-faint italic">Tiada ahli lagi. Klik "Tambah Ahli" untuk mula.</p>`;
+    box.innerHTML = `<p class="text-xs text-ink-faint italic">Belum ada ahli. Klik "Tambah Ahli" untuk bermula.</p>`;
     updateCartaUnitPreview();
     return;
   }
   box.innerHTML = cartaState.map((m, idx) => `
     <div class="bg-mist rounded-xl p-3 flex flex-col xl:flex-row gap-2 xl:items-center" data-drag-idx="${idx}">
-      <i data-lucide="grip-vertical" class="w-4 h-4 text-ink-faint cursor-grab shrink-0 hidden xl:block" title="Seret untuk susun semula"></i>
+      <i data-lucide="grip-vertical" class="w-4 h-4 text-ink-faint cursor-grab shrink-0 hidden xl:block" title="Seret untuk menyusun semula"></i>
       <div class="relative w-12 h-12 rounded-full overflow-hidden bg-white border border-line shrink-0 mx-auto xl:mx-0" style="background-image:url('${m.urlFoto||''}'); background-size:cover; background-position:center;">
         ${!m.urlFoto ? '<div class="w-full h-full flex items-center justify-center text-ink-faint"><i data-lucide="user" class="w-5 h-5"></i></div>' : ''}
         <label class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center cursor-pointer transition-all">
@@ -3745,19 +3776,19 @@ function uploadCartaUnitPhoto(idx, event){
         renderCartaRows();
         showToast('Foto berjaya dimuat naik. Jangan lupa klik Simpan.', 'success');
       } else {
-        showToast('Gagal muat naik foto: ' + (data && data.error ? data.error : 'ralat tidak diketahui'), 'error');
+        showToast('Gagal memuat naik foto: ' + (data && data.error ? data.error : 'ralat tidak diketahui'), 'error');
       }
-    }catch(err){ showToast('Gagal muat naik foto. Semak sambungan internet.', 'error'); }
+    }catch(err){ showToast('Gagal memuat naik foto. Semak sambungan internet.', 'error'); }
   };
   reader.readAsDataURL(file);
 }
-// Previu senarai Carta Organisasi unit - berhierarki ikut Tier, sama gaya Carta Induk.
+// Pratonton senarai Carta Organisasi unit - berhierarki ikut Tier, sama gaya Carta Induk.
 function updateCartaUnitPreview(){
   const box = document.getElementById('cms-carta-preview');
   if(!box) return;
   const valid = cartaState.filter(m => m.nama && m.nama.trim() !== '');
   if(!valid.length){
-    box.innerHTML = '<p class="text-xs text-ink-faint italic col-span-full">Previu senarai ahli akan terpapar di sini...</p>';
+    box.innerHTML = '<p class="text-xs text-ink-faint italic col-span-full">Pratonton senarai ahli akan terpapar di sini...</p>';
     return;
   }
   const tierLabel = t => t==1 ? 'Pengerusi' : (t==2 ? 'Naib Pengerusi/Timbalan' : 'AJK');
@@ -3808,7 +3839,7 @@ async function loadCartaForUnit(unit){
 async function saveCartaUnit(){
   if(!cmsActiveUnit) return;
   if(!isCmsBackendConfigured()){
-    showToast('Storan dikongsi belum disediakan lagi.', 'error');
+    showToast('Storan dikongsi belum disediakan.', 'error');
     return;
   }
   const status = document.getElementById('cms-carta-status');
@@ -3822,8 +3853,8 @@ async function saveCartaUnit(){
     status.innerText = 'Disimpan ' + new Date().toLocaleTimeString('ms-MY');
     showToast('Carta Organisasi berjaya dikemas kini!', 'success');
   }catch(e){
-    status.innerText = 'Gagal simpan';
-    showToast('Gagal simpan Carta Organisasi.', 'error');
+    status.innerText = 'Gagal menyimpan';
+    showToast('Gagal menyimpan Carta Organisasi.', 'error');
   }
 }
 
@@ -3837,7 +3868,7 @@ function renderMinitList(items){
   const box = document.getElementById('cms-minit-list');
   if(!box) return;
   if(!items.length){
-    box.innerHTML = `<p class="text-xs text-ink-faint italic">Tiada minit mesyuarat dimuat naik lagi untuk unit ini.</p>`;
+    box.innerHTML = `<p class="text-xs text-ink-faint italic">Belum ada minit mesyuarat dimuat naik untuk unit ini.</p>`;
     return;
   }
   box.innerHTML = items.map(m => `
@@ -3855,7 +3886,7 @@ function renderMinitList(items){
   lucide.createIcons();
 }
 async function deleteCmsMinit(fileUrl){
-  if(!confirm('Padam minit mesyuarat ini? Tindakan ini tidak boleh diundur.')) return;
+  if(!confirm('Padamkan minit mesyuarat ini? Tindakan ini tidak boleh diundur.')) return;
   showToast('Memadam...', 'info');
   try{
     await fetch(CMS_SCRIPT_URL, {
@@ -3866,9 +3897,53 @@ async function deleteCmsMinit(fileUrl){
     showToast('Minit mesyuarat berjaya dipadam.', 'success');
     setTimeout(() => loadMinitForUnit(cmsActiveUnit), 1000);
   }catch(e){
-    showToast('Gagal padam minit mesyuarat.', 'error');
+    showToast('Gagal memadam minit mesyuarat.', 'error');
   }
 }
+/* ===== Minit Mesyuarat: paparan staf (semua unit) ===== */
+let minitStaffData = null, minitStaffUnit = '';
+async function loadMinitStaff(force){
+  const st = document.getElementById('minit-staff-status');
+  if(minitStaffData && !force){ renderMinitStaff(); return; }
+  if(!isCmsBackendConfigured()){ st.innerText = 'Storan dikongsi belum disediakan.'; return; }
+  st.innerText = 'Memuatkan minit mesyuarat...';
+  try{
+    const res = await fetch(CMS_SCRIPT_URL + '?action=minit');
+    if(!res.ok) throw new Error();
+    const all = await res.json();
+    minitStaffData = Array.isArray(all) ? all : [];
+    renderMinitStaff();
+  }catch(e){ st.innerText = 'Gagal memuatkan minit. Semak sambungan dan cuba Muat semula.'; }
+}
+function minitEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function setMinitStaffUnit(u){ minitStaffUnit = u; renderMinitStaff(); }
+function renderMinitStaff(){
+  const data = (minitStaffData || []).map(m => Object.assign({}, m, { unit: normUnit(m.unit) }));
+  const units = CMS_UNIT_OPTIONS.filter(u => data.some(m => m.unit === u));
+  data.forEach(m => { if(m.unit && units.indexOf(m.unit) < 0) units.push(m.unit); });
+  const chip = (label, val) => `<button type="button" onclick="setMinitStaffUnit('${minitEsc(val).replace(/'/g, '')}')" class="text-xs font-bold px-3.5 py-2 rounded-full border transition-all ${minitStaffUnit === val ? 'bg-navy text-white border-navy' : 'bg-white text-ink-soft border-line hover:bg-mist'}">${minitEsc(label)}</button>`;
+  document.getElementById('minit-staff-chips').innerHTML = chip('Semua', '') + units.map(u => chip(u, u)).join('');
+  const q = (document.getElementById('minit-staff-q').value || '').trim().toLowerCase();
+  const ts = d => { const t = Date.parse(String(d || '').slice(0, 10)); return isNaN(t) ? 0 : t; };
+  const list = data.filter(m => (!minitStaffUnit || m.unit === minitStaffUnit) && (!q || String(m.title || '').toLowerCase().indexOf(q) > -1)).sort((a, b) => ts(b.meetingDate) - ts(a.meetingDate));
+  const st = document.getElementById('minit-staff-status'), box = document.getElementById('minit-staff-list');
+  st.innerText = list.length + ' dokumen' + ((minitStaffUnit || q) ? ' (ditapis)' : '');
+  if(!list.length){ box.innerHTML = '<p class="text-sm text-ink-faint italic py-6 text-center">Tiada minit mesyuarat ditemui.</p>'; return; }
+  let lastY = null, html = '';
+  list.forEach(m => {
+    const t = ts(m.meetingDate), y = t ? new Date(t).getFullYear() : 'Tanpa tarikh';
+    if(y !== lastY){ lastY = y; html += `<p class="text-xs font-bold uppercase tracking-widest text-gold pt-3 pb-1">${y}</p>`; }
+    const dt = t ? formatTarikhMy(String(m.meetingDate).slice(0, 10)) : minitEsc(m.meetingDate || '');
+    html += `<a href="${minitEsc(m.fileUrl)}" target="_blank" rel="noopener" class="group flex items-center gap-3 bg-mist hover:bg-white border border-transparent hover:border-line rounded-2xl px-4 py-3 transition-all">
+      <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4 text-navy"></i></div>
+      <div class="flex-1 min-w-0"><span class="block text-sm text-ink font-bold truncate">${minitEsc(m.title || 'Minit Mesyuarat')}</span><span class="block text-xs text-ink-faint">Unit ${minitEsc(m.unit)}</span></div>
+      ${dt ? `<span class="text-xs font-bold text-crimson bg-crimson-soft px-2.5 py-1 rounded-full shrink-0">${dt}</span>` : ''}
+      <i data-lucide="external-link" class="w-4 h-4 text-ink-faint shrink-0"></i></a>`;
+  });
+  box.innerHTML = html;
+  if(typeof lucide !== 'undefined') lucide.createIcons();
+}
+
 async function loadMinitForUnit(unit){
   try{
     const res = await fetch(CMS_SCRIPT_URL + '?action=minit');
@@ -3880,7 +3955,7 @@ async function loadMinitForUnit(unit){
 async function uploadMinit(){
   if(!cmsActiveUnit) return;
   if(!isCmsBackendConfigured()){
-    showToast('Storan dikongsi belum disediakan lagi.', 'error');
+    showToast('Storan dikongsi belum disediakan.', 'error');
     return;
   }
   if(!minitSelectedFile){
@@ -3909,7 +3984,7 @@ async function uploadMinit(){
       setTimeout(() => loadMinitForUnit(cmsActiveUnit), 1200);
     }catch(e){
       status.innerText = '';
-      showToast('Gagal muat naik minit mesyuarat.', 'error');
+      showToast('Gagal memuat naik minit mesyuarat.', 'error');
     }
   };
   reader.readAsDataURL(minitSelectedFile);
@@ -3949,7 +4024,7 @@ async function saveCmsContent(){
     showToast(`Kandungan "${cmsActiveUnit}" berjaya diterbitkan untuk semua pelawat!`, 'success');
   }catch(e){
     status.innerText = 'Disimpan tempatan sahaja (rangkaian gagal)';
-    showToast('Gagal sambung ke storan dikongsi. Disimpan tempatan sahaja buat masa ini.', 'error');
+    showToast('Gagal menyambung ke storan dikongsi. Disimpan tempatan sahaja pada masa ini.', 'error');
   }
 }
 
@@ -3959,7 +4034,7 @@ async function saveCmsContent(){
    melalui postMessage. Token HANYA disimpan dalam memori (bukan localStorage).
    Pelayan eRPH (Apps Script) mengesahkan token itu sendiri dan menyemak emel
    dalam helaian Guru, jadi peranan tidak boleh dipalsukan dari pelayar.
-   Token Google tamat ~1 jam: jika tamat/tiada (cth. selepas muat semula portal,
+   Token Google tamat ~1 jam: jika tamat/tiada (contoh: selepas muat semula portal,
    kerana sesi portal hanya menyimpan emel), butang pengesahan semula dipaparkan.
    ===================================================================== */
 let erphCred = (function(){ try{ return sessionStorage.getItem('dash_idtok') || null; }catch(e){ return null; } })();
@@ -4128,7 +4203,7 @@ window.onload = async function(){
         const MULTI_DAY_ELIGIBLE_STATUSES = ['Cuti Rehat', 'Cuti Rehat Khas', 'Cuti Sakit'];
         // Kotak "Tarikh Akhir" (hantar status berbilang hari) kini dibuka untuk
         // SEMUA staf - bukan Guru ICT sahaja. Sebab: mana-mana staf boleh perlukan
-        // penghantaran berbilang hari (cth. Cuti Sakit/MC beberapa hari, Cuti Rehat
+        // penghantaran berbilang hari (contoh: Cuti Sakit/MC beberapa hari, Cuti Rehat
         // rentas minggu), bukan keperluan khusus Guru ICT sahaja.
         function canUseMultiDay_(){
             return true;
@@ -4169,7 +4244,7 @@ window.onload = async function(){
             // PERTAHANAN BERLAPIS: Laporan Bulanan dihadkan kepada Guru Besar/GPK/Penyelaras
             // Digital sahaja (canViewMonthlyReport) - sekatan ni bukan setakat sorok butang,
             // tapi juga halang akses terus kalau seseorang cuba panggil switchTab('laporan')
-            // secara manual (cth. melalui konsol pelayar).
+            // secara manual (contoh: melalui konsol pelayar).
             if (tabId === 'laporan' && !(currentUser && currentUser.canViewMonthlyReport)) {
                 if (typeof showToast === 'function') showToast('Akses Laporan Bulanan dihadkan kepada Guru Besar/GPK/Penyelaras Digital sahaja.', 'error');
                 tabId = 'dashboard';
@@ -4358,12 +4433,12 @@ window.onload = async function(){
                         </div>
                         <div>
                             <label id="note-label-${s.id}" class="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Catatan <span class="${s.status === 'Cuti Tanpa Rekod' ? 'normal-case font-bold text-rose-500' : 'normal-case font-medium text-slate-400'}">${s.status === 'Cuti Tanpa Rekod' ? '(wajib diisi)' : '(pilihan)'}</span></label>
-                            <textarea id="note-input-${s.id}" rows="2" placeholder="Cth: Mesyuarat di PPD Serian..." class="w-full text-sm p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500 placeholder-slate-400 dark:placeholder-slate-600 resize-none"></textarea>
+                            <textarea id="note-input-${s.id}" rows="2" placeholder="Contoh: Mesyuarat di PPD Serian..." class="w-full text-sm p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500 placeholder-slate-400 dark:placeholder-slate-600 resize-none"></textarea>
                         </div>
                         <div id="enddate-wrap-${s.id}" class="${(MULTI_DAY_ELIGIBLE_STATUSES.includes(s.status) && canUseMultiDay_()) ? '' : 'hidden'}">
                             <label class="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Tarikh Akhir <span class="normal-case font-medium text-slate-400">(Pilihan bagi urusan melebihi satu hari)</span></label>
                             <input type="date" id="enddate-input-${s.id}" min="${getTodayIsoDate_()}" class="w-full text-sm p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500">
-                            <p class="text-[10px] text-slate-400 mt-1">Isi jika status ini berterusan lebih daripada 1 hari (cth. kursus seminggu). Biar kosong jika untuk hari ini sahaja.</p>
+                            <p class="text-[10px] text-slate-400 mt-1">Isi jika status ini berterusan lebih daripada 1 hari (contoh: kursus seminggu). Biar kosong jika untuk hari ini sahaja.</p>
                         </div>
                         <button id="btn-submit-${s.id}" onclick="triggerConfirmSubmit(${s.id}, '${s.name}')" class="w-full bg-slate-900 hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600 text-white font-extrabold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:scale-[1.02] active:scale-95">
                             <i class="fa-solid fa-cloud-arrow-up"></i> Hantar Status
@@ -4665,7 +4740,7 @@ window.onload = async function(){
             }
 
             // Semua percubaan habis, rekod masih tak dijumpai - beri amaran JELAS.
-            showToast(`Tidak dapat sahkan status ${staffName} tersimpan selepas beberapa percubaan. Sila SEMAK & HANTAR SEMULA untuk pastikan.`, 'error');
+            showToast(`Tidak dapat mengesahkan status ${staffName} tersimpan selepas beberapa percubaan. Sila SEMAK & HANTAR SEMULA untuk pastikan.`, 'error');
             switchTab('dashboard'); // tetap papar dashboard supaya staf nampak keadaan sebenar (mungkin masih "Belum Kemas Kini")
         }
 
@@ -4859,7 +4934,7 @@ window.onload = async function(){
                 if (!response.ok) throw new Error('Gagal menyambung.');
                 const data = await response.json();
                 if(!data.length){
-                    tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-slate-400 dark:text-slate-500 font-medium">Tiada log audit lagi.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-slate-400 dark:text-slate-500 font-medium">Belum ada log audit.</td></tr>`;
                     return;
                 }
                 tbody.innerHTML = data.filter(r => !(r.name && r.name.includes('Sariah binti Mos'))).map(r => `
@@ -4993,7 +5068,7 @@ window.onload = async function(){
         // bulan/tahun diberi. Kalau bulan terpilih ialah bulan SEMASA, kira setakat HARI
         // INI sahaja (elak staf dituduh "tak kemaskini" untuk hari yang belum sampai).
         // tarikhMula/tarikhTamat (pilihan, format 'YYYY-MM-DD') - had julat perkhidmatan
-        // staf individu (cth. staf baru mula/tamat pertengahan bulan) - hari DI LUAR julat
+        // staf individu (contoh: staf baru mula/tamat pertengahan bulan) - hari DI LUAR julat
         // ni tidak dikira sebagai "sepatutnya dikemaskini" untuk staf berkenaan.
         function kiraHariBekerjaBulan(tahun, bulan, tarikhMula, tarikhTamat) {
             const sekarang = new Date();
@@ -5113,13 +5188,13 @@ window.onload = async function(){
             const jumlahHariBekerjaAsas = kiraHariBekerjaBulan(parseInt(yearFilter), parseInt(monthFilter));
             const senaraiTakKemaskini = []; // {staff, hariHilang} - jumlah hari bekerja TIDAK dikemaskini, semua staf
 
-            // Staf yang dah dipadam daripada staffData (cth. berpindah sekolah/tamat
+            // Staf yang dah dipadam daripada staffData (contoh: berpindah sekolah/tamat
             // perkhidmatan & dibuang di Urus Staf - macam Siti Norhafizah) TIDAK PATUT
             // terus hilang daripada laporan BULAN-BULAN SEBELUM mereka pergi - itu
             // sejarah kehadiran sebenar yang masih perlu dipamerkan. Jadi sesiapa yang
             // ADA rekod kehadiran pada bulan terpilih ni tapi dah tiada dalam staffData
             // aktif sekarang, tetap dimasukkan (ditanda _departed) - tapi TIDAK disenarai
-            // dalam "Jadual Kekerapan Staf Yang Tidak Kemaskini" sebab tiada gunanya
+            // dalam "Jadual Kekerapan Staf yang Tidak Mengemas Kini" sebab tiada gunanya
             // ingatkan staf yang dah tiada di sekolah untuk kemas kini kehadiran.
             const activeStaffAll = staffData.filter(staff => !staff.excludeFromAttendance);
             // Staf yang BARU mula berkhidmat SELEPAS bulan laporan ini (tarikhMulaKehadiran lewat
@@ -5133,7 +5208,7 @@ window.onload = async function(){
             // ketat (===) boleh tersilap anggap staf AKTIF sebagai "dah berpindah" hanya
             // kerana ejaan nama tak 100% sama. Selain ruang/huruf besar-kecil, PUNCA YANG
             // LEBIH KERAP di sekolah ni ialah kata penghubung nama adat (bin/binti/anak/ak/
-            // a-l/a-p) - cth. "Muliady bin Mahmud" (dalam Urus Staf) lawan "Muliady Mahmud"
+            // a-l/a-p) - contoh: "Muliady bin Mahmud" (dalam Urus Staf) lawan "Muliady Mahmud"
             // (dalam borang kemas kini status harian, tanpa "bin"). Dua nama tu SAMA ORANG
             // tapi akan gagal padan kalau hanya ruang/case dibuang, sebab "bin"/"anak" tu
             // sendiri masih ada beza. Jadi buang kata penghubung tu juga semasa membanding
@@ -5148,7 +5223,7 @@ window.onload = async function(){
             // padanan toleran di atas, senarai ni akan tercatat dalam Console pelayar (F12
             // > Console) supaya ejaan sebenar yang berkonflik boleh dikenal pasti terus.
             if (departedNamesWithRecords.length) {
-                console.warn('[Laporan Bulanan] Nama berikut ada rekod kehadiran tapi tak padan mana-mana staf AKTIF (akan ditanda "Sudah Berpindah/Tamat"):', departedNamesWithRecords, '— senarai nama staf aktif (selepas normalisasi):', [...activeStaffNamesNormalized]);
+                console.warn('[Laporan Bulanan] Nama berikut ada rekod kehadiran tetapi tidak sepadan dengan mana-mana staf AKTIF (akan ditanda "Sudah Berpindah/Tamat"):', departedNamesWithRecords, '— senarai nama staf aktif (selepas normalisasi):', [...activeStaffNamesNormalized]);
             }
             const departedStaffList = departedNamesWithRecords.map(name => {
                 const sampleLog = monthlyData.find(r => r.name === name);
@@ -5164,7 +5239,7 @@ window.onload = async function(){
             reportStaffList.forEach((staff, index) => {
                 // Guna padanan NAMA TOLERAN yang sama (normalisasiNama) di sini juga - kalau
                 // tidak, staf yang ejaan namanya berbeza sikit antara Urus Staf & borang
-                // kemas kini status (cth. ada/tiada "bin") akan terpadam dengan betul dalam
+                // kemas kini status (contoh: ada/tiada "bin") akan terpadam dengan betul dalam
                 // senarai staf AKTIF (tak lagi ditanda "berpindah"), tapi rekod kehadiran dia
                 // tetap tak terkesan di sini (padanan ketat ===) - jadi dia akan nampak macam
                 // "0 hari hadir, semua hari hilang" walhal dia dah kemas kini setiap hari.
@@ -5225,7 +5300,7 @@ window.onload = async function(){
 
             tbody.innerHTML = reportHTML;
 
-            // ---- Jadual Kekerapan Staf Yang Tidak Kemaskini - TOP 3 staf dengan bilangan
+            // ---- Jadual Kekerapan Staf yang Tidak Mengemas Kini - TOP 3 staf dengan bilangan
             // PALING BANYAK hari bekerja yang tidak dikemaskini kehadirannya bagi bulan terpilih.
             // (Sebelum ini TOP 5 - dikecilkan kepada TOP 3 atas permintaan SU supaya ruang yang
             // dibebaskan boleh digunakan untuk besarkan fon keseluruhan laporan, sambil kekal 1
@@ -5238,13 +5313,13 @@ window.onload = async function(){
             if (top3.length === 0) {
                 attentionHTML = `
                     <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 text-[10px] font-bold text-emerald-700 uppercase tracking-wide">
-                        <span>&#10003;</span> Semua staf telah mengemaskini kehadiran bagi ${selectedMonthName} ${yearFilter}.
+                        <span>&#10003;</span> Semua staf telah mengemas kini kehadiran bagi ${selectedMonthName} ${yearFilter}.
                     </div>`;
             } else {
                 attentionHTML = `
                     <div class="bg-rose-50 border border-rose-300 rounded-lg p-3">
                         <p class="text-[10.5px] font-black text-rose-700 uppercase tracking-wide mb-2 flex items-center gap-1.5">
-                            <span>&#9888;</span> Jadual Kekerapan Staf Yang Tidak Kemaskini &mdash; 3 Teratas (${selectedMonthName} ${yearFilter})
+                            <span>&#9888;</span> Jadual Kekerapan Staf yang Tidak Mengemas Kini &mdash; 3 Teratas (${selectedMonthName} ${yearFilter})
                         </p>
                         <table class="w-full text-left border border-rose-200 border-collapse bg-white rounded overflow-hidden">
                             <thead>
@@ -5281,7 +5356,7 @@ window.onload = async function(){
         // MUAT 1 muka surat A4 landskap untuk kebanyakan bulan - tapi bilangan
         // baris (staf aktif + staf lama yang masih ada rekod bulan tu) & panjang
         // jadual "tidak kemaskini" BOLEH berubah ikut bulan, jadi anggaran fon
-        // tetap boleh tersasar sekali-sekala (cth. bulan dengan ramai staf tak
+        // tetap boleh tersasar sekali-sekala (contoh: bulan dengan ramai staf tak
         // kemaskini). Jadi sebagai JAMINAN TAMBAHAN, ukur tinggi SEBENAR laporan
         // sejurus SEBELUM cetak/PDF - kalau ia masih melebihi ruang 1 muka surat,
         // kecilkan terus (zoom) secukupnya supaya PASTI muat, tak kira apa pun
@@ -5482,7 +5557,7 @@ window.onload = async function(){
                 <p class="text-[9px] font-bold uppercase tracking-wider text-indigo-700 mb-1">Cadangan AI</p>
                 <p class="ai-suggestion-text text-xs text-slate-700 leading-relaxed whitespace-pre-line"></p>
                 <div class="flex gap-2 mt-1.5">
-                  <button onclick="acceptAiSuggestion('${fieldId}')" class="text-[10px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-2.5 py-1 rounded-full">Guna Cadangan Ini</button>
+                  <button onclick="acceptAiSuggestion('${fieldId}')" class="text-[10px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-2.5 py-1 rounded-full">Gunakan Cadangan Ini</button>
                   <button onclick="dismissAiSuggestion('${fieldId}')" class="text-[10px] font-bold text-slate-500 hover:text-slate-700 px-2.5 py-1">Buang</button>
                 </div>
               </div>
@@ -6055,7 +6130,7 @@ function updatePreview() {
       toggleDecorationsForExport(true);
       try {
         // KAEDAH 1 (utama): html-to-image - guna enjin pelayar sendiri untuk render,
-        // jadi hasil eksport TEPAT sama macam previu (termasuk clip-path bentuk
+        // jadi hasil eksport TEPAT sama macam pratonton (termasuk clip-path bentuk
         // "bumbung" 2026, fon) untuk bahagian lain kad.
         if (typeof htmlToImage !== 'undefined') {
           // PEMBETULAN "eksport kali pertama rata, kali kedua cantik": panggilan PERTAMA
@@ -6125,11 +6200,11 @@ function updatePreview() {
       return canvasFinal;
     }
 
-    // Papar previu gambar + butang Kongsi/Simpan (untuk HP). Muat turun terus melalui
+    // Papar pratonton gambar + butang Kongsi/Simpan (untuk HP). Muat turun terus melalui
     // data-URL sering "hilang" di HP (tersimpan di tempat tak diketahui / dalam pelayar
     // dalam-aplikasi), jadi di HP kita tunjuk gambar dahulu, kemudian pengguna tekan
     // "Simpan / Kongsi" (buka menu kongsi telefon: Simpan ke Galeri / Fail / WhatsApp).
-    function paparPreviuEksportOPR(blob, namaFail) {
+    function paparPratontonEksportOPR(blob, namaFail) {
       const urlBlob = URL.createObjectURL(blob);
       const lama = document.getElementById('opr-eksport-overlay'); if (lama) lama.remove();
       const ov = document.createElement('div');
@@ -6153,9 +6228,9 @@ function updatePreview() {
           if (navigator.canShare && navigator.canShare({ files: [fail] })) {
             await navigator.share({ files: [fail], title: namaFail });
           } else {
-            showToastOPR('Peranti tak sokong menu kongsi. Tekan lama pada gambar untuk simpan.', 'bg-amber-600');
+            showToastOPR('Peranti tidak menyokong menu kongsi. Tekan lama pada gambar untuk menyimpannya.', 'bg-amber-600');
           }
-        } catch (e) { if (e && e.name !== 'AbortError') showToastOPR('Tak dapat buka menu kongsi. Tekan lama pada gambar untuk simpan.', 'bg-amber-600'); }
+        } catch (e) { if (e && e.name !== 'AbortError') showToastOPR('Tidak dapat membuka menu kongsi. Tekan lama pada gambar untuk menyimpannya.', 'bg-amber-600'); }
       };
     }
 
@@ -6170,7 +6245,7 @@ function updatePreview() {
         const diHP = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
 
         if (diHP) {
-          paparPreviuEksportOPR(blob, namaFail);
+          paparPratontonEksportOPR(blob, namaFail);
           showToastOPR('Gambar sedia. Tekan Simpan / Kongsi.');
         } else {
           const urlBlob = URL.createObjectURL(blob);
@@ -6185,12 +6260,12 @@ function updatePreview() {
         }
       } catch(err) {
         console.error(err);
-        showToastOPR('Ralat Keselamatan (CORS). Guna butang Simpan PDF untuk lebih stabil.', 'bg-red-500');
+        showToastOPR('Ralat Keselamatan (CORS). Gunakan butang Simpan PDF untuk lebih stabil.', 'bg-red-500');
       }
     }
 
     // Petakan label unit eOPR (HURUF BESAR) kepada format Huruf Besar-Kecil yang digunakan
-    // di laman awam & CMS (cth. "PENTADBIRAN" -> "Pentadbiran"), supaya Laporan Aktiviti
+    // di laman awam & CMS (contoh: "PENTADBIRAN" -> "Pentadbiran"), supaya Laporan Aktiviti
     // betul-betul padan bila ditapis ikut unit di laman awam.
     const OPR_UNIT_TO_TITLECASE = {
       'PRASEKOLAH': 'Prasekolah',
@@ -6238,9 +6313,9 @@ function updatePreview() {
         const data = await res.json();
         if(data && data.success){
           currentDrafId = data.id;
-          showToastOPR('Draf disimpan ✓ (boleh sambung kerja lain kali melalui "Draf Saya")', 'bg-amber-600');
+          showToastOPR('Draf disimpan ✓ (kerja boleh disambung pada lain masa melalui "Draf Saya")', 'bg-amber-600');
         } else {
-          showToastOPR('Gagal simpan draf: ' + ((data && data.error) || 'ralat tidak diketahui'), 'bg-rose-600');
+          showToastOPR('Gagal menyimpan draf: ' + ((data && data.error) || 'ralat tidak diketahui'), 'bg-rose-600');
         }
       }catch(e){
         showToastOPR('Ralat sambungan semasa simpan draf.', 'bg-rose-600');
@@ -6264,7 +6339,7 @@ function updatePreview() {
         const drafts = await res.json();
         renderDrafList(Array.isArray(drafts) ? drafts : []);
       }catch(e){
-        body.innerHTML = `<p class="text-sm text-rose-500 text-center py-6">Gagal muatkan senarai draf.</p>`;
+        body.innerHTML = `<p class="text-sm text-rose-500 text-center py-6">Gagal memuatkan senarai draf.</p>`;
       }
     }
     function closeDrafListModal(){
@@ -6274,7 +6349,7 @@ function updatePreview() {
     function renderDrafList(drafts){
       const body = document.getElementById('draf-list-body');
       if(!drafts.length){
-        body.innerHTML = `<p class="text-sm text-slate-400 italic text-center py-6">Tiada draf disimpan lagi.</p>`;
+        body.innerHTML = `<p class="text-sm text-slate-400 italic text-center py-6">Belum ada draf disimpan.</p>`;
         return;
       }
       body.innerHTML = drafts.map(d => {
@@ -6324,7 +6399,7 @@ function updatePreview() {
       }
     }
     async function deleteDraf(id){
-      if(!confirm('Padam draf ini? Tindakan ini tak boleh dibuat asal.')) return;
+      if(!confirm('Padamkan draf ini? Tindakan ini tidak boleh dibatalkan.')) return;
       try{
         await fetch(CMS_SCRIPT_URL, {
           method: 'POST',
@@ -6334,7 +6409,7 @@ function updatePreview() {
         showToastOPR('Draf dipadam.', 'bg-slate-700');
         openDrafListModal();
       }catch(e){
-        showToastOPR('Gagal padam draf.', 'bg-rose-600');
+        showToastOPR('Gagal memadam draf.', 'bg-rose-600');
       }
     }
 
@@ -6372,7 +6447,7 @@ function updatePreview() {
         lucide.createIcons();
       } catch(err) {
         console.error(err);
-        showToastOPR('Gagal simpan ke portal. Sila cuba semula.', 'bg-red-500');
+        showToastOPR('Gagal menyimpan ke portal. Sila cuba semula.', 'bg-red-500');
         btn.innerHTML = originalHtml;
         lucide.createIcons();
       } finally {
