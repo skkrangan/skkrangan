@@ -481,7 +481,7 @@
       <span class="text-sm font-bold uppercase tracking-widest text-gold">Struktur Pentadbiran</span>
       <h2 class="font-display font-semibold text-4xl sm:text-5xl text-ink mt-2">Unit Sekolah</h2>
     </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal-stagger" id="unit-grid"></div>
+    <div class="uk" id="unit-grid"></div>
   </div>
 </section>
 
@@ -1205,7 +1205,7 @@ function renderGaleriLightboxPhoto(){
 }
 function galeriLightboxPrev(event){ if(event) event.stopPropagation(); const group = galeriGroups[currentGaleriGroupIdx]; if(!group) return; currentGaleriPhotoIdx = (currentGaleriPhotoIdx - 1 + group.photos.length) % group.photos.length; renderGaleriLightboxPhoto(); }
 function galeriLightboxNext(event){ if(event) event.stopPropagation(); const group = galeriGroups[currentGaleriGroupIdx]; if(!group) return; currentGaleriPhotoIdx = (currentGaleriPhotoIdx + 1) % group.photos.length; renderGaleriLightboxPhoto(); }
-function closeGaleriLightbox(event){ if(event && event.target.closest('img')) return;  const lb = document.getElementById('galeri-lightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); } function renderUnitGrid(){ document.getElementById('unit-grid').innerHTML = Object.keys(defaultDb).map(name => { const meta = defaultDb[name]; return `
+function closeGaleriLightbox(event){ if(event && event.target.closest('img')) return;  const lb = document.getElementById('galeri-lightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); } function renderUnitGrid(){ if(window.ukRender){ window.ukRender(); } else document.getElementById('unit-grid').innerHTML = Object.keys(defaultDb).map(name => { const meta = defaultDb[name]; return `
         <button onclick="openUnitPage('${name}')" class="soft-card rounded-2xl p-7 text-left relative overflow-hidden">
           <div class="w-12 h-12 rounded-xl bg-navy-50 flex items-center justify-center mb-5"><i data-lucide="${meta.icon}" class="w-6 h-6 text-navy"></i></div>
           <h3 class="font-display font-semibold text-xl text-ink mb-1.5">${name}</h3>
@@ -1528,6 +1528,153 @@ requestAnimationFrame(()=>{ pergiKe(PUSAT,true); kemaskini(); setTimeout(()=>{ p
 
 })();
 </script>
+<style id="uk-css">
+/* ===== Carousel Unit Sekolah (coverflow) ===== */
+.uk{--uk-w:300px;position:relative;max-width:1180px;margin:0 auto;padding:44px 0 28px;border-radius:32px;background:radial-gradient(120% 90% at 50% 0%,#24477f 0%,#14305a 45%,#0B1B33 100%);overflow:hidden;font-family:'Plus Jakarta Sans',system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.uk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/22px 22px;pointer-events:none}
+.uk-stage{position:relative;height:510px;perspective:1400px}
+.uk-c{position:absolute;left:50%;top:0;width:var(--uk-w);margin-left:calc(var(--uk-w) / -2);background:#fff;border-radius:28px;padding:10px 10px 16px;box-shadow:0 30px 60px -22px rgba(0,0,0,.65);cursor:pointer;color:#16202E;
+  transform:translateX(calc(var(--o) * 66%)) scale(calc(1 - var(--a) * .12));z-index:calc(10 - var(--a));
+  transition:transform .6s cubic-bezier(.22,.8,.24,1),opacity .6s,filter .6s;will-change:transform}
+.uk-c[data-a="0"]{cursor:default}
+.uk-c::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0B1B33;opacity:calc(var(--a) * .22);pointer-events:none;transition:opacity .6s}
+.uk-c[data-hide="1"]{opacity:0;pointer-events:none}
+.uk-c:focus-visible{outline:3px solid #E8C98C;outline-offset:3px}
+.uk-ph{position:relative;height:200px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#2d5391,#1B3A6B 55%,#0F2440);display:flex;align-items:flex-end;justify-content:center}
+.uk-ph::before{content:"";position:absolute;left:50%;bottom:-38%;width:78%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(232,201,140,.38),rgba(232,201,140,0) 68%)}
+.uk-ph img{position:relative;height:96%;width:auto;max-width:none;object-fit:contain;object-position:bottom;pointer-events:none;-webkit-user-drag:none}
+.uk-ph.g{align-items:flex-end;padding:0 4px}
+.uk-ph.g img{height:auto;width:30%;margin-left:-8%}
+.uk-ph.g img:first-child{margin-left:0}
+.uk-ph.g img.gb{width:36%;z-index:3}
+.uk-tag{position:absolute;left:12px;top:12px;z-index:5;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0F2440;background:linear-gradient(135deg,#F0D49B,#C9954A);padding:5px 11px;border-radius:999px}
+.uk-b{padding:14px 10px 0}
+.uk-b h3{font:700 21px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#16202E;margin:0}
+.uk-by{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:600;color:#3d4a5c}
+.uk-by svg{width:14px;height:14px;flex:none;color:#C08A3E}
+.uk-h{margin:14px 0 4px;font-size:12px;font-weight:800;color:#16202E}
+.uk-d{margin:0;font-size:12px;line-height:1.55;color:#5a6676;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:56px}
+.uk-s{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid #E8ECF2}
+.uk-s div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.uk-s small{font-size:10.5px;color:#7a8696;font-weight:600}
+.uk-s b{font-size:12.5px;font-weight:800;color:#1B6C8F;line-height:1.25;overflow-wrap:anywhere}
+.uk-f{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px}
+.uk-f small{display:block;font-size:10.5px;color:#7a8696;font-weight:600}
+.uk-f strong{display:block;font-size:14px;font-weight:800;color:#16202E;line-height:1.3;margin-top:2px}
+.uk-go{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#16202E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s,background .25s}
+.uk-go:hover{background:#C08A3E;transform:scale(1.08)}
+.uk-go svg{width:20px;height:20px}
+.uk-nav{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.uk-ar{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,transform .25s}
+.uk-ar:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+.uk-ar svg{width:20px;height:20px}
+.uk-dots{display:flex;gap:8px}
+.uk-dots button{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.32);cursor:pointer;transition:width .3s,background .3s}
+.uk-dots button.on{width:28px;background:#E8C98C}
+@media(max-width:820px){.uk{--uk-w:268px;padding-top:32px;border-radius:26px}.uk-stage{height:490px}.uk-c{transform:translateX(calc(var(--o) * 70%)) scale(calc(1 - var(--a) * .14))}}
+@media(max-width:430px){.uk{--uk-w:252px}.uk-c{transform:translateX(calc(var(--o) * 82%)) scale(calc(1 - var(--a) * .14))}}
+@media(prefers-reduced-motion:reduce){.uk-c{transition:none}}
+</style>
+<script id="uk-js">
+(function(){
+  const host = document.getElementById('unit-grid'); if(!host) return;
+  const DATA = {
+    'Pengurusan':     { who:['utama'], tag:'Pentadbiran', role:'Guru Besar', kw:['Merancang','Melaksana','Memantau'] },
+    'Kurikulum':      { who:['kuri'], tag:'Akademik', role:'PK Kurikulum', kw:['P&P','Akademik','Penilaian'] },
+    'Hal Ehwal Murid':{ who:['hem'], tag:'Kebajikan', role:'PK Hal Ehwal Murid', kw:['Kebajikan','Disiplin','Keselamatan'] },
+    'Kokurikulum':    { who:['koko'], tag:'Aktiviti', role:'PK Kokurikulum', kw:['Sukan','Kelab','Sahsiah'] },
+    'Prasekolah':     { who:['kuri','hem','utama','koko'], group:true, tag:'Awal Kanak-kanak', role:'Guru Besar & 3 Penolong Kanan', kw:['Asuhan','Bermain','Tahun 1'] }
+  };
+  const FILES = { utama:'pk-gb.png', kuri:'pk-kurikulum.png', hem:'pk-hem.png', koko:'pk-koko.png' };
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ICO_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  const ICO_GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const ICO_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+  const ICO_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const NAMES = Object.keys(DATA);
+  const N = NAMES.length;
+  let active = 0, timer = null, paused = false, cards = [], dots = [], stage = null;
+
+  function personName(key){
+    try{
+      const list = (typeof orgChart !== 'undefined') ? orgChart : [];
+      const f = { utama:p => parseInt(p.tier,10) === 1, kuri:p => /kanan\s+kurikulum/i.test(p.role||''), hem:p => /hal\s+ehwal\s+murid/i.test(p.role||'') && parseInt(p.tier,10) === 2, koko:p => /kokurikulum/i.test(p.role||'') }[key];
+      const p = list.find(f); return p ? p.name : '';
+    }catch(e){ return ''; }
+  }
+  function img(key, cls){
+    const alt = (window.PK_ALT || {})[key];
+    return `<img ${cls ? `class="${cls}" ` : ''}src="${alt || FILES[key]}" alt="" decoding="async" draggable="false" onerror="this.style.visibility='hidden'">`;
+  }
+  function cardHtml(name, i){
+    const d = DATA[name], meta = (typeof defaultDb !== 'undefined' && defaultDb[name]) || { desc:'' };
+    const photo = d.group
+      ? `<div class="uk-ph g"><span class="uk-tag">${esc(d.tag)}</span>${d.who.map(k => img(k, k === 'utama' ? 'gb' : '')).join('')}</div>`
+      : `<div class="uk-ph"><span class="uk-tag">${esc(d.tag)}</span>${img(d.who[0])}</div>`;
+    const lead = d.group ? 'Pasukan pimpinan sekolah' : (personName(d.who[0]) || d.role);
+    return `<div class="uk-c" role="group" aria-roledescription="slaid" aria-label="${esc(name)}" tabindex="0" data-i="${i}">
+      ${photo}
+      <div class="uk-b">
+        <h3>Unit ${esc(name)}</h3>
+        <div class="uk-by">${ICO_USER}<span>${esc(d.role)}</span></div>
+        <p class="uk-h">Perihal</p>
+        <p class="uk-d">${esc(meta.desc)}</p>
+        <div class="uk-s">${d.kw.map((k, n) => `<div><small>Tonggak ${n + 1}</small><b>${esc(k)}</b></div>`).join('')}</div>
+        <div class="uk-f"><div><small>${d.group ? 'Dipimpin oleh' : 'Ketua unit'}</small><strong>${esc(lead)}</strong></div><button type="button" class="uk-go" aria-label="Buka Unit ${esc(name)}">${ICO_GO}</button></div>
+      </div></div>`;
+  }
+  function layout(){
+    const w = window.innerWidth, reach = w <= 820 ? 1 : 2;
+    cards.forEach((c, i) => {
+      let o = i - active; if(o > N / 2) o -= N; if(o < -N / 2) o += N;
+      const a = Math.abs(o);
+      c.style.setProperty('--o', o); c.style.setProperty('--a', a);
+      c.dataset.a = a; c.dataset.hide = a > reach ? 1 : 0;
+      c.setAttribute('aria-hidden', a === 0 ? 'false' : 'true');
+      c.tabIndex = a === 0 ? 0 : -1;
+    });
+    dots.forEach((d, i) => { d.classList.toggle('on', i === active); d.setAttribute('aria-current', i === active ? 'true' : 'false'); });
+  }
+  function go(i){ active = ((i % N) + N) % N; layout(); restart(); }
+  function restart(){
+    clearInterval(timer); timer = null;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer = setInterval(() => { if(!paused && !document.hidden) { active = (active + 1) % N; layout(); } }, 5500);
+  }
+  function build(){
+    host.innerHTML = `<div class="uk-stage" aria-live="off">${NAMES.map(cardHtml).join('')}</div>
+      <div class="uk-nav"><button type="button" class="uk-ar" data-d="-1" aria-label="Sebelum">${ICO_L}</button><div class="uk-dots">${NAMES.map((n, i) => `<button type="button" data-i="${i}" aria-label="${esc(n)}"></button>`).join('')}</div><button type="button" class="uk-ar" data-d="1" aria-label="Seterusnya">${ICO_R}</button></div>`;
+    host.setAttribute('role', 'region'); host.setAttribute('aria-roledescription', 'carousel'); host.setAttribute('aria-label', 'Unit Sekolah');
+    stage = host.querySelector('.uk-stage'); cards = [...host.querySelectorAll('.uk-c')]; dots = [...host.querySelectorAll('.uk-dots button')];
+    layout();
+  }
+  let sx = 0, sy = 0, dx = 0, drag = false, moved = false;
+  host.addEventListener('pointerdown', e => { if(e.target.closest('.uk-ar,.uk-dots')) return; drag = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0; paused = true; });
+  host.addEventListener('pointermove', e => { if(!drag) return; dx = e.clientX - sx; if(Math.abs(dx) > 8) moved = true; });
+  const end = () => { if(!drag) return; drag = false; paused = host.matches(':hover') && !('ontouchstart' in window); if(Math.abs(dx) > 45){ go(active + (dx < 0 ? 1 : -1)); } };
+  host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end); host.addEventListener('pointerleave', () => { if(drag) end(); });
+  host.addEventListener('click', e => {
+    const ar = e.target.closest('.uk-ar'); if(ar){ go(active + parseInt(ar.dataset.d, 10)); return; }
+    const dt = e.target.closest('.uk-dots button'); if(dt){ go(parseInt(dt.dataset.i, 10)); return; }
+    if(moved){ moved = false; return; }
+    const c = e.target.closest('.uk-c'); if(!c) return;
+    const i = parseInt(c.dataset.i, 10);
+    if(i !== active){ go(i); return; }
+    if(e.target.closest('.uk-go') || e.target.closest('.uk-ph') || e.target.closest('h3')) openUnitPage(NAMES[i]);
+  });
+  host.addEventListener('keydown', e => {
+    if(e.key === 'ArrowLeft'){ go(active - 1); e.preventDefault(); }
+    else if(e.key === 'ArrowRight'){ go(active + 1); e.preventDefault(); }
+    else if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('uk-c') && parseInt(e.target.dataset.i, 10) === active){ openUnitPage(NAMES[active]); e.preventDefault(); }
+  });
+  host.addEventListener('mouseenter', () => { paused = true; }); host.addEventListener('mouseleave', () => { paused = false; });
+  host.addEventListener('focusin', () => { paused = true; }); host.addEventListener('focusout', () => { paused = false; });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+  window.ukRender = function(){ const keep = active; build(); active = keep; layout(); };
+  build(); restart();
+})();
+</script>
+
 <script id="stat-ring-js">
 (function(){
   const ring=document.getElementById('stat-ring'); if(!ring) return;
