@@ -634,6 +634,7 @@
               <div class="min-w-0">
                 <div id="hp-takwim-list" class="space-y-3"></div>
                 <button onclick="addHpTakwimRow()" class="mt-2 text-xs font-bold text-navy hover:text-gold flex items-center gap-1.5"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Tambah Acara</button>
+                <button onclick="muatTakwim2027()" class="mt-2 text-xs font-bold text-navy hover:text-gold flex items-center gap-1.5"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i> Muat Takwim Persekolahan 2027</button>
                 <div><button onclick="saveHpTakwim()" class="mt-3 text-xs font-bold bg-navy text-white px-4 py-2 rounded-full hover:bg-navy-deep transition-all">Simpan Takwim</button></div>
               </div>
               <div class="lg:sticky lg:top-6 lg:self-start">
@@ -3038,6 +3039,20 @@ function updateHpTakwimPreview(){
       </div>`;
   }).join('');
 }
+// Takwim Persekolahan 2027 - Kalendar Akademik KPM, Kumpulan B (termasuk Sarawak) + cuti am Sarawak.
+// Menambah acara 2027 ke senarai (acara yang sudah ada dilangkau); tekan "Simpan Takwim" untuk menyimpan.
+const TAKWIM_2027 = [ { nama: 'Tahun Baharu 2027', tarikhMula: '2027-01-01', tarikhTamat: '2027-01-01' }, { nama: 'Hari Pertama Persekolahan 2027', tarikhMula: '2027-01-04', tarikhTamat: '2027-01-04' }, { nama: 'Cuti Tahun Baharu Cina (termasuk Cuti Tambahan KPM)', tarikhMula: '2027-02-05', tarikhTamat: '2027-02-12' }, { nama: 'Cuti Penggal 1', tarikhMula: '2027-03-06', tarikhTamat: '2027-03-14' }, { nama: 'Hari Raya Aidilfitri', tarikhMula: '2027-03-10', tarikhTamat: '2027-03-11' }, { nama: 'Good Friday', tarikhMula: '2027-03-26', tarikhTamat: '2027-03-26' }, { nama: 'Hari Pekerja', tarikhMula: '2027-05-01', tarikhTamat: '2027-05-01' }, { nama: 'Cuti Hari Raya Aidiladha (termasuk Cuti Tambahan KPM)', tarikhMula: '2027-05-17', tarikhTamat: '2027-05-19' }, { nama: 'Cuti Hari Wesak (termasuk Cuti Tambahan KPM)', tarikhMula: '2027-05-20', tarikhTamat: '2027-05-21' }, { nama: 'Cuti Pertengahan Tahun', tarikhMula: '2027-05-22', tarikhTamat: '2027-06-06' }, { nama: 'Hari Gawai Dayak', tarikhMula: '2027-06-01', tarikhTamat: '2027-06-02' }, { nama: 'Awal Muharam', tarikhMula: '2027-06-06', tarikhTamat: '2027-06-06' }, { nama: 'Hari Keputeraan Yang di-Pertuan Agong', tarikhMula: '2027-06-07', tarikhTamat: '2027-06-07' }, { nama: 'Hari Pertama Penggal 2', tarikhMula: '2027-06-07', tarikhTamat: '2027-06-07' }, { nama: 'Hari Sarawak', tarikhMula: '2027-07-22', tarikhTamat: '2027-07-22' }, { nama: 'Maulidur Rasul (termasuk Cuti Gantian)', tarikhMula: '2027-08-15', tarikhTamat: '2027-08-16' }, { nama: 'Cuti Penggal 2', tarikhMula: '2027-08-28', tarikhTamat: '2027-09-05' }, { nama: 'Hari Kebangsaan', tarikhMula: '2027-08-31', tarikhTamat: '2027-08-31' }, { nama: 'Hari Malaysia', tarikhMula: '2027-09-16', tarikhTamat: '2027-09-16' }, { nama: 'Harijadi Yang di-Pertua Negeri Sarawak', tarikhMula: '2027-10-09', tarikhTamat: '2027-10-09' }, { nama: 'Cuti Deepavali (KPM, Sarawak)', tarikhMula: '2027-10-28', tarikhTamat: '2027-10-28' }, { nama: 'Hari Terakhir Persekolahan 2027', tarikhMula: '2027-12-03', tarikhTamat: '2027-12-03' }, { nama: 'Cuti Akhir Persekolahan 2027', tarikhMula: '2027-12-04', tarikhTamat: '2027-12-31' }, { nama: 'Hari Krismas', tarikhMula: '2027-12-25', tarikhTamat: '2027-12-25' } ];
+function muatTakwim2027(){
+  const ada = new Set(hpTakwimData.map(e => (e.nama||'').trim().toLowerCase() + '|' + (e.tarikhMula||'')));
+  let bil = 0;
+  TAKWIM_2027.forEach(e => {
+    const k = e.nama.toLowerCase() + '|' + e.tarikhMula;
+    if(!ada.has(k)){ hpTakwimData.push({ nama: e.nama, tarikhMula: e.tarikhMula, tarikhTamat: e.tarikhTamat }); bil++; }
+  });
+  hpTakwimData.sort((a, b) => String(a.tarikhMula||'9999').localeCompare(String(b.tarikhMula||'9999')));
+  renderHpTakwimList();
+  showToast(bil ? (bil + ' acara 2027 ditambah. Tekan "Simpan Takwim" untuk menyimpan.') : 'Takwim 2027 sudah ada dalam senarai.', bil ? 'success' : 'info');
+}
 function addHpTakwimRow(){
   hpTakwimData.push({ nama: '', tarikhMula: '', tarikhTamat: '' });
   renderHpTakwimList();
@@ -5062,6 +5077,23 @@ window.onload = async function(){
             '2026-09-16', // Hari Malaysia
             '2026-10-10', // Hari Keputeraan Yang di-Pertua Negeri Sarawak
             '2026-12-25', // Hari Krismas
+            // ---- 2027 (cuti am Sarawak sahaja; cuti sekolah/cuti tambahan KPM tidak ditolak) ----
+            '2027-01-01', // Tahun Baharu
+            '2027-02-06', '2027-02-07', '2027-02-08', // Tahun Baharu Cina + Hari Ganti
+            '2027-03-10', '2027-03-11', // Hari Raya Aidilfitri
+            '2027-03-26', // Good Friday
+            '2027-05-01', // Hari Pekerja
+            '2027-05-17', // Hari Raya Aidiladha
+            '2027-05-20', // Hari Wesak
+            '2027-06-01', '2027-06-02', // Hari Gawai Dayak
+            '2027-06-06', // Awal Muharam
+            '2027-06-07', // Hari Keputeraan Yang di-Pertuan Agong
+            '2027-07-22', // Hari Sarawak
+            '2027-08-15', '2027-08-16', // Maulidur Rasul + Hari Ganti
+            '2027-08-31', // Hari Kebangsaan
+            '2027-09-16', // Hari Malaysia
+            '2027-10-09', // Hari Jadi Yang di-Pertua Negeri Sarawak
+            '2027-12-25', // Hari Krismas
         ];
 
         // Kira jumlah hari bekerja (Isnin-Jumaat, TOLAK cuti umum Malaysia/Sarawak) bagi
