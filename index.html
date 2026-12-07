@@ -613,6 +613,11 @@
 .tw-mo small{font-weight:600;font-size:14px;color:#7a8696}
 .tw-bil{margin-left:auto;font:700 12px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#A9732A;background:rgba(192,138,62,.12);padding:5px 11px;border-radius:999px}
 .tw-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.tw-more{display:flex;justify-content:center;margin-top:26px}
+.tw-more button{display:inline-flex;align-items:center;gap:9px;padding:13px 30px;border:0;border-radius:999px;background:linear-gradient(135deg,#1B3A6B,#0F2440);color:#fff;font:700 15.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 28px -14px rgba(15,36,64,.7);transition:transform .3s,background .3s}
+.tw-more button:hover{transform:translateY(-2px);background:linear-gradient(135deg,#C08A3E,#A9732A)}
+.tw-more button small{font:600 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.8}
+.tw-more button svg{width:18px;height:18px}
 @media(max-width:560px){.tw{padding-left:30px}.tw::before{left:9px}.tw-yr b{margin-left:-30px}.tw-mo::before{left:-29px}}
 </style>
 <!-- ============ KALENDAR ============ -->
@@ -903,6 +908,7 @@
 /* ===== Laporan eOPR Kurikulum (paparan kategori + carian + tahun + grid/senarai) ===== */
 .up > .er{position:relative;z-index:3;margin-top:0;background:#fff;border-radius:34px;padding:24px;box-shadow:0 30px 70px -34px rgba(15,36,64,.45),0 0 0 1px rgba(15,36,64,.05)}
 .er-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.er-cats:empty{display:none}.er-cats:empty + .er-bar{margin-top:0}
 .er-cat{position:relative;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:22px;border:1px solid rgba(15,36,64,.1);background:#fff;box-shadow:0 10px 26px -18px rgba(15,36,64,.4);text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:transform .3s,box-shadow .3s,border-color .3s}
 .er-cat:hover{transform:translateY(-3px);border-color:rgba(192,138,62,.5)}
 .er-cat-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;color:#1B3A6B}
@@ -1187,6 +1193,8 @@ async function syncAktivitiSheet(){
     if(Array.isArray(data) && data.length){ window.takwimAktivitiSheet = data; renderTakwimEvents(window.takwimAsas || []); try{ if(typeof currentOpenUnit !== 'undefined' && currentOpenUnit) renderUnitPageContent(currentOpenUnit); }catch(e){} }
   }catch(e){}
 }
+function takwimLagi(){ window.takwimShown = (window.takwimShown || 8) + 8; renderTakwimEvents(window.takwimAsas || []); }
+function takwimKurang(){ window.takwimShown = 8; renderTakwimEvents(window.takwimAsas || []); const w = document.getElementById('takwim-dynamic-cards'); if(w) w.scrollIntoView({ behavior:'smooth', block:'start' }); }
 function renderTakwimEvents(events){
   window.takwimAsas = events; events = gabungAktivitiSheet(events);
   const today = new Date(); today.setHours(0,0,0,0);
@@ -1217,7 +1225,10 @@ function renderTakwimEvents(events){
       /* Garis masa: kumpul ikut bulan; penanda tahun (cth. 2026 -> 2027) muncul bila tahun bertukar */
       const NAMA_BULAN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
       const kumpulan = [];
-      upcoming.forEach(ev => {
+      /* "Lihat Lagi": papar 8 acara dahulu; setiap tekanan menambah 8 acara. Bilangan acara sebulan dikira daripada senarai penuh. */
+      const bilBulan = {}; upcoming.forEach(ev => { const k = String(ev.tarikhMula).slice(0, 7); bilBulan[k] = (bilBulan[k] || 0) + 1; });
+      const hadPapar = window.takwimShown || 8; const dipapar = upcoming.slice(0, hadPapar);
+      dipapar.forEach(ev => {
         const [y, m] = String(ev.tarikhMula).split('-');
         const kunci = y + '-' + m;
         let g = kumpulan[kumpulan.length - 1];
@@ -1228,8 +1239,12 @@ function renderTakwimEvents(events){
       cardsWrap.innerHTML = `<div class="tw col-span-full">` + kumpulan.map(g => {
         const penandaTahun = g.tahun !== tahunSemasa ? `<div class="tw-yr"><b>${g.tahun}</b></div>` : '';
         tahunSemasa = g.tahun;
-        return penandaTahun + `<div class="tw-mo">${NAMA_BULAN[g.bulan - 1] || ''} <small>${g.tahun}</small><span class="tw-bil">${g.acara.length} acara</span></div><div class="tw-grid">${g.acara.map(kadAcara).join('')}</div>`;
-      }).join('') + `</div>`;
+        return penandaTahun + `<div class="tw-mo">${NAMA_BULAN[g.bulan - 1] || ''} <small>${g.tahun}</small><span class="tw-bil">${bilBulan[g.kunci] || g.acara.length} acara</span></div><div class="tw-grid">${g.acara.map(kadAcara).join('')}</div>`;
+      }).join('') + `</div>`
+      + (upcoming.length > dipapar.length
+        ? `<div class="tw-more col-span-full"><button type="button" onclick="takwimLagi()">Lihat Lagi <small>(${upcoming.length - dipapar.length} acara)</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>`
+        : (upcoming.length > 8 ? `<div class="tw-more col-span-full"><button type="button" onclick="takwimKurang()">Lihat Kurang<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="m6 9 6 6 6-6"/></svg></button></div>` : ''));
+      cardsWrap.style.scrollMarginTop = '110px';
     }
   }
   lucide.createIcons();
@@ -1536,8 +1551,8 @@ function erMount(name, cfg, reports){
   const rows = reports.slice().sort((a, b) => erTs(b) - erTs(a));
   const years = Array.from(new Set(rows.map(erYear).filter(Boolean))).sort().reverse();
   const nowY = String(new Date().getFullYear());
-  window.er = { rows, cat:'all', q:'', y:(years.indexOf(nowY) > -1 ? nowY : (years[0] || '')), view:'grid', shown:20, list:[], name };
-  const banner = upHead('Laporan', 'eOPR', 'Dokumentasi pelaksanaan program dan aktiviti Kurikulum serta Program Pembentukan Karakter (PPK).', rows.length, 'Laporan', cfg.label);
+  window.er = { ppk: unitAdaPpk(name), label: cfg.label, rows, cat:'all', q:'', y:(years.indexOf(nowY) > -1 ? nowY : (years[0] || '')), view:'grid', shown:20, list:[], name };
+  const banner = upHead('Laporan', 'eOPR', (unitAdaPpk(name) ? 'Dokumentasi pelaksanaan program dan aktiviti Kurikulum serta Program Pembentukan Karakter (PPK).' : 'Dokumentasi pelaksanaan program dan aktiviti Unit ' + upPlain(cfg.label) + '.'), rows.length, 'Laporan', cfg.label);
   const opsyenTahun = '<option value="">Semua Tahun</option>' + years.map(y => `<option value="${y}"${y === window.er.y ? ' selected' : ''}>Tahun: ${y}</option>`).join('');
   host.innerHTML = `<div class="up">${banner}
     <div class="er" id="er-root">
@@ -1567,14 +1582,14 @@ function erRender(){
   const asas = erTapis(true);
   const bil = { all: asas.length, kur: asas.filter(r => erKat(r) === 'kur').length, ppk: asas.filter(r => erKat(r) === 'ppk').length };
   const cats = document.getElementById('er-cats');
-  if(cats) cats.innerHTML = ER_CATS.map(c => `<button type="button" class="er-cat er-cat-${c.k}${S.cat === c.k ? ' on' : ''}" onclick="erSet('cat','${c.k}')"><span class="er-cat-ic">${erIcon(c.ic)}</span><span class="er-cat-tx"><b>${c.t}</b><small>${c.s}</small></span><span class="er-cat-n">${bil[c.k]}</span></button>`).join('');
+  if(cats) cats.innerHTML = !S.ppk ? '' : ER_CATS.map(c => `<button type="button" class="er-cat er-cat-${c.k}${S.cat === c.k ? ' on' : ''}" onclick="erSet('cat','${c.k}')"><span class="er-cat-ic">${erIcon(c.ic)}</span><span class="er-cat-tx"><b>${c.t}</b><small>${c.s}</small></span><span class="er-cat-n">${bil[c.k]}</span></button>`).join('');
   const list = erTapis(false); S.list = list;
   const cur = ER_CATS.filter(c => c.k === S.cat)[0];
-  const h = document.getElementById('er-h'); if(h) h.innerHTML = `<i></i>${cur.h} (${list.length})`;
+  const h = document.getElementById('er-h'); if(h) h.innerHTML = `<i></i>${S.ppk ? cur.h : 'Laporan eOPR ' + upPlain(S.label)} (${list.length})`;
   ['grid', 'list'].forEach(v => { const b = document.getElementById('er-v-' + v); if(b) b.classList.toggle('on', S.view === v); });
   const out = document.getElementById('er-out'); if(!out) return;
   if(!list.length){ out.innerHTML = upEmpty('image', 'Tiada laporan sepadan dengan carian atau tahun yang dipilih.'); return; }
-  const chip = r => esPpk(r) ? `<span class="er-chip ppk">${erIcon('users')}PPK</span>` : `<span class="er-chip kur">${erIcon('book')}Kurikulum</span>`;
+  const chip = r => (S.ppk && esPpk(r)) ? `<span class="er-chip ppk">${erIcon('users')}PPK</span>` : `<span class="er-chip kur">${erIcon('book')}${S.ppk ? 'Kurikulum' : upPlain(S.label)}</span>`;
   const tarikh = r => { const d = erDate(r); return d ? `<span class="er-date">${erIcon('cal')}${upPlain(d)}</span>` : ''; };
   const papar = list.slice(0, S.shown);
   const item = (r, i) => S.view === 'list'
@@ -1604,8 +1619,8 @@ function upSubPages(name){
   // Laporan
   window.currentUnitReportsMain = reports; window.currentUnitReportsForLightbox = reports;
   const repGrid = (list, arr) => `<div class="up-rgrid">${list.map((r, i) => `<button type="button" class="up-rep up-r" style="--d:${(i % 4) * 80}ms" onclick="window.currentUnitReportsForLightbox=window.${arr};openReportLightbox(${i})"><div class="up-rep-img lazy-bg lazy-bg-top" data-bg="${ogEsc(r.imageUrl)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i></div><b>${upPlain(r.title || 'Laporan')}</b>${(arr === 'currentUnitReportsMain' && esPpk(r)) ? '<em style="display:inline-block;align-self:flex-start;margin:2px 0;padding:2px 9px;border-radius:99px;background:#eef2ff;color:#4338ca;font-size:11px;font-weight:700;font-style:normal">Pembentukan Karakter</em>' : ''}${r.programDate ? `<small>${upPlain(/^\d{4}-\d{2}-\d{2}/.test(String(r.programDate)) ? formatTarikhMy(String(r.programDate).slice(0,10)) : r.programDate)}</small>` : ''}</button>`).join('')}</div>`;
-  if(unitAdaPpk(name)) erMount(name, cfg, reports);
-  else wrap('unit-tab-reports', upHead('Laporan', 'eOPR', (unitAdaPpk(name) ? 'Semua laporan aktiviti eOPR unit ini, termasuk Program Pembentukan Karakter.' : 'Laporan aktiviti eOPR yang disimpan bagi unit ini.'), reports.length, 'Laporan', cfg.label) + (reports.length ? repGrid(reports, 'currentUnitReportsMain') : upEmpty('image', 'Tiada laporan aktiviti disimpan bagi unit ini.')));
+  erMount(name, cfg, reports);
+  if(false) wrap('unit-tab-reports', upHead('Laporan', 'eOPR', (unitAdaPpk(name) ? 'Semua laporan aktiviti eOPR unit ini, termasuk Program Pembentukan Karakter.' : 'Laporan aktiviti eOPR yang disimpan bagi unit ini.'), reports.length, 'Laporan', cfg.label) + (reports.length ? repGrid(reports, 'currentUnitReportsMain') : upEmpty('image', 'Tiada laporan aktiviti disimpan bagi unit ini.')));
   observeLazyBg(document.getElementById('unit-tab-reports'));
 }
 function upToggle(btn){ const c = btn.closest('.up-card'); const open = c.classList.toggle('open'); const sp = btn.querySelector('span'); if(sp) sp.textContent = open ? 'Tutup' : 'Baca lagi'; }
