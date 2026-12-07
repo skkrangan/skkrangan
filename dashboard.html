@@ -217,6 +217,50 @@
   .vertical-text-upright span{ display:block; }
   .clip-roof-up{ clip-path: polygon(50% 0%, 100% 20%, 100% 100%, 0 100%, 0 20%); }
   .image-crop-center{ width:100%; height:100%; object-fit:cover; object-position:center; }
+
+  /* ===== Menu utama dashboard: kad seragam, warna rasmi portal (biru tua + emas) ===== */
+  body.mod-picker #bg-fx{ background:radial-gradient(620px circle at -4% 60%,rgba(192,138,62,.26),transparent 62%),radial-gradient(560px circle at 104% 0%,rgba(27,58,107,.16),transparent 62%),linear-gradient(180deg,#F4F6F8 0%,#FBF8F1 100%); }
+  body.mod-picker header.glass{ background:rgba(255,255,255,.8); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+  .pk-panel{ border-radius:34px; padding:22px 24px 28px; background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(247,248,250,.88)); border:1px solid #fff; box-shadow:0 50px 90px -52px rgba(15,36,64,.4), inset 0 2px 0 #fff; }
+  .pk-bar{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; padding:10px 12px 10px 22px; border-radius:999px; background:linear-gradient(180deg,#FBF3E3,#F3E7D3); box-shadow:0 10px 22px -16px rgba(120,80,20,.5), inset 0 1px 0 #fff; }
+  .pk-bar b{ font:800 15px/1 'Plus Jakarta Sans',sans-serif; color:#0F2440; letter-spacing:-.01em; }
+  .pk-gel{ display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 20px; border-radius:999px; font:700 13px/1 'Plus Jakarta Sans',sans-serif; color:#fff; background:linear-gradient(180deg,#2D5AA0,#1B3A6B); box-shadow:0 10px 18px -10px rgba(15,36,64,.8), inset 0 1.5px 0 rgba(255,255,255,.4), inset 0 -2px 4px rgba(7,27,52,.3); }
+  .pk-gel.pk-g-gold{ color:#fff; background:linear-gradient(180deg,#D9A257,#B07A30); box-shadow:0 10px 18px -10px rgba(120,80,20,.8), inset 0 1.5px 0 rgba(255,255,255,.5), inset 0 -2px 4px rgba(110,70,15,.3); }
+  .pk-gel.pk-g-white{ color:#0F2440; background:linear-gradient(180deg,#FFFFFF,#EEF1F5); box-shadow:0 10px 18px -12px rgba(15,36,64,.55), inset 0 1.5px 0 #fff, inset 0 -2px 4px rgba(0,0,0,.06); }
+  #module-grid.pk-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:1fr; gap:22px; }
+  .pk-col{ display:contents; }
+  .pk-card{ border:0; position:relative; display:flex; flex-direction:column; justify-content:space-between; min-height:250px; order:var(--o,0); padding:26px 26px 24px; border-radius:28px; text-align:left; cursor:pointer; color:#16202E; text-decoration:none; overflow:hidden; isolation:isolate; transition:box-shadow .3s ease, filter .3s ease; }
+  .pk-card:hover{ filter:brightness(1.03); }
+  .pk-card::before{ content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; }
+  .pk-white{ background:#fff; box-shadow:0 20px 36px -26px rgba(15,36,64,.45), inset 0 0 0 1px #E5E9EE; }
+  .pk-sky{ background:linear-gradient(160deg,#EEF3FA,#DBE6F3); box-shadow:0 22px 40px -28px rgba(27,58,107,.5), inset 0 1px 0 #fff; }
+  .pk-cream{ background:linear-gradient(160deg,#FBF3E3,#F3E7D3); box-shadow:0 22px 40px -28px rgba(150,100,30,.5), inset 0 1px 0 #fff; }
+  .pk-gold{ background:linear-gradient(160deg,#E3BE80 0%,#C99A4F 55%,#B07A30 100%); box-shadow:0 26px 44px -26px rgba(150,100,30,.7), inset 0 1px 0 rgba(255,255,255,.5); }
+  .pk-gold::before{ background:radial-gradient(90% 55% at 15% 0%,rgba(255,255,255,.45),transparent 70%), radial-gradient(130% 50% at 95% 108%,rgba(255,240,205,.5),transparent 62%); }
+  .pk-navy{ color:#fff; background:linear-gradient(165deg,#2A5298 0%,#1B3A6B 48%,#0F2440 100%); box-shadow:0 28px 48px -26px rgba(15,36,64,.85), inset 0 1px 0 rgba(255,255,255,.22); }
+  .pk-navy::before{ background:radial-gradient(120% 50% at 100% 100%,rgba(77,163,255,.32),transparent 60%), radial-gradient(70% 40% at 0% 0%,rgba(255,255,255,.16),transparent 70%); }
+  .pk-ic{ display:grid; place-items:center; width:50px; height:50px; border-radius:17px; color:#1B3A6B; background:rgba(255,255,255,.88); box-shadow:0 10px 18px -12px rgba(15,36,64,.55), inset 0 1px 0 #fff; }
+  .pk-gold .pk-ic{ color:#8A5A1C; }
+  .pk-cream .pk-ic{ color:#A87427; }
+  .pk-navy .pk-ic{ color:#fff; background:rgba(255,255,255,.15); box-shadow:inset 0 1px 0 rgba(255,255,255,.35); }
+  .pk-ic svg{ width:23px; height:23px; stroke-width:1.9; }
+  .pk-ext{ position:absolute; top:22px; right:22px; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.65); color:#5B6B7D; }
+  .pk-navy .pk-ext{ background:rgba(255,255,255,.16); color:#fff; }
+  .pk-ext svg{ width:14px; height:14px; }
+  .pk-title{ margin:24px 0 0; font:800 24px/1.15 'Plus Jakarta Sans',sans-serif; letter-spacing:-.025em; color:#0F2440; }
+  .pk-navy .pk-title{ color:#fff; }
+  .pk-desc{ margin:10px 0 0; max-width:94%; font-size:14px; line-height:1.6; color:rgba(22,32,46,.64); }
+  .pk-gold .pk-desc{ color:rgba(15,36,64,.78); }
+  .pk-navy .pk-desc{ color:rgba(255,255,255,.78); }
+  .pk-act{ margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; }
+  .pk-off{ opacity:.72; cursor:not-allowed; filter:saturate(.55); }
+  @media(max-width:1023px){ #module-grid.pk-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } .pk-card{ min-height:230px; } }
+  @media(max-width:639px){
+    .pk-panel{ padding:14px 14px 18px; border-radius:26px; }
+    #module-grid.pk-grid{ grid-template-columns:1fr; grid-auto-rows:auto; gap:16px; }
+    .pk-card{ min-height:200px; padding:22px; }
+    .pk-title{ font-size:23px; }
+  }
 </style>
 </head>
 <body class="antialiased">
@@ -304,7 +348,7 @@
       <p class="text-ink-soft mt-1">Sila pilih sistem anda di bawah.</p>
     </div>
     <div id="dashboard-pengumuman-box" class="hidden mb-8"></div>
-    <div id="module-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div class="pk-panel"><div class="pk-bar"><b>Pilih sistem anda</b><span id="pk-count" class="pk-gel">0 modul</span></div><div id="module-grid" class="pk-grid"></div></div>
   </div>
 
   <!-- ============ MODUL: KANDUNGAN LAMAN WEB (CMS) ============ -->
@@ -2075,115 +2119,90 @@ async function loadDashboardPengumuman(){
   }catch(e){ /* senyap */ }
 }
 
+// Warna kad ikut urutan (selang-seli supaya kad bersebelahan tidak sama): palet rasmi portal - biru tua, emas, putih
+const PK_VARIAN = [
+  {c:'pk-white', b:'pk-gel'},
+  {c:'pk-navy',  b:'pk-g-gold'},
+  {c:'pk-cream', b:'pk-gel'},
+  {c:'pk-gold',  b:'pk-g-white'},
+  {c:'pk-white', b:'pk-gel'},
+  {c:'pk-sky',   b:'pk-gel'},
+  {c:'pk-navy',  b:'pk-g-gold'},
+  {c:'pk-white', b:'pk-gel'}
+];
+
+function pkKad(o){
+  const tag = o.href ? 'a' : (o.disabled ? 'div' : 'button');
+  const atr = o.href ? `href="${o.href}" target="_blank" rel="noopener"` : (o.onclick ? `type="button" onclick="${o.onclick}"` : '');
+  const v = PK_VARIAN[o.idx % PK_VARIAN.length];
+  const ikonLuar = o.disabled ? 'lock' : (o.href ? 'external-link' : 'arrow-up-right');
+  return `<${tag} ${atr} class="module-card pk-card ${v.c} pop-in stagger-${o.stagger}${o.disabled ? ' pk-off' : ''}" style="--o:${o.idx}"${o.disabled ? ' title="Akan dibuka tidak lama lagi"' : ''}>
+    <span class="pk-ext"><i data-lucide="${ikonLuar}"></i></span>
+    <span><span class="pk-ic"><i data-lucide="${o.icon}"></i></span>
+    <h3 class="pk-title">${o.title}</h3>
+    <p class="pk-desc">${o.desc}</p></span>
+    <span class="pk-act"><span class="pk-gel ${v.b}">${o.badge}</span></span>
+  </${tag}>`;
+}
+
 function renderModuleGrid(){
   const grid = document.getElementById('module-grid');
-  let cards = '';
+  document.body.classList.add('mod-picker');
+  const kad = [];
   let idx = 0;
   idx++;
-  cards += `
-    <button onclick="showModule('cms')" class="module-card soft-card pop-in stagger-${idx} text-left rounded-3xl p-8 relative overflow-hidden border-b-4" style="border-bottom-color:#C08A3E;">
-      <i data-lucide="layout-template" class="absolute -right-3 -bottom-3 w-24 h-24 text-mist pointer-events-none"></i>
-      <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#F3E7D3;"><i data-lucide="layout-template" class="w-7 h-7" style="color:#C08A3E;"></i></div>
-      <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">Kandungan Laman Web</h3>
-      <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#C08A3E;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#C08A3E;"></span></div>
-      <p class="relative text-sm text-ink-soft pr-10">${(currentUser.cmsUnits && currentUser.cmsUnits.length) ? 'Sunting kandungan: ' + currentUser.cmsUnits.join(', ') + ', dan Galeri Sekolah.' : 'Muat naik gambar untuk Galeri Sekolah.'}</p>
-      <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-navy-deep flex items-center justify-center"><i data-lucide="chevrons-right" class="w-4 h-4 text-white"></i></span>
-    </button>`;
+  kad.push({ onclick:"showModule('cms')", stagger:Math.min(idx,3), icon:'layout-template', icon2:'images', t1:'#FBE4C4', t2:'#FFF3E2', ac:'#C08A3E', title:'Kandungan Laman Web',
+    desc:(currentUser.cmsUnits && currentUser.cmsUnits.length) ? 'Sunting kandungan: ' + currentUser.cmsUnits.join(', ') + ', dan Galeri Sekolah.' : 'Muat naik gambar untuk Galeri Sekolah.', badge:'Buka' });
   idx++;
-  cards += `
-    <button onclick="showModule('minit')" class="module-card soft-card pop-in stagger-${Math.min(idx,3)} text-left rounded-3xl p-8 relative overflow-hidden border-b-4" style="border-bottom-color:#0E7490;">
-      <i data-lucide="file-text" class="absolute -right-3 -bottom-3 w-24 h-24 text-mist pointer-events-none"></i>
-      <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#CFFAFE;"><i data-lucide="file-text" class="w-7 h-7" style="color:#0E7490;"></i></div>
-      <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">Minit Mesyuarat</h3>
-      <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#0E7490;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#0E7490;"></span></div>
-      <p class="relative text-sm text-ink-soft pr-10">Rujuk minit mesyuarat semua unit (staf sahaja).</p>
-      <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-navy-deep flex items-center justify-center"><i data-lucide="chevrons-right" class="w-4 h-4 text-white"></i></span>
-    </button>`;
+  kad.push({ onclick:"showModule('minit')", stagger:Math.min(idx,3), icon:'file-text', icon2:'calendar-days', t1:'#CFE6F8', t2:'#E8F3FC', ac:'#0E7490', title:'Minit Mesyuarat',
+    desc:'Rujuk minit mesyuarat semua unit (staf sahaja).', badge:'Buka' });
   idx++;
-  cards += `
-    <button onclick="showModule('ehadir')" class="module-card soft-card pop-in stagger-${idx} text-left rounded-3xl p-8 relative overflow-hidden border-b-4" style="border-bottom-color:#4F46E5;">
-      <i data-lucide="user-check" class="absolute -right-3 -bottom-3 w-24 h-24 text-mist pointer-events-none"></i>
-      <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#E0E7FF;"><i data-lucide="user-check" class="w-7 h-7" style="color:#4F46E5;"></i></div>
-      <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">Sistem eHadir</h3>
-      <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#4F46E5;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#4F46E5;"></span></div>
-      <p class="relative text-sm text-ink-soft pr-10">Rekod kehadiran staf harian.</p>
-      <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-navy-deep flex items-center justify-center"><i data-lucide="chevrons-right" class="w-4 h-4 text-white"></i></span>
-    </button>`;
+  kad.push({ onclick:"showModule('ehadir')", stagger:Math.min(idx,3), icon:'user-check', icon2:'clock', t1:'#D9D5F8', t2:'#EEEBFC', ac:'#4F46E5', title:'Sistem eHadir',
+    desc:'Rekod kehadiran staf harian.', badge:'Buka' });
   idx++;
   // iRISE: kad hanya dipaparkan kepada Ajek anak Sumping. Staf lain membukanya melalui pautan terus (?app=irise) dari DELIMa.
   const IRISE_ADMIN_EMAIL = 'ajeksumping140@gmail.com';
   const ERPH_PAPAR_DALAM_PORTAL = !!(currentUser && String(currentUser.delimaEmail||'').toLowerCase() === IRISE_ADMIN_EMAIL);
   if (ERPH_PAPAR_DALAM_PORTAL) {
-  cards += `
-    <button onclick="openErph()" class="module-card soft-card pop-in stagger-${Math.min(idx,3)} text-left rounded-3xl p-8 relative overflow-hidden border-b-4" style="border-bottom-color:#0E7490;">
-      <i data-lucide="clipboard-check" class="absolute -right-3 -bottom-3 w-24 h-24 text-mist pointer-events-none"></i>
-      <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#CFFAFE;"><i data-lucide="clipboard-check" class="w-7 h-7" style="color:#0E7490;"></i></div>
-      <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">iRISE</h3>
-      <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#0E7490;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#0E7490;"></span></div>
-      <p class="relative text-sm text-ink-soft pr-10">Pelaporan sekolah: RPH, log tugasan, semakan dan laporan.</p>
-      <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-navy-deep flex items-center justify-center"><i data-lucide="chevrons-right" class="w-4 h-4 text-white"></i></span>
-    </button>`;
-  idx++;
+    kad.push({ onclick:'openErph()', stagger:Math.min(idx,3), icon:'clipboard-check', icon2:'list-checks', t1:'#C8EFE4', t2:'#E4F8F2', ac:'#0E7490', title:'iRISE',
+      desc:'Pelaporan sekolah: RPH, log tugasan, semakan dan laporan.', badge:'Buka' });
+    idx++;
   }
   idx++;
-  cards += `
-    <button onclick="showModule('eopr')" class="module-card soft-card pop-in stagger-${Math.min(idx,3)} text-left rounded-3xl p-8 relative overflow-hidden border-b-4" style="border-bottom-color:#A23B3B;">
-      <i data-lucide="file-text" class="absolute -right-3 -bottom-3 w-24 h-24 text-mist pointer-events-none"></i>
-      <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#F5E1E1;"><i data-lucide="file-text" class="w-7 h-7" style="color:#A23B3B;"></i></div>
-      <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">Laporan eOPR</h3>
-      <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#A23B3B;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#A23B3B;"></span></div>
-      <p class="relative text-sm text-ink-soft pr-10">Jana laporan One Page Report.</p>
-      <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-navy-deep flex items-center justify-center"><i data-lucide="chevrons-right" class="w-4 h-4 text-white"></i></span>
-    </button>`;
+  kad.push({ onclick:"showModule('eopr')", stagger:Math.min(idx,3), icon:'file-text', icon2:'image', t1:'#F8D9D9', t2:'#FDEEEE', ac:'#A23B3B', title:'Laporan eOPR',
+    desc:'Jana laporan One Page Report.', badge:'Buka' });
   idx++;
   // ePrestasi dibuka untuk SEMUA guru/staf yang berjaya log masuk (bukan admin sahaja).
   if(true){
-    cards += `
-    <a href="https://skkrangan.github.io/skkrangan/eprestasi.html?guru=${encodeURIComponent(currentUser.name)}" target="_blank" rel="noopener" class="module-card soft-card pop-in stagger-${Math.min(idx,3)} text-left rounded-3xl p-8 relative overflow-hidden border-b-4" style="border-bottom-color:#7C3AED;">
-      <i data-lucide="graduation-cap" class="absolute -right-3 -bottom-3 w-24 h-24 text-mist pointer-events-none"></i>
-      <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#EDE4FB;"><i data-lucide="graduation-cap" class="w-7 h-7" style="color:#7C3AED;"></i></div>
-      <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">ePrestasi Akademik</h3>
-      <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#7C3AED;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#7C3AED;"></span></div>
-      <p class="relative text-sm text-ink-soft pr-10">Input markah peperiksaan &amp; analisis prestasi murid.</p>
-      <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-navy-deep flex items-center justify-center"><i data-lucide="external-link" class="w-4 h-4 text-white"></i></span>
-    </a>`;
+    kad.push({ href:`https://skkrangan.github.io/skkrangan/eprestasi.html?guru=${encodeURIComponent(currentUser.name)}`, stagger:Math.min(idx,3), icon:'graduation-cap', icon2:'bar-chart-3', t1:'#E3D5F8', t2:'#F3ECFC', ac:'#7C3AED', title:'ePrestasi Akademik',
+      desc:'Input markah peperiksaan &amp; analisis prestasi murid.', badge:'Pautan luar' });
   } else {
-    cards += `
-    <div class="module-card soft-card pop-in stagger-${Math.min(idx,3)} text-left rounded-3xl p-8 relative overflow-hidden border-b-4 opacity-70 cursor-not-allowed" style="border-bottom-color:#94A3B8;" title="Akan dibuka tidak lama lagi">
-      <i data-lucide="graduation-cap" class="absolute -right-3 -bottom-3 w-24 h-24 text-mist pointer-events-none"></i>
-      <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#F1F5F9;"><i data-lucide="graduation-cap" class="w-7 h-7" style="color:#94A3B8;"></i></div>
-      <span class="absolute top-6 right-6 text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full" style="background:#F1F5F9; color:#64748B;">Akan Datang</span>
-      <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">ePrestasi Akademik</h3>
-      <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#94A3B8;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#94A3B8;"></span></div>
-      <p class="relative text-sm text-ink-soft pr-10">Input markah peperiksaan &amp; analisis prestasi murid.</p>
-      <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-slate-300 flex items-center justify-center"><i data-lucide="lock" class="w-4 h-4 text-white"></i></span>
-    </div>`;
+    kad.push({ disabled:true, stagger:Math.min(idx,3), icon:'graduation-cap', icon2:'bar-chart-3', t1:'#E2E8F0', t2:'#F1F5F9', ac:'#94A3B8', title:'ePrestasi Akademik',
+      desc:'Input markah peperiksaan &amp; analisis prestasi murid.', badge:'Akan Datang' });
   }
   if(currentUser.canViewAttendanceDashboard){
     idx++;
-    cards += `
-      <button onclick="showModule('staf')" class="module-card soft-card pop-in stagger-${Math.min(idx,3)} text-left rounded-3xl p-8 relative overflow-hidden border-b-4" style="border-bottom-color:#16A34A;">
-        <i data-lucide="users" class="absolute -right-3 -bottom-3 w-24 h-24 text-mist pointer-events-none"></i>
-        <div class="relative w-16 h-16 rounded-full flex items-center justify-center mb-5" style="background:#DCFCE7;"><i data-lucide="users" class="w-7 h-7" style="color:#16A34A;"></i></div>
-        <h3 class="relative font-display font-semibold text-lg text-ink mb-1.5">Urus Staf</h3>
-        <div class="relative flex items-center gap-1.5 mb-3"><span class="h-px w-8" style="background:#16A34A;"></span><span class="w-1.5 h-1.5 rounded-full" style="background:#16A34A;"></span></div>
-        <p class="relative text-sm text-ink-soft pr-10">Tambah/kemas kini staf & akses sistem.</p>
-        <span class="absolute bottom-6 right-6 w-9 h-9 rounded-full bg-navy-deep flex items-center justify-center"><i data-lucide="chevrons-right" class="w-4 h-4 text-white"></i></span>
-      </button>`;
+    kad.push({ onclick:"showModule('staf')", stagger:Math.min(idx,3), icon:'users', icon2:'shield-check', t1:'#CDEFD2', t2:'#E6F8E9', ac:'#16A34A', title:'Urus Staf',
+      desc:'Tambah/kemas kini staf & akses sistem.', badge:'Buka' });
   }
-  grid.innerHTML = cards;
+  // Agih ke 3 lajur (bulat-bulat); pada tablet/telefon lajur dilebur dan susunan asal dikekalkan melalui `order`
+  const lajur = [[],[],[]];
+  kad.forEach((o, n) => { o.idx = n; lajur[0].push(pkKad(o)); });
+  grid.innerHTML = lajur.map(l => `<div class="pk-col">${l.join('')}</div>`).join('');
+  const jum = document.getElementById('pk-count'); if(jum) jum.textContent = kad.length + ' modul';
   if(typeof lucide !== 'undefined') lucide.createIcons();
   document.querySelectorAll('.module-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(700px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`;
+      card.style.transform = `perspective(900px) rotateY(${x*4}deg) rotateX(${-y*4}deg) translateY(-3px)`;
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
 }
 
 function showModule(id){
+  document.body.classList.toggle('mod-picker', id === 'picker');
   document.querySelectorAll('#dashboard-shell > .tab-content').forEach(el => el.classList.remove('active'));
   const target = document.getElementById('section-' + id);
   if(target) target.classList.add('active');
