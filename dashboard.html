@@ -1194,6 +1194,7 @@
               <option value="HAL EHWAL MURID">HAL EHWAL MURID</option>
               <option value="KOKURIKULUM">KOKURIKULUM</option>
               <option value="KURIKULUM">KURIKULUM</option>
+              <option value="PEMBENTUKAN KARAKTER">PEMBENTUKAN KARAKTER (Program Pembentukan Karakter)</option>
               <option value="PENGURUSAN">PENGURUSAN</option>
             </select>
           </div>
@@ -2695,7 +2696,7 @@ function renderCmsReportGrid(reports){
     grid.innerHTML = `<p class="col-span-full text-xs text-ink-faint italic">Belum ada laporan aktiviti disimpan untuk unit ini.</p>`;
     return;
   }
-  grid.innerHTML = reports.map(r => `
+  const kad = r => `
     <div class="relative group">
       <a href="${r.imageUrl}" target="_blank" rel="noopener" class="block aspect-[210/297] rounded-xl overflow-hidden border border-line hover:border-navy transition-all bg-mist shadow-sm" style="background-image:url('${r.imageUrl}'); background-size:cover; background-position:top;" title="Buka saiz penuh"></a>
       <p class="text-[10px] text-ink-soft mt-1.5 truncate font-semibold">${r.title || 'Laporan'}</p>
@@ -2705,7 +2706,20 @@ function renderCmsReportGrid(reports){
       <button onclick="deleteCmsReport('${r.imageUrl}')" title="Padam laporan" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/80 hover:bg-rose-600 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
         <i data-lucide="trash-2" class="w-3 h-3"></i>
       </button>
-    </div>`).join('');
+    </div>`;
+  const adaPpk = r => /karakter|^ppk$/i.test(String(r.kategori || '').trim());
+  if(/kurikulum/i.test(String(cmsActiveUnit || ''))){
+    /* Kurikulum: laporan dibahagikan kepada dua bahagian - Laporan Kurikulum & Program Pembentukan Karakter (PPK) */
+    const biasa = reports.filter(r => !adaPpk(r)), ppk = reports.filter(adaPpk);
+    const tajuk = (teks, bil, warna, ikon) => `<div class="col-span-full flex items-center gap-2 pt-2 pb-1 border-b border-line"><i data-lucide="${ikon}" class="w-4 h-4 ${warna}"></i><h4 class="text-sm font-bold text-ink">${teks}</h4><span class="ml-auto text-[11px] font-bold text-ink-faint">${bil} laporan</span></div>`;
+    const kosong = t => `<p class="col-span-full text-xs text-ink-faint italic">${t}</p>`;
+    grid.innerHTML = tajuk('Laporan Kurikulum', biasa.length, 'text-navy', 'book-open')
+      + (biasa.length ? biasa.map(kad).join('') : kosong('Belum ada laporan Kurikulum biasa disimpan.'))
+      + tajuk('Program Pembentukan Karakter (PPK)', ppk.length, 'text-indigo-600', 'heart-handshake')
+      + (ppk.length ? ppk.map(kad).join('') : kosong('Belum ada laporan PPK disimpan. Pilih Label Unit PEMBENTUKAN KARAKTER dalam eOPR untuk simpan di sini.'));
+  } else {
+    grid.innerHTML = reports.map(kad).join('');
+  }
   lucide.createIcons();
 }
 
@@ -5563,6 +5577,7 @@ window.onload = async function(){
       'HAL EHWAL MURID': { badgeBg: 'bg-sky-500', blockBg: 'bg-sky-50', blockBorder: 'border-sky-500', ribbonBg: 'bg-sky-100/95', ribbonBorder: 'border-sky-200', textAccent: 'text-sky-600', artGlow1: 'bg-sky-300', artGlow2: 'bg-blue-200', artFloral: 'text-sky-400' },
       'KOKURIKULUM': { badgeBg: 'bg-emerald-500', blockBg: 'bg-emerald-50', blockBorder: 'border-emerald-500', ribbonBg: 'bg-emerald-100/95', ribbonBorder: 'border-emerald-200', textAccent: 'text-emerald-600', artGlow1: 'bg-emerald-300', artGlow2: 'bg-teal-200', artFloral: 'text-emerald-400' },
       'KURIKULUM': { badgeBg: 'bg-purple-500', blockBg: 'bg-purple-50', blockBorder: 'border-purple-500', ribbonBg: 'bg-purple-100/95', ribbonBorder: 'border-purple-200', textAccent: 'text-purple-600', artGlow1: 'bg-purple-300', artGlow2: 'bg-fuchsia-200', artFloral: 'text-purple-400' },
+      'PEMBENTUKAN KARAKTER': { badgeBg: 'bg-indigo-500', blockBg: 'bg-indigo-50', blockBorder: 'border-indigo-500', ribbonBg: 'bg-indigo-100/95', ribbonBorder: 'border-indigo-200', textAccent: 'text-indigo-600', artGlow1: 'bg-indigo-300', artGlow2: 'bg-violet-200', artFloral: 'text-indigo-400' },
       'PENTADBIRAN': { badgeBg: 'bg-amber-500', blockBg: 'bg-amber-50', blockBorder: 'border-amber-500', ribbonBg: 'bg-amber-100/95', ribbonBorder: 'border-amber-200', textAccent: 'text-amber-600', artGlow1: 'bg-amber-300', artGlow2: 'bg-yellow-200', artFloral: 'text-amber-400' },
       'PENGURUSAN': { badgeBg: 'bg-amber-500', blockBg: 'bg-amber-50', blockBorder: 'border-amber-500', ribbonBg: 'bg-amber-100/95', ribbonBorder: 'border-amber-200', textAccent: 'text-amber-600', artGlow1: 'bg-amber-300', artGlow2: 'bg-yellow-200', artFloral: 'text-amber-400' }
     };
@@ -6304,6 +6319,7 @@ function updatePreview() {
       'HAL EHWAL MURID': 'Hal Ehwal Murid',
       'KOKURIKULUM': 'Kokurikulum',
       'KURIKULUM': 'Kurikulum',
+      'PEMBENTUKAN KARAKTER': 'Kurikulum', /* Program Pembentukan Karakter: disimpan di bawah Kurikulum (kategori PPK, bertanda dalam Laporan eOPR Kurikulum) */
       'PENGURUSAN': 'Pengurusan',
       'PENTADBIRAN': 'Pengurusan' /* draf lama */
     };
@@ -6468,13 +6484,14 @@ function updatePreview() {
           body: JSON.stringify({
             action: 'saveReport', apiSecret: DASHBOARD_API_SECRET,
             unit: unitForPortal,
+            kategori: state.sideText === 'PEMBENTUKAN KARAKTER' ? 'PPK' : '',
             title: state.title,
             programDate: (state.datetime || '').split('\n')[0] || '',
             imageBase64: imageBase64,
             editor: (typeof currentUser !== 'undefined' && currentUser) ? currentUser.name : ''
           })
         });
-        showToastOPR(`Laporan berjaya disimpan ke unit "${unitForPortal}"!`, 'bg-emerald-600');
+        showToastOPR(state.sideText === 'PEMBENTUKAN KARAKTER' ? 'Laporan berjaya disimpan ke Kurikulum (Laporan eOPR, bertanda Pembentukan Karakter)!' : `Laporan berjaya disimpan ke unit "${unitForPortal}"!`, 'bg-emerald-600');
         btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i> Tersimpan!`;
         lucide.createIcons();
       } catch(err) {
