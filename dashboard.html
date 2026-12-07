@@ -1194,7 +1194,7 @@
               <option value="HAL EHWAL MURID">HAL EHWAL MURID</option>
               <option value="KOKURIKULUM">KOKURIKULUM</option>
               <option value="KURIKULUM">KURIKULUM</option>
-              <option value="PEMBENTUKAN KARAKTER">PEMBENTUKAN KARAKTER (Program Pembentukan Karakter)</option>
+              <option value="PEMBENTUKAN KARAKTER">PROGRAM PEMBENTUKAN KARAKTER (PPK)</option>
               <option value="PENGURUSAN">PENGURUSAN</option>
             </select>
           </div>
@@ -2716,7 +2716,7 @@ function renderCmsReportGrid(reports){
     grid.innerHTML = tajuk('Laporan Kurikulum', biasa.length, 'text-navy', 'book-open')
       + (biasa.length ? biasa.map(kad).join('') : kosong('Belum ada laporan Kurikulum biasa disimpan.'))
       + tajuk('Program Pembentukan Karakter (PPK)', ppk.length, 'text-indigo-600', 'heart-handshake')
-      + (ppk.length ? ppk.map(kad).join('') : kosong('Belum ada laporan PPK disimpan. Pilih Label Unit PEMBENTUKAN KARAKTER dalam eOPR untuk simpan di sini.'));
+      + (ppk.length ? ppk.map(kad).join('') : kosong('Belum ada laporan PPK disimpan. Pilih Label Unit PROGRAM PEMBENTUKAN KARAKTER (PPK) dalam eOPR untuk simpan di sini.'));
   } else {
     grid.innerHTML = reports.map(kad).join('');
   }
@@ -6019,7 +6019,8 @@ function updatePreview() {
       if(viewTitle) { viewTitle.innerText = state.title || '-'; autoFitFontSize(viewTitle, state.title); }
       if(viewDatetime) { viewDatetime.innerHTML = state.datetime.replace(/\n/g, '<br>') || '-'; autoFitFontSize(viewDatetime, state.datetime); }
       if(viewTarget) { viewTarget.innerText = state.target || '-'; autoFitFontSize(viewTarget, state.target); }
-      if(viewSideText) viewSideText.innerHTML = (state.sideText || '').split('').map(ch => `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+      const sideTeks = ({ 'PEMBENTUKAN KARAKTER': 'PROGRAM PEMBENTUKAN KARAKTER (PPK)' })[state.sideText] || state.sideText || '';
+      if(viewSideText) viewSideText.innerHTML = sideTeks.split('').map(ch => `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
       if(viewKra) { viewKra.innerHTML = state.kra.replace(/\n/g, '<br>') || '-'; autoFitFontSize(viewKra, state.kra); }
       if(viewAuthor) viewAuthor.innerText = state.author || '-';
 
@@ -6051,7 +6052,7 @@ function updatePreview() {
       const sideBanner = document.getElementById('view-side-banner');
       if(sideBanner) sideBanner.className = `absolute right-0 bottom-0 w-[45px] flex flex-col items-center justify-center py-8 px-1 border-l border-t rounded-tl-xl shadow-sm transition-colors duration-300 ${conf.ribbonBg} ${conf.ribbonBorder} z-20`;
       
-      if(viewSideText) viewSideText.className = `vertical-text-upright font-montserrat font-bold text-[13px] uppercase transition-colors duration-300 ${conf.textAccent} tracking-wider`;
+      if(viewSideText) viewSideText.className = `vertical-text-upright font-montserrat font-bold ${sideTeks.length > 22 ? 'text-[11px]' : 'text-[13px]'} uppercase transition-colors duration-300 ${conf.textAccent} tracking-wider`;
 
       const glow1 = document.getElementById('art-glow-1');
       const glow2 = document.getElementById('art-glow-2');
@@ -6491,7 +6492,7 @@ function updatePreview() {
             editor: (typeof currentUser !== 'undefined' && currentUser) ? currentUser.name : ''
           })
         });
-        showToastOPR(state.sideText === 'PEMBENTUKAN KARAKTER' ? 'Laporan berjaya disimpan ke Kurikulum (Laporan eOPR, bertanda Pembentukan Karakter)!' : `Laporan berjaya disimpan ke unit "${unitForPortal}"!`, 'bg-emerald-600');
+        showToastOPR(state.sideText === 'PEMBENTUKAN KARAKTER' ? 'Laporan berjaya disimpan ke Kurikulum (Laporan eOPR, bertanda PPK)!' : `Laporan berjaya disimpan ke unit "${unitForPortal}"!`, 'bg-emerald-600');
         btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i> Tersimpan!`;
         lucide.createIcons();
       } catch(err) {
