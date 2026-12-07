@@ -1635,8 +1635,16 @@ async function syncStaffFromBackend(){
       // senarai secara tak sengaja sebelum semua staf dipindah ke Sheet.
       const remoteIds = new Set(remote.map(s => Number(s.id)));
       const merged = remote.slice();
+      // Urus Staf (Sheet) sentiasa diutamakan: rekod sandaran DIBUANG jika Sheet sudah ada rekod untuk
+      // orang yang sama (ID sama, ATAU emel sama, ATAU nama sama) - supaya nama/emel/gambar lama dalam
+      // kod tidak muncul semula sebagai rekod berganda selepas ditukar di Urus Staf.
+      const _normNama = n => String(n||'').toLowerCase().replace(/\b(bin|binti|anak|ak|a\/l|a\/p)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+      const remoteEmel = new Set(remote.map(s => String(s.delimaEmail||'').trim().toLowerCase()).filter(Boolean));
+      const remoteNama = new Set(remote.map(s => _normNama(s.name)).filter(Boolean));
       staffData.forEach(fallback => {
-        if(!remoteIds.has(Number(fallback.id))) merged.push(fallback);
+        const emel = String(fallback.delimaEmail||'').trim().toLowerCase();
+        const ada = remoteIds.has(Number(fallback.id)) || (emel && remoteEmel.has(emel)) || remoteNama.has(_normNama(fallback.name));
+        if(!ada) merged.push(fallback);
       });
       // Susun ikut kedudukan paparan khusus (STAFF_SORT_OVERRIDE, ditetapkan
       // SELEPAS gabungan supaya terpakai tak kira rekod datang dari Sheet
