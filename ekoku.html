@@ -248,7 +248,7 @@ function renderUnits(){
   }).join('');
 }
 
-const TABS=[['ringkasan','Ringkasan'],['ahli','Ahli & Jawatankuasa'],['rancangan','Rancangan Tahunan'],['kehadiran','Kehadiran'],['rph','RPH Kokurikulum AI'],['arkib','Paparan RPH'],['portfolio','Portfolio Projek'],['capai','Pertandingan & Penglibatan'],['laporan','Laporan Tahunan']];
+const TABS=[['ringkasan','Ringkasan'],['ahli','Ahli & Jawatankuasa'],['rancangan','Rancangan Tahunan'],['rph','RPH Kokurikulum'],['arkib','Paparan RPH'],['portfolio','Portfolio Projek'],['capai','Pertandingan & Penglibatan'],['laporan','Laporan Tahunan']];
 
 function renderWs(){
   const ws=$('#ws');
@@ -266,7 +266,7 @@ const VIEWS={
     const avg=a.length?Math.round(a.reduce((s,x)=>s+(pct(u.id,x.m)??0),0)/a.length):0;
     const nx=d<S.bil?d+1:null;
     return `<div class="kpis"><div class="kpi"><b>${a.length}</b><span>ahli berdaftar</span></div><div class="kpi"><b>${d}/${S.bil}</b><span>perjumpaan direkod</span></div><div class="kpi"><b>${d?avg+'%':'–'}</b><span>purata kehadiran</span></div><div class="kpi"><b>${S.port.filter(p=>p.u===u.id).length}</b><span>projek portfolio</span></div><div class="kpi"><b>${rtOf(u.id).length?'Ada':'Belum'}</b><span>rancangan tahunan</span></div></div>
-    ${nx?`<h3 style="font-size:18px;margin-bottom:6px">Perjumpaan seterusnya: ${nx}</h3><p style="margin:0 0 12px">${esc(planOf(u.id,nx))} · ${esc(masaTeks())}</p><button class="gold" data-tab="kehadiran" data-b="${nx}">Rekod kehadiran perjumpaan ${nx}</button>`:'<p>Semua perjumpaan telah direkod.</p>'}`;
+    ${nx?`<h3 style="font-size:18px;margin-bottom:6px">Perjumpaan seterusnya: ${nx}</h3><p style="margin:0 0 12px">${esc(planOf(u.id,nx))} · ${esc(masaTeks())}</p><button class="gold" data-tab="rph" data-b="${nx}">Buka RPH dan kehadiran perjumpaan ${nx}</button>`:'<p>Semua perjumpaan telah direkod.</p>'}`;
   },
   ahli(u){
     const taken=new Set(S.ahli.filter(a=>unit(a.u)?.kat===u.kat).map(a=>a.m));
@@ -286,21 +286,17 @@ const VIEWS={
     <p class="note" style="margin:0 0 10px">Salin tajuk daripada fail rancangan anda. Tajuk ini digunakan dalam Kehadiran, RPH dan Laporan.</p>
     <table class="stack"><thead><tr><th>Bil</th><th>Aktiviti</th><th>Tarikh</th><th>Status</th></tr></thead><tbody>${r}</tbody></table>`;
   },
-  kehadiran(u){
-    const b=S.b||Math.min(done(u.id)+1,S.bil), j=J(u.id,b), a=ahliOf(u.id);
-    return `<div class="row"><label>Perjumpaan<select id="selB">${Array.from({length:S.bil},(_,i)=>`<option value="${i+1}" ${i+1===b?'selected':''}>${i+1}. ${esc(planOf(u.id,i+1))}</option>`).join('')}</select></label><label style="flex:0 1 200px">Tarikh<input type="date" id="tarikh" value="${esc(j.tarikh)}"></label></div>
-    ${a.length?`<table><thead><tr><th>Nama</th><th>Kelas</th><th style="text-align:right">Hadir</th></tr></thead><tbody>${a.map(x=>{const m=murid(x.m);return `<tr><td>${esc(m.nama)}</td><td>${esc(m.kelas)}</td><td class="n"><input type="checkbox" class="chk" data-hadir="${esc(x.m)}" ${j.hadir[x.m]?'checked':''} aria-label="Hadir ${esc(m.nama)}"></td></tr>`}).join('')}</tbody></table>
-    <div class="row" style="margin-top:14px"><button data-act="semua">Tanda semua hadir</button><button class="pri" data-act="simpanH">Simpan kehadiran</button></div>`:'<p class="empty">Tambah ahli dahulu.</p>'}`;
-  },
   rph(u){
-    const b=S.b||Math.min(done(u.id)+1,S.bil), j=J(u.id,b);
-    return `<div class="row"><label>Perjumpaan<select id="selB">${Array.from({length:S.bil},(_,i)=>`<option value="${i+1}" ${i+1===b?'selected':''}>${i+1}. ${esc(planOf(u.id,i+1))}</option>`).join('')}</select></label><button class="gold" data-act="jana">Jana RPH dengan AI</button></div>
+    const b=S.b||Math.min(done(u.id)+1,S.bil), j=J(u.id,b), a=ahliOf(u.id), rec=Object.keys(j.hadir).filter(k=>k!=='_').length>0;
+    return `<div class="row"><label>Perjumpaan<select id="selB">${Array.from({length:S.bil},(_,i)=>`<option value="${i+1}" ${i+1===b?'selected':''}>${i+1}. ${esc(planOf(u.id,i+1))}</option>`).join('')}</select></label><label style="flex:0 1 200px">Tarikh<input type="date" id="tarikh" value="${esc(j.tarikh)}"></label><button class="gold" data-act="jana">Jana RPH dengan AI</button></div>
     <p class="note" style="margin:0 0 12px">AI (Gemini) menghasilkan draf. Semak dan sunting sebelum menyimpan.</p>
     <label class="flab" for="rphTxt">Rancangan Pengajaran Harian</label>
     <textarea id="rphTxt" rows="14">${esc(j.rph)}</textarea>
     <label class="flab" for="refTxt" style="margin-top:16px">Refleksi selepas perjumpaan</label>
     <textarea id="refTxt" rows="5" placeholder="Apa yang berjalan baik, apa yang perlu diubah, tindakan susulan.">${esc(j.refleksi)}</textarea>
-    <div class="row" style="margin-top:12px"><button class="pri" data-act="simpanR">Simpan RPH dan refleksi</button><button data-act="lihatB" data-b="${b}">Papar dan cetak</button>${j.disimpan?`<span class="note" style="margin:0">Disimpan ${esc(j.disimpan)}</span>`:''}</div>`;
+    <div class="flab" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>Kehadiran murid ${rec?`<span class="st y">${Object.entries(j.hadir).filter(([k,v])=>k!=='_'&&v).length} / ${a.length} hadir</span>`:'<span class="st x">Belum direkod</span>'}</span>${a.length?'<button class="mini" data-act="semua">Tanda semua hadir</button>':''}</div>
+    ${a.length?`<table><thead><tr><th>Nama</th><th>Kelas</th><th style="text-align:right">Hadir</th></tr></thead><tbody>${a.map(x=>{const m=murid(x.m);return `<tr><td>${esc(m.nama)}</td><td>${esc(m.kelas)}</td><td class="n"><input type="checkbox" class="chk" data-hadir="${esc(x.m)}" ${j.hadir[x.m]?'checked':''} aria-label="Hadir ${esc(m.nama)}"></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Tambah ahli di menu Ahli &amp; Jawatankuasa untuk merekod kehadiran.</p>'}
+    <div class="row" style="margin-top:14px"><button class="pri" data-act="simpanR">Simpan RPH, refleksi dan kehadiran</button><button data-act="lihatB" data-b="${b}">Papar dan cetak</button>${j.disimpan?`<span class="note" style="margin:0">Disimpan ${esc(j.disimpan)}</span>`:''}</div>`;
   },
   arkib(u){
     if(S.doc) return docRph(u,S.doc);
@@ -475,15 +471,17 @@ document.addEventListener('click',async e=>{
       if(clash)S.msg=['bad',`${murid(m).nama} sudah berdaftar dalam ${unit(clash.u).nama} (kategori yang sama).`];
       else{S.ahli.push({u:S.sel,m,jaw:'Ahli',gb:false});S.msg=['ok',`${murid(m).nama} ditambah.`];save()}render();break}
     case 'semua':document.querySelectorAll('[data-hadir]').forEach(c=>c.checked=true);break;
-    case 'simpanH':{const j=J(S.sel,b);j.tarikh=$('#tarikh').value;j.hadir={};document.querySelectorAll('[data-hadir]').forEach(c=>{j.hadir[c.dataset.hadir]=c.checked});if(!Object.keys(j.hadir).length)j.hadir._=false;S.msg=['ok',`Kehadiran perjumpaan ${b} disimpan.`];save();render();break}
     case 'jana':{const box=$('#rphTxt'),asas=genRph(u,b);t.disabled=true;t.textContent='Menjana…';
       try{const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),30000);
         const r=await fetch(AI_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ctrl.signal,body:JSON.stringify({action:'aiGenerate',apiSecret:API_SECRET,context:'RPH Kokurikulum sekolah rendah (Bahasa Melayu baku). Lengkapkan setiap bahagian templat dengan kandungan khusus untuk tajuk ini. Kekalkan format, masa dan susunan bahagian.',roughText:asas})});
         clearTimeout(tm);const d=await r.json();box.value=(d&&d.text)?d.text.trim():asas;if(!(d&&d.text)){S.msg=['bad','AI tidak menjana teks; templat asas dimasukkan.']}}
       catch(err){box.value=asas;S.msg=['bad','AI tidak dapat dihubungi; templat asas dimasukkan. Semak dan lengkapkan sendiri.']}
       t.disabled=false;t.textContent='Jana RPH dengan AI';if(S.msg){const m=S.msg;S.msg=null;const p=document.createElement('p');p.className='msg '+m[0];p.textContent=m[1];box.before(p)}break}
-    case 'simpanR':{const j=J(S.sel,b),n=new Date(),p=x=>String(x).padStart(2,'0');j.rph=$('#rphTxt').value;j.refleksi=$('#refTxt').value.trim();j.disimpan=`${p(n.getDate())}/${p(n.getMonth()+1)}/${n.getFullYear()} ${p(n.getHours())}:${p(n.getMinutes())}`;S.msg=['ok',`RPH dan refleksi perjumpaan ${b} disimpan. Lihat di tab Paparan RPH.`];save();render();break}
-    case 'lihatB':{if($('#rphTxt')){const j=J(S.sel,+d.b);j.rph=$('#rphTxt').value;j.refleksi=$('#refTxt').value.trim();save()}S.tab='arkib';S.doc=+d.b;render();break}
+    case 'simpanR':{const j=J(S.sel,b),n=new Date(),p=x=>String(x).padStart(2,'0');j.rph=$('#rphTxt').value;j.refleksi=$('#refTxt').value.trim();j.tarikh=$('#tarikh').value;
+      const cb=[...document.querySelectorAll('[data-hadir]')],pernah=Object.keys(j.hadir).filter(k=>k!=='_').length>0;
+      if(cb.some(c=>c.checked)||pernah){j.hadir={};cb.forEach(c=>{j.hadir[c.dataset.hadir]=c.checked})}
+      j.disimpan=`${p(n.getDate())}/${p(n.getMonth()+1)}/${n.getFullYear()} ${p(n.getHours())}:${p(n.getMinutes())}`;S.b=b;S.msg=['ok',`Perjumpaan ${b} disimpan: RPH, refleksi dan kehadiran.`];save();render();break}
+    case 'lihatB':{if($('#rphTxt')){const j=J(S.sel,+d.b);j.rph=$('#rphTxt').value;j.refleksi=$('#refTxt').value.trim();if($('#tarikh'))j.tarikh=$('#tarikh').value;save()}S.tab='arkib';S.doc=+d.b;render();break}
     case 'tutupDoc':S.doc=null;render();break;
     case 'cetak':try{window.focus();window.print()}catch(e){S.msg=['bad','Dialog cetak tidak dapat dibuka.'];render()}break;
     case 'salin':{const t=$('#docRph').innerText;navigator.clipboard?.writeText(t).then(()=>{S.msg=['ok','Teks RPH disalin.'];render()},()=>{S.msg=['bad','Salin tidak dibenarkan di sini.'];render()});break}
