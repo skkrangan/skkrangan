@@ -12,7 +12,7 @@
    PICTURE: grid kad unit (fail) yang dibuka menjadi ruang kerja bertab
    COLOUR and TYPE: asas putih, merah jambu #D63A78 sebagai warna utama, aksen merah jambu lembut #F28DB2; Plus Jakarta Sans
    LAYOUT: bar atas, kad unit, ruang kerja unit dengan tab; menu bersama di bawah */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1016);--card:light-dark(#fff,#2a1820);--ink:light-dark(#3a1d2b,#fbe9f0);--mut:light-dark(#8a5f72,#d6a9bc);--line:light-dark(#f6d6e3,#4a2a38);--navy:#D63A78;--gold:#F28DB2;--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);--soft:light-dark(#fdeaf2,#3a2230)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#1c1016);--card:light-dark(#fff,#2a1820);--ink:light-dark(#3a1d2b,#fbe9f0);--mut:light-dark(#8a5f72,#d6a9bc);--line:light-dark(#f6d6e3,#4a2a38);--navy:#D63A78;--gold:#F28DB2;--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);--soft:light-dark(#fdeaf2,#3a2230)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -22,10 +22,11 @@ button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--
 button.pri{background:var(--navy);border-color:var(--navy);color:#fff}button.gold{background:#B0255E;border-color:#B0255E;color:#fff}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:none;margin:0;padding:0 clamp(16px,2.5vw,40px)}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(localStorage.getItem('ekoku-tema')==='gelap')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
 <div class="gate" id="gate"><div><h2>eKOKU</h2><p id="gateTxt">Mengesahkan akses…</p></div></div>
@@ -45,17 +46,32 @@ select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius
 .note{font-size:13px;color:var(--mut);margin:14px 0 0}
 </style>
 <header class="top"><div class="wrap">
-  <div class="brand">
+  <div class="brand"><button id="btnMenu" class="mini menubtn" type="button" aria-label="Buka menu" aria-controls="side">&#9776; Menu</button>
     <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="15" cy="12" r="6"/><path d="M10 17l-3 9 8-4 8 4-3-9"/></svg></div>
     <div><h1>eKOKU</h1><p>SK Krangan, Serian, Sarawak · Sesi Akademik 2027 <span class="pill">Projek Rintis</span></p></div>
   </div>
-  <div class="demo"><span id="syncSt" class="sync">Memuatkan…</span><span id="who"></span><button id="btnBack" class="mini" type="button">&larr; Papan Pemuka</button></div>
+  <div class="demo"><span id="syncSt" class="sync">Memuatkan…</span><span id="who"></span><button id="btnTema" class="mini" type="button" aria-label="Tukar mod terang atau gelap"></button><button id="btnBack" class="mini" type="button">&larr; Papan Pemuka</button></div>
 </div></header>
 
 <style>
-.units{padding-top:28px;padding-bottom:8px}
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--card);padding:18px 12px 40px}
+.main{padding:24px clamp(16px,2.5vw,40px) 48px}
+.nlab{font-size:12px;font-weight:700;color:var(--mut);margin:18px 10px 6px}
+.nav{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border:0;background:none;text-align:left;font-weight:600;color:var(--ink);min-height:42px;padding:0 12px;border-radius:10px}
+.nav:hover{background:var(--soft)}.nav[aria-current=true]{background:var(--navy);color:#fff}
+.nav small{font-size:11px;font-weight:600;color:var(--mut)}.nav[aria-current=true] small{color:#ffe1ec}
+.nav .chev{font-size:12px;transition:transform .2s}.nav[aria-expanded=true] .chev{transform:rotate(90deg)}
+.usel{display:block;margin:0 4px 8px}.usel select{font-weight:600}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.subm{margin:2px 0 6px 14px;padding-left:8px;border-left:2px solid var(--line)}
+.subm .nav{font-weight:500;min-height:38px;font-size:15px}
+.menubtn{display:none}.scrim{display:none}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.menubtn{display:inline-flex}
+ .side{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:40;transform:translateX(-102%);transition:transform .25s;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+ body.side-open .side{transform:none}body.side-open .scrim{display:block;position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.35)}}
+.units{padding:0}
 .units h2{font-size:22px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .ucard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .ucard .tab{position:absolute;top:0;right:24px;width:44px;height:8px;border-radius:0 0 6px 6px;background:var(--gold)}
 .ucard h3{font-size:22px}
@@ -66,14 +82,18 @@ select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius
 .ucard.sel{outline:2px solid var(--gold)}
 .tag{font-size:12px;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--mut);align-self:flex-start}
 </style>
-<section class="wrap units">
+<div class="app">
+<aside class="side" id="side" aria-label="Menu eKOKU"></aside>
+<div class="scrim" id="scrim"></div>
+<main class="main">
+<section class="units" id="homeV">
   <h2>Pilih unit kokurikulum</h2>
   <div class="grid" id="unitGrid"></div>
   <p class="note">Senarai murid Tahun 4, 5 dan 6 sesi 2027 (dinaikkan setahun daripada senarai ePrestasi 2026).</p>
 </section>
 
 <style>
-.ws{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:20px 0;overflow:hidden}
+.ws{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:0;overflow:hidden}
 .wsh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
 .wsh h2{font-size:24px}
 .tabs{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scroll-snap-type:x mandatory}
@@ -119,7 +139,7 @@ td.n{text-align:right;white-space:nowrap}
 .empty{color:var(--mut);padding:24px 0;text-align:center}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
-<section class="wrap"><div class="ws" id="ws"></div></section>
+<div class="ws" id="ws" hidden></div>
 
 <style>
 .shared{padding-top:8px;padding-bottom:40px}
@@ -132,10 +152,8 @@ details{margin-top:24px;background:var(--card);border:1px solid var(--line);bord
 summary{cursor:pointer;font-weight:600;min-height:28px}
 pre{background:var(--soft);border-radius:10px;padding:12px;font-size:13px;overflow-x:auto}
 </style>
-<section class="wrap shared">
-  <h2>Menu bersama</h2>
-  <div class="sgrid" id="sharedMenu"></div>
-</section>
+</main>
+</div>
 
 <script>
 {
@@ -197,7 +215,7 @@ const S = {
   capai:[],
   rt:{}, tajuk:{},  // rt: idUnit -> [{nama,saiz,tarikh}], tajuk: 'idUnit-bil' -> tajuk daripada rancangan guru
   f:{q:'',kelas:'',unit:''},
-  sel:'KEL001', tab:'ringkasan', shared:null, msg:null
+  home:false, shared:'pajsk', sel:'KEL001', tab:'ringkasan', msg:null
 };
 const $ = s=>document.querySelector(s);
 const esc = v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -236,9 +254,8 @@ function renderWs(){
   const ws=$('#ws');
   if(S.shared){ws.innerHTML=renderShared();if(S.shared==='pajsk')pajskCards();return}
   const u=unit(S.sel);
-  if(!u||!canSee(u.id)){ws.innerHTML='<div class="pane empty">Pilih unit anda di atas.</div>';return}
+  if(!u||!canSee(u.id)){ws.innerHTML='<div class="pane empty">Pilih unit daripada menu di kiri.</div>';return}
   ws.innerHTML=`<div class="wsh"><div><h2>${esc(u.nama)}</h2><div class="sub" style="color:var(--mut);font-size:14px">${esc(KAT[u.kat])} · Penasihat: ${esc(u.penasihat)} · Masa: ${esc(masaTeks())}</div></div><span class="tag">${esc(u.id)}</span></div>
-  <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>
   <div class="pane">${S.msg?`<p class="msg ${S.msg[0]}">${esc(S.msg[1])}</p>`:''}${(VIEWS[S.tab]||VIEWS.ringkasan)(u)}</div>`;
   S.msg=null;
 }
@@ -248,7 +265,7 @@ const VIEWS={
     const a=ahliOf(u.id), d=done(u.id);
     const avg=a.length?Math.round(a.reduce((s,x)=>s+(pct(u.id,x.m)??0),0)/a.length):0;
     const nx=d<S.bil?d+1:null;
-    return `<div class="kpis"><div class="kpi"><b>${a.length}</b><span>ahli berdaftar</span></div><div class="kpi"><b>${d}/${S.bil}</b><span>perjumpaan direkod</span></div><div class="kpi"><b>${d?avg+'%':'–'}</b><span>purata kehadiran</span></div><div class="kpi"><b>${S.port.filter(p=>p.u===u.id).length}</b><span>projek portfolio</span></div></div>
+    return `<div class="kpis"><div class="kpi"><b>${a.length}</b><span>ahli berdaftar</span></div><div class="kpi"><b>${d}/${S.bil}</b><span>perjumpaan direkod</span></div><div class="kpi"><b>${d?avg+'%':'–'}</b><span>purata kehadiran</span></div><div class="kpi"><b>${S.port.filter(p=>p.u===u.id).length}</b><span>projek portfolio</span></div><div class="kpi"><b>${rtOf(u.id).length?'Ada':'Belum'}</b><span>rancangan tahunan</span></div></div>
     ${nx?`<h3 style="font-size:18px;margin-bottom:6px">Perjumpaan seterusnya: ${nx}</h3><p style="margin:0 0 12px">${esc(planOf(u.id,nx))} · ${esc(masaTeks())}</p><button class="gold" data-tab="kehadiran" data-b="${nx}">Rekod kehadiran perjumpaan ${nx}</button>`:'<p>Semua perjumpaan telah direkod.</p>'}`;
   },
   ahli(u){
@@ -352,8 +369,13 @@ function pajskCards(){
 const stBadge=s=>`<span class="st ${s==='Diluluskan'?'y':s==='Menunggu'?'w':'x'}">${esc(s)}</span>`;
 
 const SHARED=[['pajsk','Dashboard PAJSK','Kad setiap murid, cari dan tapis'],['capai','Pertandingan dan Penglibatan','Rekod pencapaian murid'],['tetapan','Tetapan Unit','Tambah unit, tetapkan penasihat']];
-function renderSharedMenu(){
-  $('#sharedMenu').innerHTML=SHARED.map(([k,t,d])=>{const lock=k==='tetapan'&&role()!=='su';return `<button class="sbtn" data-shared="${k}" aria-pressed="${S.shared===k}" ${lock?'disabled':''}><b>${t}</b><span>${lock?'SU / PK Kokurikulum sahaja':d}</span></button>`}).join('');
+function renderSide(){
+  const u=unit(S.sel);
+  $('#side').innerHTML=`<div class="nlab">Dashboard utama</div>
+  ${SHARED.map(([k,t])=>`<button class="nav" data-shared="${k}" aria-current="${S.shared===k}">${t}</button>`).join('')}
+  <div class="nlab">Unit</div>
+  <label class="usel"><span class="sr">Pilih unit</span><select id="selU">${S.units.map(x=>`<option value="${esc(x.id)}" ${x.id===S.sel?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></label>
+  ${TABS.map(([k,l])=>`<button class="nav" data-tab="${k}" data-u="${esc(S.sel)}" aria-current="${!S.shared&&S.tab===k}">${l}</button>`).join('')}`;
 }
 function renderShared(){
   const k=S.shared, title=SHARED.find(x=>x[0]===k)[1];
@@ -378,7 +400,7 @@ function renderShared(){
     <div class="row"><label style="flex:0 1 180px">Mula<input type="time" id="mMula" value="${esc(S.masa.mula)}"></label><label style="flex:0 1 180px">Tamat<input type="time" id="mTamat" value="${esc(S.masa.tamat)}"></label><button data-act="setMasa">Simpan masa</button></div>
     <div class="row"><label style="flex:0 1 240px">Bilangan perjumpaan setahun<input type="number" id="nBil" min="1" max="40" value="${S.bil}"></label><button data-act="setBil">Simpan</button></div>`;
   }
-  return `<div class="wsh"><h2>${title}</h2><button data-act="tutup">Kembali ke unit</button></div><div class="pane">${S.msg?`<p class="msg ${S.msg[0]}">${esc(S.msg[1])}</p>`:''}${body}</div>`;
+  return `<div class="wsh"><div><h2>${title}</h2><div style="color:var(--mut);font-size:14px">Dashboard utama · semua unit</div></div></div><div class="pane">${S.msg?`<p class="msg ${S.msg[0]}">${esc(S.msg[1])}</p>`:''}${body}</div>`;
 }
 
 function langkah(){
@@ -431,14 +453,20 @@ async function load(){
   catch(e){REMOTE=false;setSync('Storan dikongsi belum disambung: data disimpan dalam pelayar ini sahaja','bad')}
 }
 
-function render(){renderUnits();renderSharedMenu();renderWs()}
+function render(){
+  renderSide();
+  $('#homeV').hidden=true;$('#ws').hidden=false;
+  renderWs();
+}
+function pergi(){document.body.classList.remove('side-open');window.scrollTo(0,0)}
 
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
   const d=t.dataset, u=unit(S.sel);
-  if(d.open){S.sel=d.open;S.tab='ringkasan';S.doc=null;S.shared=null;S.b=null;render();$('#ws').scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(d.tab){S.tab=d.tab;S.b=d.b?+d.b:null;S.doc=null;render();return}
-  if(d.shared){S.shared=d.shared;render();$('#ws').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(d.home){S.home=true;S.shared=null;render();pergi();return}
+  if(d.open){const same=!S.home&&!S.shared&&S.sel===d.open&&t.closest('#side');S.sel=d.open;S.tab='ringkasan';S.doc=null;S.shared=null;S.b=null;S.home=false;if(same){S.home=true}render();if(!same)pergi();return}
+  if(d.tab){if(d.u)S.sel=d.u;S.tab=d.tab;S.b=d.b?+d.b:null;S.doc=null;S.shared=null;S.home=false;render();if(d.u)pergi();return}
+  if(d.shared){S.shared=d.shared;S.home=false;render();pergi();return}
   if(d.buang){S.ahli=S.ahli.filter(a=>!(a.u===S.sel&&a.m===d.buang));save();render();return}
   if(d.padamp){S.port=S.port.filter(p=>p.id!=d.padamp);save();render();return}
   const b=S.b||+($('#selB')?.value||1);
@@ -466,7 +494,7 @@ document.addEventListener('click',async e=>{
       if(!nama||!tarikh||!ms.length){S.msg=['bad','Isi nama program, tarikh dan pilih sekurang-kurangnya seorang murid.'];render();break}
       S.capai.push({id:Date.now(),u:S.sel,nama,tarikh,jenis:$('#cJenis').value,peringkat:$('#cPer').value,hasil:$('#cHasil').value,tempat:$('#cTempat').value.trim(),murid:ms});
       S.msg=['ok','Rekod disimpan.'];save();render();break}
-    case 'tutup':S.shared=null;render();break;
+    case 'tutup':S.shared='pajsk';render();pergi();break;
     case 'addU':{const n=$('#nUnit').value.trim();if(!n){S.msg=['bad','Isi nama unit.'];render();break}const k=$('#nKat').value;const pre={KP:'KEL',BB:'BB',SP:'SUK'}[k];const id=pre+String(S.units.filter(x=>x.kat===k).length+1).padStart(3,'0');S.units.push({id,nama:n,kat:k,desc:KAT[k],penasihat:'Belum ditetapkan'});S.msg=['ok',`${n} ditambah sebagai ${id}. Tiada kod baharu diperlukan.`];save();render();break}
     case 'setMasa':{const a=$('#mMula').value,b2=$('#mTamat').value;if(!a||!b2||toMin(b2)-toMin(a)<60){S.msg=['bad','Masa tamat mesti sekurang-kurangnya 60 minit selepas masa mula.'];render();break}S.masa={mula:a,tamat:b2};S.msg=['ok',`Masa kokurikulum: ${masaTeks()}.`];save();render();break}
     case 'setBil':{const v=Math.max(1,Math.min(40,+$('#nBil').value||12));S.bil=v;S.msg=['ok',`Bilangan perjumpaan ditetapkan kepada ${v}.`];save();render();break}
@@ -476,6 +504,7 @@ document.addEventListener('change',async e=>{
   const t=e.target,d=t.dataset;
   if(t.id==='fk'){S.f.kelas=t.value;pajskCards();return}
   if(t.id==='fu'){S.f.unit=t.value;pajskCards();return}
+  if(t.id==='selU'){S.sel=t.value;S.shared=null;S.tab='ringkasan';S.doc=null;S.b=null;try{localStorage.setItem('ekoku-unit',t.value)}catch(e){}render();return}
   if(t.id==='selB'){S.b=+t.value;renderWs();return}
   if(d.jaw){S.ahli.find(a=>a.u===S.sel&&a.m===d.jaw).jaw=t.value;save();return}
   if(d.gb){S.ahli.find(a=>a.u===S.sel&&a.m===d.gb).gb=t.checked;save();return}
@@ -498,9 +527,14 @@ async function mula(u){
   const email=String(u&&u.email||'').toLowerCase();
   if(!EKOKU_USERS.includes(email)){tolak('Akaun anda belum diberi akses kepada eKOKU (fasa rintis).');return}
   ME={name:u.name||email,email};$('#who').textContent=ME.name.split(' ').slice(0,2).join(' ');
-  $('#gate').remove();await load();render();
+  $('#gate').remove();await load();try{const k=localStorage.getItem('ekoku-unit');if(k&&unit(k))S.sel=k}catch(e){}render();
 }
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==window.parent)return;const d=e.data;if(d&&d.type==='ekoku-user')mula(d.user)});
+function labelTema(){const g=document.documentElement.dataset.theme==='dark';$('#btnTema').textContent=g?'☀ Mod terang':'☾ Mod gelap'}
+$('#btnTema').addEventListener('click',()=>{const r=document.documentElement,g=r.dataset.theme!=='dark';if(g)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem('ekoku-tema',g?'gelap':'terang')}catch(e){}labelTema()});
+labelTema();
+$('#btnMenu').addEventListener('click',()=>document.body.classList.toggle('side-open'));
+$('#scrim').addEventListener('click',()=>document.body.classList.remove('side-open'));
 $('#btnBack').addEventListener('click',()=>{try{window.parent.postMessage({type:'ekoku-close'},location.origin)}catch(e){}});
 if(window.parent===window)tolak('Sila buka eKOKU melalui <b>Portal Staf SK Krangan</b>.');
 else window.parent.postMessage({type:'ekoku-ready'},location.origin);
