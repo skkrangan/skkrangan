@@ -1539,7 +1539,30 @@ const ER_CATS = [
   { k:'ppk', t:'Laporan eOPR PPK', s:'Program Pembentukan Karakter', h:'Laporan eOPR PPK', ic:'users' }
 ];
 function erYear(r){ const m = String((r && r.programDate) || '').match(/(?:19|20)\d{2}/) || String((r && r.savedDate) || '').match(/(?:19|20)\d{2}/); return m ? m[0] : ''; }
-function erDate(r){ const p = String((r && r.programDate) || '').trim(); if(!p) return ''; const m = p.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? (parseInt(m[3], 10) + ' ' + ER_BLN[parseInt(m[2], 10) - 1] + ' ' + m[1]) : p; }
+function erDate(r){
+  let p = String((r && r.programDate) || '').trim(); if(!p) return '';
+  const iso = p.match(/^(\d{4})-(\d{2})-(\d{2})/); if(iso) return parseInt(iso[3], 10) + ' ' + ER_BLN[parseInt(iso[2], 10) - 1] + ' ' + iso[1];
+  /* Tarikh teks bebas (cth. "Tarikh: 7 Dis 2026 (Isnin)", "27 November 2026") diseragamkan kepada "7 Dis 2026" */
+  p = p.replace(/^tarikh\s*:?\s*/i, '').replace(/\s*\((?:isnin|selasa|rabu|khamis|jumaat|sabtu|ahad)[^)]*\)/ig, '').replace(/^(?:isnin|selasa|rabu|khamis|jumaat|sabtu|ahad)\s*,?\s*/i, '').replace(/\s+/g, ' ').trim();
+  const M = { jan:0, feb:1, mac:2, mar:2, apr:3, mei:4, jun:5, jul:6, ogo:7, ogs:7, aug:7, sep:8, okt:9, oct:9, nov:10, dis:11, dec:11 };
+  const m = p.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+([A-Za-z]{3,9})\.?\s+(\d{4})$/);
+  if(m && M[m[3].slice(0, 3).toLowerCase()] !== undefined) return m[1] + (m[2] ? ' – ' + m[2] : '') + ' ' + ER_BLN[M[m[3].slice(0, 3).toLowerCase()]] + ' ' + m[4];
+  return p;
+}
+/* Tajuk: jika ditaip HURUF BESAR SEMUA, paparkan dalam format huruf besar awal perkataan supaya seragam */
+function erTajuk(t){
+  t = String(t || '').trim(); const huruf = t.replace(/[^A-Za-z]/g, '');
+  if(huruf.length < 4 || huruf.replace(/[^A-Z]/g, '').length / huruf.length < 0.8) return t;
+  const kecil = ['dan','di','ke','dari','yang','untuk','bagi','atau','dengan','serta','pada','kepada','oleh','dalam','sebagai','satu'];
+  const akronim = ['ICT','PPK','PPD','KPM','SK','DCS','STEM','SPBT','RPH','RPM','PSV','PBD','OPR','KSSR','UPSR','PAK21','PIBG','JPN','TMK','AI','HEM','BM','BI','DELIMa','DELIMA'];
+  return t.split(/(\s+)/).map((w, i) => {
+    if(/^\s+$/.test(w) || !w) return w; const bersih = w.replace(/[^A-Za-z0-9]/g, '');
+    if(akronim.indexOf(bersih.toUpperCase()) > -1 && bersih.length <= 5) return w.toUpperCase().replace('DELIMA', 'DELIMa');
+    if(/\d/.test(w)) return w;
+    const lw = w.toLowerCase(); if(i > 0 && kecil.indexOf(bersih.toLowerCase()) > -1) return lw;
+    return lw.replace(/(^|[(\/"'-])([a-z])/g, (x, a, b) => a + b.toUpperCase());
+  }).join('');
+}
 function erTs(r){ let t = Date.parse(String((r && r.programDate) || '').slice(0, 10)); if(isNaN(t)) t = Date.parse(String((r && r.savedDate) || '')); return isNaN(t) ? 0 : t; }
 function erKat(r){ return esPpk(r) ? 'ppk' : 'kur'; }
 function erTapis(abaiKat){
@@ -1593,8 +1616,8 @@ function erRender(){
   const tarikh = r => { const d = erDate(r); return d ? `<span class="er-date">${erIcon('cal')}${upPlain(d)}</span>` : ''; };
   const papar = list.slice(0, S.shown);
   const item = (r, i) => S.view === 'list'
-    ? `<button type="button" class="er-row" onclick="erOpen(${i})"><span class="er-th lazy-bg lazy-bg-top" data-bg="${ogEsc(r.imageUrl)}"></span><span class="er-rt"><b>${upPlain(r.title || 'Laporan')}</b>${tarikh(r)}</span>${chip(r)}</button>`
-    : `<button type="button" class="er-card" onclick="erOpen(${i})"><span class="er-th lazy-bg lazy-bg-top" data-bg="${ogEsc(r.imageUrl)}"></span>${chip(r)}<b>${upPlain(r.title || 'Laporan')}</b>${tarikh(r)}</button>`;
+    ? `<button type="button" class="er-row" onclick="erOpen(${i})"><span class="er-th lazy-bg lazy-bg-top" data-bg="${ogEsc(r.imageUrl)}"></span><span class="er-rt"><b>${upPlain(erTajuk(r.title) || 'Laporan')}</b>${tarikh(r)}</span>${chip(r)}</button>`
+    : `<button type="button" class="er-card" onclick="erOpen(${i})"><span class="er-th lazy-bg lazy-bg-top" data-bg="${ogEsc(r.imageUrl)}"></span>${chip(r)}<b>${upPlain(erTajuk(r.title) || 'Laporan')}</b>${tarikh(r)}</button>`;
   out.innerHTML = `<div class="${S.view === 'list' ? 'er-rows' : 'er-grid'}">${papar.map(item).join('')}</div>` + (list.length > papar.length ? `<div class="er-more"><button type="button" onclick="erMore()">Tunjuk lagi (${list.length - papar.length})</button></div>` : '');
   observeLazyBg(out);
 }
@@ -1685,7 +1708,7 @@ function renderUnitPageContent(name){ const images = unitImagesCache.filter(i =>
             </div>
             <p class="text-sm text-ink-soft mt-2 truncate font-semibold">${r.title || 'Laporan'}</p>
           </button>`).join('')}
-      </div>` : `<p class="text-center text-ink-faint text-base py-16">Tiada laporan aktiviti disimpan bagi unit ini.</p>`; lucide.createIcons(); observeLazyBg(document.getElementById('unit-tab-reports')); if(upCfg(name)){ upSubPages(name); upInit(); } } function openReportLightbox(index){ const r = (window.currentUnitReportsForLightbox || [])[index]; if(!r) return; document.getElementById('galeri-lightbox-img').src = r.imageUrl; const parts = []; if(r.title) parts.push(r.title); if(r.programDate) parts.push(r.programDate); document.getElementById('galeri-lightbox-caption').innerText = parts.join(' \u2022 '); const lb = document.getElementById('galeri-lightbox'); lb.classList.remove('hidden'); lb.classList.add('flex'); } function switchUnitPageTab(tab){ currentUnitTab = tab; UNIT_TABS.forEach(t => { document.getElementById('unit-tab-' + t).classList.toggle('hidden', t !== tab); document.getElementById('unit-tab-btn-' + t).classList.toggle('active', t === tab); }); const hb = document.getElementById('unit-hero-banner'); if(hb) hb.style.display = upCfg(currentOpenUnit) ? 'none' : ''; window.scrollTo({top:0, behavior:'instant'}); const sd = document.getElementById('section-unit-detail'); if(sd) sd.scrollTo({top:0, behavior:'instant'}); } let unitDataLoaded = false; function openUnitPage(name){ currentOpenUnit = name; document.getElementById('unit-page-title').innerText = name; renderUnitPageContent(name); switchUnitPageTab('content'); document.getElementById('section-unit-detail').classList.remove('hidden'); document.body.style.overflow = 'hidden';    if(!unitDataLoaded){ unitDataLoaded = true; Promise.all([syncCmsFromBackend(), syncMediaFromBackend()]).then(() => { renderUnitPageContent(currentOpenUnit); }); } } function closeUnitPage(){ currentOpenUnit = null; document.getElementById('section-unit-detail').classList.add('hidden'); document.body.style.overflow = ''; } renderUnitGrid(); renderOrgChart(); syncHomepageFromBackend(); syncStafGambar(); syncAktivitiSheet();     if('requestIdleCallback' in window){ requestIdleCallback(() => syncGaleriFromBackend(), { timeout: 3000 }); } else { setTimeout(() => syncGaleriFromBackend(), 800); }
+      </div>` : `<p class="text-center text-ink-faint text-base py-16">Tiada laporan aktiviti disimpan bagi unit ini.</p>`; lucide.createIcons(); observeLazyBg(document.getElementById('unit-tab-reports')); if(upCfg(name)){ upSubPages(name); upInit(); } } function openReportLightbox(index){ const r = (window.currentUnitReportsForLightbox || [])[index]; if(!r) return; document.getElementById('galeri-lightbox-img').src = r.imageUrl; const parts = []; const sedia = typeof erTajuk === 'function'; if(r.title) parts.push(sedia ? erTajuk(r.title) : r.title); if(r.programDate) parts.push(sedia ? (erDate(r) || r.programDate) : r.programDate); document.getElementById('galeri-lightbox-caption').innerText = parts.join(' \u2022 '); const lb = document.getElementById('galeri-lightbox'); lb.classList.remove('hidden'); lb.classList.add('flex'); } function switchUnitPageTab(tab){ currentUnitTab = tab; UNIT_TABS.forEach(t => { document.getElementById('unit-tab-' + t).classList.toggle('hidden', t !== tab); document.getElementById('unit-tab-btn-' + t).classList.toggle('active', t === tab); }); const hb = document.getElementById('unit-hero-banner'); if(hb) hb.style.display = upCfg(currentOpenUnit) ? 'none' : ''; window.scrollTo({top:0, behavior:'instant'}); const sd = document.getElementById('section-unit-detail'); if(sd) sd.scrollTo({top:0, behavior:'instant'}); } let unitDataLoaded = false; function openUnitPage(name){ currentOpenUnit = name; document.getElementById('unit-page-title').innerText = name; renderUnitPageContent(name); switchUnitPageTab('content'); document.getElementById('section-unit-detail').classList.remove('hidden'); document.body.style.overflow = 'hidden';    if(!unitDataLoaded){ unitDataLoaded = true; Promise.all([syncCmsFromBackend(), syncMediaFromBackend()]).then(() => { renderUnitPageContent(currentOpenUnit); }); } } function closeUnitPage(){ currentOpenUnit = null; document.getElementById('section-unit-detail').classList.add('hidden'); document.body.style.overflow = ''; } renderUnitGrid(); renderOrgChart(); syncHomepageFromBackend(); syncStafGambar(); syncAktivitiSheet();     if('requestIdleCallback' in window){ requestIdleCallback(() => syncGaleriFromBackend(), { timeout: 3000 }); } else { setTimeout(() => syncGaleriFromBackend(), 800); }
 </script>
 <script id="pentadbir-js">
 (function(){
