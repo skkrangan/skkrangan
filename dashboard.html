@@ -853,6 +853,11 @@
     <iframe id="erph-frame" title="iRISE" class="w-full h-full border-0 block bg-white"></iframe>
   </div>
 
+  <!-- ============ MODUL: eKOKU (projek rintis 2027; dibenamkan melalui iframe, origin sama) ============ -->
+  <div id="section-ekoku" class="tab-content fixed inset-0 z-[60] bg-white">
+    <iframe id="ekoku-frame" title="eKOKU" class="w-full h-full border-0 block bg-white"></iframe>
+  </div>
+
   <!-- ============ MODUL: EHADIR (disisipkan) ============ -->
   <div id="section-ehadir" class="tab-content bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
             
@@ -2101,6 +2106,7 @@ function signOutDashboard(){
   localStorage.removeItem('dashboard_session');
   currentUser = null;
   erphReset();
+  ekokuReset();
   if(dashAutoRefreshTimer){ clearInterval(dashAutoRefreshTimer); dashAutoRefreshTimer = null; }
   document.getElementById('dashboard-shell').classList.add('hidden');
   document.getElementById('login-gate').classList.remove('hidden');
@@ -2176,6 +2182,12 @@ function renderModuleGrid(){
       desc:'Pelaporan sekolah: RPH, log tugasan, semakan dan laporan.', badge:'Buka' });
     idx++;
   }
+  // eKOKU (projek rintis): kad hanya dipaparkan kepada pengguna dalam EKOKU_USERS.
+  if (ekokuDibenarkan()) {
+    kad.push({ onclick:'openEkoku()', stagger:Math.min(idx,3), icon:'trophy', icon2:'users', t1:'#FBD3E3', t2:'#FDEAF2', ac:'#D63A78', title:'eKOKU',
+      desc:'Pengurusan kokurikulum: Kelab ICT dan Kelab STEM (projek rintis 2027).', badge:'Buka' });
+    idx++;
+  }
   idx++;
   kad.push({ onclick:"showModule('eopr')", stagger:Math.min(idx,3), icon:'file-text', icon2:'image', t1:'#F8D9D9', t2:'#FDEEEE', ac:'#A23B3B', title:'Laporan eOPR',
     desc:'Jana laporan One Page Report.', badge:'Buka' });
@@ -2214,7 +2226,7 @@ function showModule(id){
   document.querySelectorAll('#dashboard-shell > .tab-content').forEach(el => el.classList.remove('active'));
   const target = document.getElementById('section-' + id);
   if(target) target.classList.add('active');
-  document.body.style.overflow = (id === 'eopr' || id === 'erph') ? 'hidden' : '';
+  document.body.style.overflow = (id === 'eopr' || id === 'erph' || id === 'ekoku') ? 'hidden' : '';
   if(id === 'cms') renderCmsTabs();
   if(id === 'staf') renderStaffManagementList();
   if(id === 'minit') loadMinitStaff();
@@ -4160,6 +4172,38 @@ function openErph(){
   if(!fr.getAttribute('src')) fr.setAttribute('src', 'iRISE.html?v=' + Math.floor(Date.now()/300000));
   else if(!erphSendToken() && !erphCredValid()) erphNeedAuth();
 }
+
+/* =====================================================================
+   MODUL eKOKU - projek rintis 2027 (ekoku.html dalam iframe, origin sama).
+   Akses fasa rintis: Aimuni Athirah dan Mohd Arfiq Rahimi sahaja.
+   Senarai yang sama disemak semula dalam ekoku.html dan cms_script.gs.
+   ===================================================================== */
+const EKOKU_USERS = ['g-80575536@moe-dl.edu.my', 'g-35570001@moe-dl.edu.my'];
+function ekokuDibenarkan(){
+  return !!(currentUser && EKOKU_USERS.includes(String(currentUser.delimaEmail || '').toLowerCase()));
+}
+function ekokuFrame(){ return document.getElementById('ekoku-frame'); }
+function ekokuHantarPengguna(){
+  const fr = ekokuFrame();
+  if(!fr || !fr.contentWindow || !ekokuDibenarkan()) return;
+  fr.contentWindow.postMessage({ type:'ekoku-user', user:{ name: currentUser.name, email: currentUser.delimaEmail } }, location.origin);
+}
+function openEkoku(){
+  if(!ekokuDibenarkan()) return;
+  showModule('ekoku');
+  const fr = ekokuFrame();
+  if(!fr.getAttribute('src')) fr.setAttribute('src', 'ekoku.html?v=' + Math.floor(Date.now()/300000));
+  else ekokuHantarPengguna();
+}
+function ekokuReset(){ const fr = ekokuFrame(); if(fr) fr.removeAttribute('src'); }
+window.addEventListener('message', function(e){
+  if(e.origin !== location.origin) return;
+  const fr = ekokuFrame();
+  if(!fr || e.source !== fr.contentWindow) return;
+  const d = e.data || {};
+  if(d.type === 'ekoku-ready') ekokuHantarPengguna();
+  if(d.type === 'ekoku-close') showModule('picker');
+});
 
 /* =====================================================================
    PERMULAAN SISTEM
