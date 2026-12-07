@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eKOKU &bull; SK Krangan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kemas, rasmi, mesra guru — modul Portal Staf SK Krangan
+   IDEA: buku rekod kokurikulum; satu sistem, setiap unit satu fail berlabel
+   PICTURE: grid kad unit (fail) yang dibuka menjadi ruang kerja bertab
+   COLOUR and TYPE: asas putih, merah jambu #D63A78 sebagai warna utama, aksen merah jambu lembut #F28DB2; Plus Jakarta Sans
+   LAYOUT: bar atas, kad unit, ruang kerja unit dengan tab; menu bersama di bawah */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1016);--card:light-dark(#fff,#2a1820);--ink:light-dark(#3a1d2b,#fbe9f0);--mut:light-dark(#8a5f72,#d6a9bc);--line:light-dark(#f6d6e3,#4a2a38);--navy:#D63A78;--gold:#F28DB2;--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);--soft:light-dark(#fdeaf2,#3a2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}button.gold{background:#B0255E;border-color:#B0255E;color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate"><div><h2>eKOKU</h2><p id="gateTxt">Mengesahkan akses…</p></div></div>
+
+<style>
+.top{background:var(--card);color:var(--ink);padding:22px 0 24px;border-bottom:3px solid var(--navy)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
+.top h1{font-size:clamp(28px,4vw,40px);font-weight:700;color:var(--navy)}
+.top p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.pill{display:inline-block;background:var(--soft);color:var(--navy);font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;margin-left:6px}
+.demo{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.sync{font-size:12px;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--mut)}.sync.ok{color:var(--ok)}.sync.bad{color:var(--bad)}
+#who{font-weight:600;color:var(--ink)}
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px;text-align:center}.gate h2{color:var(--navy);margin-bottom:8px}
+.note{font-size:13px;color:var(--mut);margin:14px 0 0}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="15" cy="12" r="6"/><path d="M10 17l-3 9 8-4 8 4-3-9"/></svg></div>
+    <div><h1>eKOKU</h1><p>SK Krangan, Serian, Sarawak · Sesi Akademik 2027 <span class="pill">Projek Rintis</span></p></div>
+  </div>
+  <div class="demo"><span id="syncSt" class="sync">Memuatkan…</span><span id="who"></span><button id="btnBack" class="mini" type="button">&larr; Papan Pemuka</button></div>
+</div></header>
+
+<style>
+.units{padding-top:28px;padding-bottom:8px}
+.units h2{font-size:22px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.ucard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.ucard .tab{position:absolute;top:0;right:24px;width:44px;height:8px;border-radius:0 0 6px 6px;background:var(--gold)}
+.ucard h3{font-size:22px}
+.ucard .sub{color:var(--mut);font-size:14px;margin-top:-6px}
+.ucard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0;font-size:14px}
+.ucard dt{color:var(--mut)}.ucard dd{margin:0;font-weight:600}
+.ucard.locked{opacity:.55}
+.ucard.sel{outline:2px solid var(--gold)}
+.tag{font-size:12px;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--mut);align-self:flex-start}
+</style>
+<section class="wrap units">
+  <h2>Pilih unit kokurikulum</h2>
+  <div class="grid" id="unitGrid"></div>
+  <p class="note">Senarai murid Tahun 4, 5 dan 6 sesi 2027 (dinaikkan setahun daripada senarai ePrestasi 2026).</p>
+</section>
+
+<style>
+.ws{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:20px 0;overflow:hidden}
+.wsh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.wsh h2{font-size:24px}
+.tabs{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scroll-snap-type:x mandatory}
+.tabs button{flex:none;border:0;background:none;color:var(--mut);font-weight:600;scroll-snap-align:start}
+.tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
+.pane{padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--soft);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:30px;line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.row>label{flex:1 1 200px;font-size:13px;color:var(--mut)}
+.msg{border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.msg.bad{background:light-dark(#fdecea,#3a1d1d);color:var(--bad)}.msg.ok{background:light-dark(#e7f5ee,#15301f);color:var(--ok)}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st.y{background:light-dark(#e7f5ee,#15301f);color:var(--ok)}.st.w{background:light-dark(#fff3dd,#3a2c12);color:light-dark(#a8670f,#f5c26b)}.st.x{background:var(--soft);color:var(--mut)}
+.chk{width:24px;height:24px;min-height:0;accent-color:var(--navy)}
+.rph{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:16px;font-size:15px}
+.mini{min-height:36px;padding:0 12px;font-size:14px}
+.filt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.filt label{flex:1 1 180px;font-size:13px;color:var(--mut)}.filt .q{flex:2 1 260px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.ph{display:flex;gap:10px;align-items:center}.av{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+.pk{font-size:13px;color:var(--mut)}.pu{display:grid;grid-template-columns:1fr 60px 42px;gap:8px;align-items:center;font-size:14px}.pu b{text-align:right}.pu.none{display:block;color:var(--mut);font-style:italic}
+.pb{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.pb i{display:block;height:100%;background:var(--gold)}
+.ps{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}.ps b{color:var(--ink)}
+.btnlink{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--card)}
+.flab{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:32px clamp(16px,4vw,44px);max-width:794px;margin:0 auto;font:15px/1.6 Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.doc header{display:flex;gap:14px;align-items:center;border-bottom:2px solid #D63A78;padding-bottom:12px;margin-bottom:14px}
+.dlogo{width:44px;height:44px;border-radius:10px;background:#D63A78;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.dt{font-size:14px;margin-bottom:8px}.dt th,.dt td{border:1px solid #999;padding:6px 8px;color:#111}.dt th{background:#fdeaf2;width:18%;font-weight:600}
+.doc h4{font-size:15px;margin:16px 0 6px;color:#B0255E}.dbody{white-space:pre-wrap;border:1px solid #ccc;border-radius:4px;padding:10px 12px}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;font-size:14px}.sign span{display:block;border-bottom:1px dotted #333;height:44px;margin-bottom:6px}
+@media print{body *{visibility:hidden}#docRph,#docRph *{visibility:visible}#docRph{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none;padding:0;max-width:none}.noprint{display:none}@page{size:A4;margin:15mm}}
+.cform{background:var(--soft);border-radius:16px;padding:16px}.mlist{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px 14px;background:var(--card);margin:0}.mlist legend{font-size:13px;color:var(--mut);padding:0 4px}.mlist label{display:flex;gap:8px;align-items:center;min-height:36px}
+.upl{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:22px;cursor:pointer}.upl:hover,.upl:focus-within{border-color:var(--gold)}.upl input{position:absolute;opacity:0;width:1px;height:1px}.upl span{font-size:13px;color:var(--mut)}
+.filec{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;background:var(--soft);border-radius:14px;padding:12px 14px}.filec>div{flex:1 1 220px}
+.prev{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:#fff}
+.empty{color:var(--mut);padding:24px 0;text-align:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section class="wrap"><div class="ws" id="ws"></div></section>
+
+<style>
+.shared{padding-top:8px;padding-bottom:40px}
+.shared h2{font-size:22px;margin-bottom:14px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.sbtn{height:auto;padding:16px;text-align:left;border-radius:16px;display:flex;flex-direction:column;gap:2px}
+.sbtn b{font-size:17px}.sbtn span{font-size:13px;color:var(--mut)}
+.sbtn[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+details{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+pre{background:var(--soft);border-radius:10px;padding:12px;font-size:13px;overflow-x:auto}
+</style>
+<section class="wrap shared">
+  <h2>Menu bersama</h2>
+  <div class="sgrid" id="sharedMenu"></div>
+</section>
+
+<script>
+{
+const CMS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypJbiN7WhcGZvII2P21z5THtfMMOAi0FG33kD3Xmc-LYLlhUsKyBSVfZ4zoYD6y7JY/exec";
+const API_SECRET = "M6L1NmeZ_IaHsIJf6SQ-y98KSakyuaiJ";
+const AI_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4QdeYhpP2fDG5yJYDl4vcEc4qBGN12rXB3fvpwwsaQEusXmQzZuD3qtbEu62A9lrQNw/exec";
+// Fasa rintis: hanya dua pengguna ini. Senarai yang sama mesti ada dalam dashboard.html dan cms_script.gs.
+const EKOKU_USERS = ['g-80575536@moe-dl.edu.my','g-35570001@moe-dl.edu.my'];
+let ME = null; // {name, email} daripada Portal Staf
+const KAT = {KP:'Kelab dan Persatuan', BB:'Badan Beruniform', SP:'Sukan dan Permainan'};
+const PLAN = {
+  KEL001:['Mesyuarat Agung','Literasi komputer','Pengurusan fail digital','Keselamatan siber','Reka bentuk Canva','Algoritma dan carta alir','Pengaturcaraan Scratch','Animasi digital','Pembangunan permainan digital','Pengenalan AI','Projek kreativiti digital','Pameran hasil digital'],
+  KEL002:['Mesyuarat Agung','Pengenalan STEM','Kaedah penyiasatan saintifik','Cabaran membina menara','Eksperimen daya dan gerakan','Litar elektrik mudah','Asas elektronik','Pembinaan kereta mini','Asas robotik','Reka cipta dan inovasi','Projek penyelesaian masalah','Pameran inovasi STEM']
+};
+const S = {
+  bil:12, masa:{mula:'12:45',tamat:'14:45'},
+  units:[
+    {id:'KEL001',nama:'Kelab ICT',kat:'KP',desc:'Teknologi dan kreativiti digital',penasihat:'Aimuni Athirah binti Latif'},
+    {id:'KEL002',nama:'Kelab STEM',kat:'KP',desc:'Sains, teknologi dan inovasi',penasihat:'Belum ditetapkan'}
+  ],
+  murid:[
+    ['T4-01','Adison Angelo anak Ade Putera','Y4 Intellective'],
+    ['T4-02','Aldrey Juti anak Jonatan','Y4 Intellective'],
+    ['T4-03','Alexino Synester bin Jarle Hersond','Y4 Intellective'],
+    ['T4-04','Conielia anak Razalie','Y4 Intellective'],
+    ['T4-05','Danial anak Gladys','Y4 Intellective'],
+    ['T4-06','Daniel Dave anak Brain Allan','Y4 Intellective'],
+    ['T4-07','Dhezius John anak Dominic','Y4 Intellective'],
+    ['T4-08','Espharena Vianisha Terry','Y4 Intellective'],
+    ['T4-09','Fenny Alysa anak Douglas','Y4 Intellective'],
+    ['T4-10','Richmond Xavier Diu anak Remi','Y4 Intellective'],
+    ['T4-11','Suzylin Abel anak Wilson','Y4 Intellective'],
+    ['T5-01','Bruin Chuat anak Duncan','Y5 Initiative'],
+    ['T5-02','Cadence Sim Jia Ying','Y5 Initiative'],
+    ['T5-03','Charles Adley anak Liew','Y5 Initiative'],
+    ['T5-04','Dyril Martinez anak Sepadai','Y5 Initiative'],
+    ['T5-05','Emylysha anak Colin','Y5 Initiative'],
+    ['T5-06','Jackson Watt anak Josey','Y5 Initiative'],
+    ['T5-07','Jufinna Elma anak Joesen','Y5 Initiative'],
+    ['T5-08','Kent anak Well','Y5 Initiative'],
+    ['T5-09','Oliviera Lycell anak Elliot','Y5 Initiative'],
+    ['T6-01','Andrea Rivera anak Ijau','Y6 Interactive'],
+    ['T6-02','Angelina Angie anak Josey','Y6 Interactive'],
+    ['T6-03','Avelyn Ariana anak Markkline','Y6 Interactive'],
+    ['T6-04','Calvin Audrey anak Julia','Y6 Interactive'],
+    ['T6-05','Catarina anak Janifer','Y6 Interactive'],
+    ['T6-06','Charissa Bella anak Vanessa Soyah','Y6 Interactive'],
+    ['T6-07','Coyan anak Razalie','Y6 Interactive'],
+    ['T6-08','Erice Dynisha Awa anak Rudy','Y6 Interactive'],
+    ['T6-09','Florida Senah anak Nelson Inggol','Y6 Interactive'],
+    ['T6-10','Hasleen Ghea anak Harold','Y6 Interactive'],
+    ['T6-11','Marcheal Vino anak Ladang','Y6 Interactive'],
+    ['T6-12','Negol anak Patrick','Y6 Interactive'],
+    ['T6-13','Prisella Evelyn anak Albert Mckeon','Y6 Interactive']
+  ].map(([id,nama,kelas])=>({id,nama,kelas})),
+  ahli:[],
+  jumpa:{},   // `${u}-${bil}` -> {tarikh, rph, refleksi, hadir:{m:true}}
+  port:[],
+  capai:[],
+  rt:{}, tajuk:{},  // rt: idUnit -> [{nama,saiz,tarikh}], tajuk: 'idUnit-bil' -> tajuk daripada rancangan guru
+  f:{q:'',kelas:'',unit:''},
+  sel:'KEL001', tab:'ringkasan', shared:null, msg:null
+};
+const $ = s=>document.querySelector(s);
+const esc = v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const role = ()=>'su'; // fasa rintis: kedua-dua pengguna mempunyai akses penuh
+const canSee = u=>true;
+const unit = id=>S.units.find(x=>x.id===id);
+const murid = id=>S.murid.find(x=>x.id===id);
+const ahliOf = u=>S.ahli.filter(a=>a.u===u);
+const J = (u,b)=>S.jumpa[u+'-'+b]||(S.jumpa[u+'-'+b]={tarikh:'',rph:'',refleksi:'',hadir:{}});
+const done = u=>{let n=0;for(let b=1;b<=S.bil;b++){const j=S.jumpa[u+'-'+b];if(j&&Object.keys(j.hadir).length)n++}return n};
+const pct = (u,m)=>{let t=0,h=0;for(let b=1;b<=S.bil;b++){const j=S.jumpa[u+'-'+b];if(j&&Object.keys(j.hadir).length){t++;if(j.hadir[m])h++}}return t?Math.round(h/t*100):null};
+const planOf = (u,b)=>S.tajuk[u+'-'+b]||(PLAN[u]||[])[b-1]||'Perjumpaan '+b;
+const BLOB={}; // pratonton fail, hanya dalam sesi ini
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const rtOf=u=>S.rt[u]||[];
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const fmt=m=>{const h=Math.floor(m/60);return `${h>12?h-12:h||12}.${String(m%60).padStart(2,'0')}`};
+const sfx=m=>{const h=Math.floor(m/60);return h<12?'pagi':h===12?'tengah hari':h<19?'petang':'malam'};
+const masaTeks=()=>`${fmt(toMin(S.masa.mula))} hingga ${fmt(toMin(S.masa.tamat))} ${sfx(toMin(S.masa.tamat))}`;
+const durasi=()=>Math.max(30,toMin(S.masa.tamat)-toMin(S.masa.mula));
+
+function renderUnits(){
+  $('#unitGrid').innerHTML = S.units.map(u=>{
+    const ok=canSee(u.id), n=ahliOf(u.id).length;
+    return `<article class="ucard ${ok?'':'locked'} ${S.sel===u.id&&!S.shared?'sel':''}"><div class="tab"></div>
+      <span class="tag">${esc(KAT[u.kat])} · ${esc(u.id)}</span>
+      <h3>${esc(u.nama)}</h3><div class="sub">${esc(u.desc)}</div>
+      <dl><dt>Penasihat</dt><dd>${esc(u.penasihat)}</dd><dt>Ahli</dt><dd>${n?n+' murid':'Belum ditetapkan'}</dd><dt>Perjumpaan</dt><dd>${done(u.id)} / ${S.bil}</dd><dt>Rancangan</dt><dd>${rtOf(u.id).length?'<span class="st y">Dimuat naik</span>':'<span class="st w">Belum dimuat naik</span>'}</dd></dl>
+      <button class="pri" data-open="${esc(u.id)}" ${ok?'':'disabled'}>${ok?'Buka unit':'Bukan unit anda'}</button></article>`;
+  }).join('');
+}
+
+const TABS=[['ringkasan','Ringkasan'],['ahli','Ahli & Jawatankuasa'],['rancangan','Rancangan Tahunan'],['kehadiran','Kehadiran'],['rph','RPH Kokurikulum AI'],['arkib','Paparan RPH'],['portfolio','Portfolio Projek'],['capai','Pertandingan & Penglibatan'],['laporan','Laporan Tahunan']];
+
+function renderWs(){
+  const ws=$('#ws');
+  if(S.shared){ws.innerHTML=renderShared();if(S.shared==='pajsk')pajskCards();return}
+  const u=unit(S.sel);
+  if(!u||!canSee(u.id)){ws.innerHTML='<div class="pane empty">Pilih unit anda di atas.</div>';return}
+  ws.innerHTML=`<div class="wsh"><div><h2>${esc(u.nama)}</h2><div class="sub" style="color:var(--mut);font-size:14px">${esc(KAT[u.kat])} · Penasihat: ${esc(u.penasihat)} · Masa: ${esc(masaTeks())}</div></div><span class="tag">${esc(u.id)}</span></div>
+  <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>
+  <div class="pane">${S.msg?`<p class="msg ${S.msg[0]}">${esc(S.msg[1])}</p>`:''}${(VIEWS[S.tab]||VIEWS.ringkasan)(u)}</div>`;
+  S.msg=null;
+}
+
+const VIEWS={
+  ringkasan(u){
+    const a=ahliOf(u.id), d=done(u.id);
+    const avg=a.length?Math.round(a.reduce((s,x)=>s+(pct(u.id,x.m)??0),0)/a.length):0;
+    const nx=d<S.bil?d+1:null;
+    return `<div class="kpis"><div class="kpi"><b>${a.length}</b><span>ahli berdaftar</span></div><div class="kpi"><b>${d}/${S.bil}</b><span>perjumpaan direkod</span></div><div class="kpi"><b>${d?avg+'%':'–'}</b><span>purata kehadiran</span></div><div class="kpi"><b>${S.port.filter(p=>p.u===u.id).length}</b><span>projek portfolio</span></div></div>
+    ${nx?`<h3 style="font-size:18px;margin-bottom:6px">Perjumpaan seterusnya: ${nx}</h3><p style="margin:0 0 12px">${esc(planOf(u.id,nx))} · ${esc(masaTeks())}</p><button class="gold" data-tab="kehadiran" data-b="${nx}">Rekod kehadiran perjumpaan ${nx}</button>`:'<p>Semua perjumpaan telah direkod.</p>'}`;
+  },
+  ahli(u){
+    const taken=new Set(S.ahli.filter(a=>unit(a.u)?.kat===u.kat).map(a=>a.m));
+    const opts=S.murid.map(m=>`<option value="${esc(m.id)}">${esc(m.nama)} (${esc(m.kelas)})${taken.has(m.id)?' · sudah ada unit':''}</option>`).join('');
+    const rows=ahliOf(u.id).map(a=>{const m=murid(a.m);return `<tr><td>${esc(m.nama)}</td><td>${esc(m.kelas)}</td><td><select class="mini" data-jaw="${esc(a.m)}">${['Pengerusi','Naib Pengerusi','Setiausaha','Bendahari','AJK','Ahli'].map(j=>`<option ${j===a.jaw?'selected':''}>${j}</option>`).join('')}</select></td><td><input type="checkbox" class="chk" data-gb="${esc(a.m)}" ${a.gb?'checked':''} aria-label="Kebenaran gambar ${esc(m.nama)}"></td><td><button class="mini" data-buang="${esc(a.m)}">Buang</button></td></tr>`}).join('');
+    return `<div class="row"><label>Tambah ahli (senarai daripada ePrestasi)<select id="addM">${opts}</select></label><button class="pri" data-act="add">Tambah</button></div>
+    <p class="note" style="margin:0 0 12px">Seorang murid hanya boleh menyertai satu unit bagi setiap kategori PAJSK. Sahkan peraturan ini dengan SU Kokurikulum.</p>
+    ${rows?`<table class="stack"><thead><tr><th>Nama</th><th>Kelas</th><th>Jawatan</th><th>Kebenaran gambar</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="empty">Belum ada ahli.</p>'}`;
+  },
+  rancangan(u){
+    const fs=rtOf(u.id), cur=fs[fs.length-1];
+    const up=`<div class="upbox"><label class="upl"><input type="file" id="rtFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,image/*"><b>${cur?'Ganti fail rancangan tahunan':'Muat naik rancangan tahunan'}</b><span>PDF, Word, Excel atau gambar · maksimum 10 MB</span></label></div>`;
+    const info=cur?`<div class="filec"><div><b>${esc(cur.nama)}</b><div style="font-size:13px;color:var(--mut)">${esc(kb(cur.saiz))} · dimuat naik ${esc(cur.tarikh)}${fs.length>1?` · versi ${fs.length}`:''}</div></div>${cur.url?`<a class="mini btnlink" href="${esc(cur.url)}" target="_blank" rel="noopener">Buka fail</a>`:BLOB[u.id]?`<button class="mini" data-act="lihatRT">Pratonton</button>`:''}<button class="mini" data-act="padamRT">Padam</button></div>${S.prev&&BLOB[u.id]&&/pdf|image/.test(BLOB[u.id].type)?`<iframe class="prev" src="${BLOB[u.id].url}" title="Pratonton rancangan tahunan"></iframe>`:''}`:'<p class="msg bad" style="margin-top:12px">Rancangan tahunan belum dimuat naik.</p>';
+    let r='';for(let b=1;b<=S.bil;b++){const j=S.jumpa[u.id+'-'+b];const st=j&&Object.keys(j.hadir).length?'<span class="st y">Selesai</span>':'<span class="st x">Belum</span>';r+=`<tr><td class="n">${b}</td><td><input class="mini" data-tj="${b}" value="${esc(planOf(u.id,b))}" aria-label="Tajuk perjumpaan ${b}"></td><td>${esc(j?.tarikh||'–')}</td><td>${st}</td></tr>`}
+    return `${up}${info}
+    <h3 style="font-size:18px;margin:22px 0 4px">Tajuk perjumpaan</h3>
+    <p class="note" style="margin:0 0 10px">Salin tajuk daripada fail rancangan anda. Tajuk ini digunakan dalam Kehadiran, RPH dan Laporan.</p>
+    <table class="stack"><thead><tr><th>Bil</th><th>Aktiviti</th><th>Tarikh</th><th>Status</th></tr></thead><tbody>${r}</tbody></table>`;
+  },
+  kehadiran(u){
+    const b=S.b||Math.min(done(u.id)+1,S.bil), j=J(u.id,b), a=ahliOf(u.id);
+    return `<div class="row"><label>Perjumpaan<select id="selB">${Array.from({length:S.bil},(_,i)=>`<option value="${i+1}" ${i+1===b?'selected':''}>${i+1}. ${esc(planOf(u.id,i+1))}</option>`).join('')}</select></label><label style="flex:0 1 200px">Tarikh<input type="date" id="tarikh" value="${esc(j.tarikh)}"></label></div>
+    ${a.length?`<table><thead><tr><th>Nama</th><th>Kelas</th><th style="text-align:right">Hadir</th></tr></thead><tbody>${a.map(x=>{const m=murid(x.m);return `<tr><td>${esc(m.nama)}</td><td>${esc(m.kelas)}</td><td class="n"><input type="checkbox" class="chk" data-hadir="${esc(x.m)}" ${j.hadir[x.m]?'checked':''} aria-label="Hadir ${esc(m.nama)}"></td></tr>`}).join('')}</tbody></table>
+    <div class="row" style="margin-top:14px"><button data-act="semua">Tanda semua hadir</button><button class="pri" data-act="simpanH">Simpan kehadiran</button></div>`:'<p class="empty">Tambah ahli dahulu.</p>'}`;
+  },
+  rph(u){
+    const b=S.b||Math.min(done(u.id)+1,S.bil), j=J(u.id,b);
+    return `<div class="row"><label>Perjumpaan<select id="selB">${Array.from({length:S.bil},(_,i)=>`<option value="${i+1}" ${i+1===b?'selected':''}>${i+1}. ${esc(planOf(u.id,i+1))}</option>`).join('')}</select></label><button class="gold" data-act="jana">Jana RPH dengan AI</button></div>
+    <p class="note" style="margin:0 0 12px">AI (Gemini) menghasilkan draf. Semak dan sunting sebelum menyimpan.</p>
+    <label class="flab" for="rphTxt">Rancangan Pengajaran Harian</label>
+    <textarea id="rphTxt" rows="14">${esc(j.rph)}</textarea>
+    <label class="flab" for="refTxt" style="margin-top:16px">Refleksi selepas perjumpaan</label>
+    <textarea id="refTxt" rows="5" placeholder="Apa yang berjalan baik, apa yang perlu diubah, tindakan susulan.">${esc(j.refleksi)}</textarea>
+    <div class="row" style="margin-top:12px"><button class="pri" data-act="simpanR">Simpan RPH dan refleksi</button><button data-act="lihatB" data-b="${b}">Papar dan cetak</button>${j.disimpan?`<span class="note" style="margin:0">Disimpan ${esc(j.disimpan)}</span>`:''}</div>`;
+  },
+  arkib(u){
+    if(S.doc) return docRph(u,S.doc);
+    let r='';for(let b=1;b<=S.bil;b++){const j=S.jumpa[u.id+'-'+b]||{};r+=`<tr><td class="n">${b}</td><td>${esc(planOf(u.id,b))}</td><td>${esc(j.tarikh||'–')}</td><td>${j.rph?'<span class="st y">Ada</span>':'<span class="st x">Belum</span>'}</td><td>${j.refleksi?'<span class="st y">Ada</span>':'<span class="st x">Belum</span>'}</td><td>${j.rph?`<button class="mini pri" data-act="lihatB" data-b="${b}">Papar</button>`:`<button class="mini" data-tab="rph" data-b="${b}">Tulis</button>`}</td></tr>`}
+    return `<p class="note" style="margin:0 0 12px">Semua RPH unit ini di satu tempat. Pilih Papar untuk melihat, mencetak atau menyimpan sebagai PDF.</p>
+    <table class="stack"><thead><tr><th>Bil</th><th>Aktiviti</th><th>Tarikh</th><th>RPH</th><th>Refleksi</th><th></th></tr></thead><tbody>${r}</tbody></table>`;
+  },
+  portfolio(u){
+    const ps=S.port.filter(p=>p.u===u.id);
+    const opts=ahliOf(u.id).map(a=>`<option value="${esc(a.m)}">${esc(murid(a.m).nama)}</option>`).join('');
+    return `<div class="row"><label>Tajuk projek<input id="pTaj" placeholder="Contoh: Animasi Scratch kitar semula"></label><label>Murid terlibat<select id="pMur" multiple size="3">${opts}</select></label><button class="pri" data-act="addP">Tambah</button></div>
+    ${ps.length?`<table class="stack"><thead><tr><th>Projek</th><th>Murid</th><th></th></tr></thead><tbody>${ps.map(p=>`<tr><td>${esc(p.tajuk)}</td><td>${p.murid.map(m=>esc(murid(m)?.nama)).join(', ')}</td><td><button class="mini" data-padamp="${p.id}">Padam</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Belum ada projek.</p>'}`;
+  },
+  capai(u){
+    const a=ahliOf(u.id), list=S.capai.filter(c=>c.u===u.id);
+    const form=a.length?`<div class="cform">
+      <div class="row"><label style="flex:2 1 260px">Nama program atau pertandingan<input id="cNama" placeholder="Contoh: Rookie Cyber Hero Peringkat Daerah"></label><label>Tarikh<input type="date" id="cTarikh"></label></div>
+      <div class="row"><label>Jenis<select id="cJenis"><option>Pertandingan</option><option>Penglibatan</option></select></label><label>Peringkat<select id="cPer">${PER.map(p=>`<option>${p}</option>`).join('')}</select></label><label>Pencapaian<select id="cHasil">${HASIL.map(p=>`<option>${p}</option>`).join('')}</select></label><label>Tempat<input id="cTempat" placeholder="Contoh: SK Serian"></label></div>
+      <fieldset class="mlist"><legend>Murid terlibat</legend>${a.map(x=>`<label><input type="checkbox" class="chk" value="${esc(x.m)}" name="cM"> ${esc(murid(x.m).nama)}</label>`).join('')}</fieldset>
+      <div class="row" style="margin-top:12px"><button class="pri" data-act="addC">Simpan rekod</button></div></div>`:'<p class="msg bad">Tambah ahli di tab Ahli & Jawatankuasa dahulu.</p>';
+    return `${form}<h3 style="font-size:18px;margin:22px 0 8px">Rekod unit ini</h3>${capaiTable(list,false,true)}
+    <p class="note">Rekod ini dikira secara automatik dalam Dashboard PAJSK dan Laporan Tahunan.</p>`;
+  },
+  laporan(u){
+    const a=ahliOf(u.id), d=done(u.id), refs=[];for(let b=1;b<=S.bil;b++){const j=S.jumpa[u.id+'-'+b];if(j?.refleksi)refs.push(`Perjumpaan ${b}: ${j.refleksi}`)}
+    const cap=S.capai.filter(c=>c.u===u.id);
+    return `<div class="kpis"><div class="kpi"><b>${a.length}</b><span>ahli</span></div><div class="kpi"><b>${d}</b><span>perjumpaan dilaksana</span></div><div class="kpi"><b>${S.port.filter(p=>p.u===u.id).length}</b><span>projek portfolio</span></div><div class="kpi"><b>${cap.length}</b><span>pencapaian</span></div></div>
+    <h3 style="font-size:18px;margin-bottom:8px">Kehadiran ahli</h3>
+    <table><thead><tr><th>Nama</th><th>Jawatan</th><th style="text-align:right">Kehadiran</th></tr></thead><tbody>${a.map(x=>{const p=pct(u.id,x.m);return `<tr><td>${esc(murid(x.m).nama)}</td><td>${esc(x.jaw)}</td><td class="n">${p==null?'–':p+'%'}</td></tr>`}).join('')}</tbody></table>
+    <h3 style="font-size:18px;margin:18px 0 8px">Ringkasan refleksi</h3>${refs.length?refs.map(r=>`<p style="margin:0 0 8px">${esc(r)}</p>`).join(''):'<p class="empty">Belum ada refleksi.</p>'}
+    <h3 style="font-size:18px;margin:18px 0 8px">Pertandingan dan penglibatan</h3>${capaiTable(cap,false,false)}
+    <p class="note">Laporan ini boleh dihantar terus ke eOPR sebagai draf.</p>`;
+  }
+};
+const PER=['Sekolah','Zon','Daerah','Negeri','Kebangsaan','Antarabangsa'];
+const HASIL=['Penyertaan','Johan','Naib Johan','Ketiga','Saguhati','Anugerah khas'];
+const capaiTable=(list,unitCol,del)=>list.length?`<table class="stack"><thead><tr><th>Tarikh</th><th>Program</th>${unitCol?'<th>Unit</th>':''}<th>Jenis</th><th>Peringkat</th><th>Pencapaian</th><th>Murid</th>${del?'<th></th>':''}</tr></thead><tbody>${list.slice().sort((a,b)=>b.tarikh.localeCompare(a.tarikh)).map(c=>`<tr><td>${esc(c.tarikh)}</td><td>${esc(c.nama)}${c.tempat?`<div style="font-size:13px;color:var(--mut)">${esc(c.tempat)}</div>`:''}</td>${unitCol?`<td>${esc(unit(c.u)?.nama)}</td>`:''}<td>${esc(c.jenis)}</td><td>${esc(c.peringkat)}</td><td>${c.hasil==='Penyertaan'?'<span class="st x">Penyertaan</span>':`<span class="st y">${esc(c.hasil)}</span>`}</td><td>${c.murid.map(m=>esc(murid(m)?.nama)).join(', ')}</td>${del?`<td><button class="mini" data-padamC="${c.id}">Padam</button></td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="empty">Belum ada rekod.</p>';
+function docRph(u,b){
+  const j=J(u.id,b), a=ahliOf(u.id), h=Object.entries(j.hadir).filter(([k,v])=>k!=='_'&&v).length, rec=Object.keys(j.hadir).filter(k=>k!=='_').length;
+  return `<div class="row noprint"><button data-act="tutupDoc">← Senarai RPH</button><button class="pri" data-act="cetak">Cetak / Simpan PDF</button><button data-act="salin">Salin teks</button>${b>1?`<button data-act="lihatB" data-b="${b-1}">‹ Sebelum</button>`:''}${b<S.bil?`<button data-act="lihatB" data-b="${b+1}">Seterusnya ›</button>`:''}</div>
+  <article class="doc" id="docRph">
+    <header><div class="dlogo">SK</div><div><b>SEKOLAH KEBANGSAAN KRANGAN, SERIAN</b><div>Rancangan Pengajaran Harian Kokurikulum · Sesi 2027</div></div></header>
+    <table class="dt"><tbody>
+      <tr><th>Unit</th><td>${esc(u.nama)} (${esc(KAT[u.kat])})</td><th>Perjumpaan</th><td>${b} / ${S.bil}</td></tr>
+      <tr><th>Tarikh</th><td>${esc(j.tarikh||'')}</td><th>Masa</th><td>${esc(masaTeks())}</td></tr>
+      <tr><th>Guru penasihat</th><td>${esc(u.penasihat)}</td><th>Kehadiran</th><td>${rec?`${h} / ${a.length} murid`:`– / ${a.length} murid`}</td></tr>
+      <tr><th>Tajuk</th><td colspan="3">${esc(planOf(u.id,b))}</td></tr>
+    </tbody></table>
+    <h4>Rancangan pengajaran</h4><div class="dbody">${j.rph?esc(j.rph):'<i>RPH belum ditulis.</i>'}</div>
+    <h4>Refleksi</h4><div class="dbody">${j.refleksi?esc(j.refleksi):'<i>Refleksi belum ditulis.</i>'}</div>
+    <div class="sign"><div><span></span>Disediakan oleh<br>${esc(u.penasihat)}</div><div><span></span>Disemak oleh<br>Penyelaras Kokurikulum</div></div>
+  </article>`;
+}
+const PRANK=['Sekolah','Zon','Daerah','Negeri','Kebangsaan','Antarabangsa'];
+function pajskCards(){
+  const f=S.f,q=f.q.trim().toLowerCase();
+  const list=S.murid.filter(m=>{const us=S.ahli.filter(a=>a.m===m.id);return (!q||m.nama.toLowerCase().includes(q))&&(!f.kelas||m.kelas===f.kelas)&&(!f.unit||(f.unit==='-'?!us.length:us.some(a=>a.u===f.unit)))});
+  $('#pcount').textContent=`${list.length} daripada ${S.murid.length} murid`;
+  $('#pcards').innerHTML=list.length?list.map(m=>{
+    const us=S.ahli.filter(a=>a.m===m.id), cs=S.capai.filter(c=>c.murid.includes(m.id));
+    const top=cs.reduce((t,c)=>Math.max(t,PRANK.indexOf(c.peringkat)),-1), menang=cs.filter(c=>c.hasil!=='Penyertaan').length;
+    return `<article class="pcard"><div class="ph"><div class="av">${esc(m.nama.split(' ').slice(0,2).map(w=>w[0]).join(''))}</div><div><b>${esc(m.nama)}</b><div class="pk">${esc(m.kelas)}</div></div></div>
+      ${us.length?us.map(a=>{const p=pct(a.u,a.m);return `<div class="pu"><span>${esc(unit(a.u)?.nama)} · ${esc(a.jaw)}</span><span class="pb"><i style="width:${p??0}%"></i></span><b>${p==null?'–':p+'%'}</b></div>`}).join(''):'<div class="pu none">Belum menyertai mana-mana unit</div>'}
+      <div class="ps"><span><b>${cs.length}</b> penglibatan</span><span><b>${menang}</b> pencapaian</span><span>Tertinggi: <b>${top<0?'–':PRANK[top]}</b></span></div></article>`}).join(''):'<p class="empty">Tiada murid sepadan.</p>';
+}
+const stBadge=s=>`<span class="st ${s==='Diluluskan'?'y':s==='Menunggu'?'w':'x'}">${esc(s)}</span>`;
+
+const SHARED=[['pajsk','Dashboard PAJSK','Kad setiap murid, cari dan tapis'],['capai','Pertandingan dan Penglibatan','Rekod pencapaian murid'],['tetapan','Tetapan Unit','Tambah unit, tetapkan penasihat']];
+function renderSharedMenu(){
+  $('#sharedMenu').innerHTML=SHARED.map(([k,t,d])=>{const lock=k==='tetapan'&&role()!=='su';return `<button class="sbtn" data-shared="${k}" aria-pressed="${S.shared===k}" ${lock?'disabled':''}><b>${t}</b><span>${lock?'SU / PK Kokurikulum sahaja':d}</span></button>`}).join('');
+}
+function renderShared(){
+  const k=S.shared, title=SHARED.find(x=>x[0]===k)[1];
+  let body='';
+  if(k==='pajsk'){
+    const f=S.f, kelasL=[...new Set(S.murid.map(m=>m.kelas))];
+    body=`<div class="filt"><label class="q">Cari murid<input type="search" id="fq" value="${esc(f.q)}" placeholder="Taip nama murid" autocomplete="off"></label>
+      <label>Kelas<select id="fk"><option value="">Semua kelas</option>${kelasL.map(k=>`<option ${f.kelas===k?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
+      <label>Unit<select id="fu"><option value="">Semua unit</option>${S.units.map(u=>`<option value="${esc(u.id)}" ${f.unit===u.id?'selected':''}>${esc(u.nama)}</option>`).join('')}<option value="-" ${f.unit==='-'?'selected':''}>Belum ada unit</option></select></label></div>
+      <p class="note" id="pcount" style="margin:0 0 12px"></p><div class="pgrid" id="pcards"></div>
+      <p class="note">Markah PAJSK dikira mengikut garis panduan rasmi. Kad ini membekalkan data keahlian, jawatan, kehadiran dan penglibatan.</p>`;
+  }else if(k==='capai'){
+    const vis=S.capai.filter(c=>canSee(c.u));
+    const per=PER.map(p=>[p,vis.filter(c=>c.peringkat===p).length]).filter(x=>x[1]);
+    body=`<p class="note" style="margin:0 0 12px">Ringkasan sahaja. Guru penasihat mengisi rekod di tab <b>Pertandingan & Penglibatan</b> dalam unit masing-masing.</p>
+    <div class="kpis"><div class="kpi"><b>${vis.length}</b><span>rekod</span></div><div class="kpi"><b>${vis.filter(c=>c.hasil!=='Penyertaan').length}</b><span>pencapaian (johan hingga saguhati)</span></div><div class="kpi"><b>${new Set(vis.flatMap(c=>c.murid)).size}</b><span>murid terlibat</span></div>${per.map(([p,n])=>`<div class="kpi"><b>${n}</b><span>peringkat ${p.toLowerCase()}</span></div>`).join('')}</div>${capaiTable(vis,true,false)}`;
+  }else{
+    body=`<table class="stack"><thead><tr><th>ID</th><th>Unit</th><th>Kategori</th><th>Penasihat</th></tr></thead><tbody>${S.units.map(u=>`<tr><td>${esc(u.id)}</td><td>${esc(u.nama)}</td><td>${esc(KAT[u.kat])}</td><td><input class="mini" data-pen="${esc(u.id)}" value="${esc(u.penasihat==='Belum ditetapkan'?'':u.penasihat)}" placeholder="Pilih daripada Urus Staf"></td></tr>`).join('')}</tbody></table>
+    <h3 style="font-size:18px;margin:18px 0 8px">Tambah unit baharu</h3>
+    <div class="row"><label>Nama unit<input id="nUnit" placeholder="Contoh: Pengakap"></label><label>Kategori<select id="nKat">${Object.entries(KAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><button class="pri" data-act="addU">Tambah unit</button></div>
+    <h3 style="font-size:18px;margin:18px 0 8px">Masa kokurikulum sekolah</h3>
+    <div class="row"><label style="flex:0 1 180px">Mula<input type="time" id="mMula" value="${esc(S.masa.mula)}"></label><label style="flex:0 1 180px">Tamat<input type="time" id="mTamat" value="${esc(S.masa.tamat)}"></label><button data-act="setMasa">Simpan masa</button></div>
+    <div class="row"><label style="flex:0 1 240px">Bilangan perjumpaan setahun<input type="number" id="nBil" min="1" max="40" value="${S.bil}"></label><button data-act="setBil">Simpan</button></div>`;
+  }
+  return `<div class="wsh"><h2>${title}</h2><button data-act="tutup">Kembali ke unit</button></div><div class="pane">${S.msg?`<p class="msg ${S.msg[0]}">${esc(S.msg[1])}</p>`:''}${body}</div>`;
+}
+
+function langkah(){
+  const T=durasi(),d=[15,T-50,25,10];let m=toMin(S.masa.mula);
+  const L=['Kehadiran dan set induksi: soalan pencetus dan contoh dunia sebenar.','Aktiviti utama: kerja berkumpulan 4–5 orang, guru membimbing.','Pembentangan: setiap kumpulan berkongsi hasil.','Penutup: rumusan, kemas tempat dan pengumuman perjumpaan seterusnya.'];
+  return L.map((t,i)=>{const a=m;m+=d[i];return `${i+1}. ${fmt(a)}–${fmt(m)} (${d[i]} minit) ${t}`}).join('\n');
+}
+function genRph(u,b){
+  const t=planOf(u.id,b);
+  return `RPH KOKURIKULUM — ${u.nama.toUpperCase()}
+Perjumpaan: ${b} / ${S.bil}     Tarikh: ${J(u.id,b).tarikh||'(isi tarikh)'}
+Masa: ${masaTeks()} (${durasi()} minit)     Bilangan ahli: ${ahliOf(u.id).length}
+
+Tajuk: ${t}
+
+Objektif: Pada akhir aktiviti, murid dapat
+1. menerangkan konsep asas ${t.toLowerCase()};
+2. melaksanakan satu tugasan berkumpulan berkaitan ${t.toLowerCase()};
+3. membentangkan hasil kumpulan secara ringkas.
+
+Aktiviti:
+${langkah()}
+
+Bahan: (senaraikan bahan)
+Penilaian: pemerhatian penglibatan dan hasil kumpulan.`;
+}
+
+/* ---------- Storan: Sheet CMS (dikongsi) dengan sandaran pelayar ---------- */
+const KEYS=['units','bil','masa','ahli','jumpa','port','capai','rt','tajuk'];
+let REMOTE=false, saveTimer=null, LAST={};
+const snap=()=>{const o={};KEYS.forEach(k=>o[k]=S[k]);return o};
+function setSync(t,c){const el=$('#syncSt');el.textContent=t;el.className='sync '+(c||'')}
+async function api(action,extra,ms){
+  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),ms||30000);
+  try{const r=await fetch(CMS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,apiSecret:API_SECRET,email:ME.email},extra||{})),signal:ctrl.signal});
+    const d=JSON.parse(await r.text());if(!d||d.ok!==true)throw new Error(d&&d.error||'Ralat pelayan');return d}
+  finally{clearTimeout(tm)}
+}
+function saveLocal(){try{localStorage.setItem('ekoku-v1',JSON.stringify(snap()))}catch(e){}}
+function save(){
+  saveLocal();
+  if(!REMOTE){setSync('Disimpan dalam pelayar ini sahaja','bad');return}
+  setSync('Menyimpan…');clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{const all=snap(),ch={};KEYS.forEach(k=>{const j=JSON.stringify(all[k]);if(j!==LAST[k])ch[k]=all[k]});if(!Object.keys(ch).length){setSync('Disimpan ke storan dikongsi','ok');return}
+    try{await api('ekokusave',{data:ch});Object.keys(ch).forEach(k=>LAST[k]=JSON.stringify(ch[k]));setSync('Disimpan ke storan dikongsi','ok')}catch(e){setSync('Gagal simpan ke storan dikongsi. Disimpan dalam pelayar ini.','bad')}},900);
+}
+async function load(){
+  try{const d=JSON.parse(localStorage.getItem('ekoku-v1')||'null');if(d)Object.assign(S,d)}catch(e){}
+  try{const r=await api('ekokuget',{},20000);REMOTE=true;const d=r.data||{};KEYS.forEach(k=>{if(d[k]!=null)S[k]=d[k]});KEYS.forEach(k=>{if(d[k]!=null)LAST[k]=JSON.stringify(d[k])});saveLocal();setSync('Disambung ke storan dikongsi','ok')}
+  catch(e){REMOTE=false;setSync('Storan dikongsi belum disambung: data disimpan dalam pelayar ini sahaja','bad')}
+}
+
+function render(){renderUnits();renderSharedMenu();renderWs()}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const d=t.dataset, u=unit(S.sel);
+  if(d.open){S.sel=d.open;S.tab='ringkasan';S.doc=null;S.shared=null;S.b=null;render();$('#ws').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(d.tab){S.tab=d.tab;S.b=d.b?+d.b:null;S.doc=null;render();return}
+  if(d.shared){S.shared=d.shared;render();$('#ws').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(d.buang){S.ahli=S.ahli.filter(a=>!(a.u===S.sel&&a.m===d.buang));save();render();return}
+  if(d.padamp){S.port=S.port.filter(p=>p.id!=d.padamp);save();render();return}
+  const b=S.b||+($('#selB')?.value||1);
+  switch(d.act){
+    case 'add':{const m=$('#addM').value;const clash=S.ahli.find(a=>a.m===m&&unit(a.u)?.kat===u.kat);
+      if(clash)S.msg=['bad',`${murid(m).nama} sudah berdaftar dalam ${unit(clash.u).nama} (kategori yang sama).`];
+      else{S.ahli.push({u:S.sel,m,jaw:'Ahli',gb:false});S.msg=['ok',`${murid(m).nama} ditambah.`];save()}render();break}
+    case 'semua':document.querySelectorAll('[data-hadir]').forEach(c=>c.checked=true);break;
+    case 'simpanH':{const j=J(S.sel,b);j.tarikh=$('#tarikh').value;j.hadir={};document.querySelectorAll('[data-hadir]').forEach(c=>{j.hadir[c.dataset.hadir]=c.checked});if(!Object.keys(j.hadir).length)j.hadir._=false;S.msg=['ok',`Kehadiran perjumpaan ${b} disimpan.`];save();render();break}
+    case 'jana':{const box=$('#rphTxt'),asas=genRph(u,b);t.disabled=true;t.textContent='Menjana…';
+      try{const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),30000);
+        const r=await fetch(AI_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ctrl.signal,body:JSON.stringify({action:'aiGenerate',apiSecret:API_SECRET,context:'RPH Kokurikulum sekolah rendah (Bahasa Melayu baku). Lengkapkan setiap bahagian templat dengan kandungan khusus untuk tajuk ini. Kekalkan format, masa dan susunan bahagian.',roughText:asas})});
+        clearTimeout(tm);const d=await r.json();box.value=(d&&d.text)?d.text.trim():asas;if(!(d&&d.text)){S.msg=['bad','AI tidak menjana teks; templat asas dimasukkan.']}}
+      catch(err){box.value=asas;S.msg=['bad','AI tidak dapat dihubungi; templat asas dimasukkan. Semak dan lengkapkan sendiri.']}
+      t.disabled=false;t.textContent='Jana RPH dengan AI';if(S.msg){const m=S.msg;S.msg=null;const p=document.createElement('p');p.className='msg '+m[0];p.textContent=m[1];box.before(p)}break}
+    case 'simpanR':{const j=J(S.sel,b),n=new Date(),p=x=>String(x).padStart(2,'0');j.rph=$('#rphTxt').value;j.refleksi=$('#refTxt').value.trim();j.disimpan=`${p(n.getDate())}/${p(n.getMonth()+1)}/${n.getFullYear()} ${p(n.getHours())}:${p(n.getMinutes())}`;S.msg=['ok',`RPH dan refleksi perjumpaan ${b} disimpan. Lihat di tab Paparan RPH.`];save();render();break}
+    case 'lihatB':{if($('#rphTxt')){const j=J(S.sel,+d.b);j.rph=$('#rphTxt').value;j.refleksi=$('#refTxt').value.trim();save()}S.tab='arkib';S.doc=+d.b;render();break}
+    case 'tutupDoc':S.doc=null;render();break;
+    case 'cetak':try{window.focus();window.print()}catch(e){S.msg=['bad','Dialog cetak tidak dapat dibuka.'];render()}break;
+    case 'salin':{const t=$('#docRph').innerText;navigator.clipboard?.writeText(t).then(()=>{S.msg=['ok','Teks RPH disalin.'];render()},()=>{S.msg=['bad','Salin tidak dibenarkan di sini.'];render()});break}
+    case 'addP':{const tj=$('#pTaj').value.trim();const ms=[...$('#pMur').selectedOptions].map(o=>o.value);if(!tj){S.msg=['bad','Isi tajuk projek.'];render();break}S.port.push({id:Date.now(),u:S.sel,tajuk:tj,murid:ms,st:'Draf'});save();render();break}
+    case 'lihatRT':S.prev=!S.prev;if(!/pdf|image/.test(BLOB[S.sel]?.type||'')){S.msg=['bad','Pratonton hanya untuk PDF dan gambar.']}render();break;
+    case 'padamRT':S.rt[S.sel]=[];delete BLOB[S.sel];S.prev=false;S.msg=['ok','Fail rancangan tahunan dipadam.'];save();render();break;
+    case 'addC':{const nama=$('#cNama').value.trim(),tarikh=$('#cTarikh').value,ms=[...document.querySelectorAll('input[name=cM]:checked')].map(c=>c.value);
+      if(!nama||!tarikh||!ms.length){S.msg=['bad','Isi nama program, tarikh dan pilih sekurang-kurangnya seorang murid.'];render();break}
+      S.capai.push({id:Date.now(),u:S.sel,nama,tarikh,jenis:$('#cJenis').value,peringkat:$('#cPer').value,hasil:$('#cHasil').value,tempat:$('#cTempat').value.trim(),murid:ms});
+      S.msg=['ok','Rekod disimpan.'];save();render();break}
+    case 'tutup':S.shared=null;render();break;
+    case 'addU':{const n=$('#nUnit').value.trim();if(!n){S.msg=['bad','Isi nama unit.'];render();break}const k=$('#nKat').value;const pre={KP:'KEL',BB:'BB',SP:'SUK'}[k];const id=pre+String(S.units.filter(x=>x.kat===k).length+1).padStart(3,'0');S.units.push({id,nama:n,kat:k,desc:KAT[k],penasihat:'Belum ditetapkan'});S.msg=['ok',`${n} ditambah sebagai ${id}. Tiada kod baharu diperlukan.`];save();render();break}
+    case 'setMasa':{const a=$('#mMula').value,b2=$('#mTamat').value;if(!a||!b2||toMin(b2)-toMin(a)<60){S.msg=['bad','Masa tamat mesti sekurang-kurangnya 60 minit selepas masa mula.'];render();break}S.masa={mula:a,tamat:b2};S.msg=['ok',`Masa kokurikulum: ${masaTeks()}.`];save();render();break}
+    case 'setBil':{const v=Math.max(1,Math.min(40,+$('#nBil').value||12));S.bil=v;S.msg=['ok',`Bilangan perjumpaan ditetapkan kepada ${v}.`];save();render();break}
+  }
+});
+document.addEventListener('change',async e=>{
+  const t=e.target,d=t.dataset;
+  if(t.id==='fk'){S.f.kelas=t.value;pajskCards();return}
+  if(t.id==='fu'){S.f.unit=t.value;pajskCards();return}
+  if(t.id==='selB'){S.b=+t.value;renderWs();return}
+  if(d.jaw){S.ahli.find(a=>a.u===S.sel&&a.m===d.jaw).jaw=t.value;save();return}
+  if(d.gb){S.ahli.find(a=>a.u===S.sel&&a.m===d.gb).gb=t.checked;save();return}
+  if(t.id==='rtFile'){const f=t.files[0];if(!f)return;if(f.size>10485760){S.msg=['bad','Fail melebihi 10 MB.'];renderWs();return}
+    const uid=S.sel,now=new Date(),p=n=>String(n).padStart(2,'0');
+    const rec={nama:f.name,saiz:f.size,tarikh:`${p(now.getDate())}/${p(now.getMonth()+1)}/${now.getFullYear()} ${p(now.getHours())}:${p(now.getMinutes())}`,oleh:ME.name};
+    if(BLOB[uid])URL.revokeObjectURL(BLOB[uid].url);BLOB[uid]={url:URL.createObjectURL(f),type:f.type};
+    if(REMOTE){S.msg=['ok','Memuat naik ke Google Drive…'];renderWs();
+      const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+      try{const r=await api('ekokuupload',{unit:uid,nama:f.name,mime:f.type||'application/octet-stream',base64:b64},120000);rec.url=r.url;S.msg=['ok','Rancangan tahunan dimuat naik ke Google Drive.']}
+      catch(err){S.msg=['bad','Gagal muat naik ke Google Drive. Nama fail disimpan; cuba muat naik semula.']}}
+    else S.msg=['bad','Storan dikongsi belum disambung: fail hanya boleh dipratonton dalam sesi ini.'];
+    (S.rt[uid]=S.rt[uid]||[]).push(rec);save();renderUnits();renderWs();return}
+  if(d.tj){const v=t.value.trim();if(v)S.tajuk[S.sel+'-'+d.tj]=v;else delete S.tajuk[S.sel+'-'+d.tj];save();return}
+  if(d.pen){unit(d.pen).penasihat=t.value.trim()||'Belum ditetapkan';save();renderUnits();return}
+});
+function tolak(msg){$('#gateTxt').innerHTML=msg}
+async function mula(u){
+  if(ME)return;
+  const email=String(u&&u.email||'').toLowerCase();
+  if(!EKOKU_USERS.includes(email)){tolak('Akaun anda belum diberi akses kepada eKOKU (fasa rintis).');return}
+  ME={name:u.name||email,email};$('#who').textContent=ME.name.split(' ').slice(0,2).join(' ');
+  $('#gate').remove();await load();render();
+}
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==window.parent)return;const d=e.data;if(d&&d.type==='ekoku-user')mula(d.user)});
+$('#btnBack').addEventListener('click',()=>{try{window.parent.postMessage({type:'ekoku-close'},location.origin)}catch(e){}});
+if(window.parent===window)tolak('Sila buka eKOKU melalui <b>Portal Staf SK Krangan</b>.');
+else window.parent.postMessage({type:'ekoku-ready'},location.origin);
+document.addEventListener('input',e=>{if(e.target.id==='fq'){S.f.q=e.target.value;pajskCards()}});
+}
+</script>
+</body>
+</html>
