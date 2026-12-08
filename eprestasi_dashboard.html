@@ -679,6 +679,43 @@
 </div>
 
 <script>
+
+/* ============================================================
+ * KESELAMATAN: halaman ini hanya untuk staf yang log masuk melalui Portal Staf (dashboard.html).
+ * Token log masuk Google (dikongsi dalam peranti yang sama) dihantar bersama setiap permintaan;
+ * PELAYAN mengesahkannya dan menyemak staf berdaftar. Tanpa token sah, data tidak akan dihantar.
+ * ============================================================ */
+(function(){
+  const KUNCI = 'skk_idtok';
+  const exp = t => { try{ return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp * 1000; }catch(e){ return 0; } };
+  const ambil = () => { let t = null; try{ t = localStorage.getItem(KUNCI); }catch(e){} return (t && exp(t) > Date.now() + 30000) ? t : null; };
+  function sekat(){
+    if(document.getElementById('skk-sekat')) return;
+    const l = document.createElement('div'); l.id = 'skk-sekat';
+    l.style.cssText = 'position:fixed;inset:0;z-index:999999;background:#F4F6F8;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif';
+    l.innerHTML = '<div style="background:#fff;border-radius:24px;padding:32px 26px;max-width:420px;text-align:center;box-shadow:0 30px 60px -30px rgba(15,36,64,.4)">'
+      + '<p style="font-weight:800;font-size:19px;color:#0F2440;margin:0">Sila log masuk dahulu</p>'
+      + '<p style="color:#5B6B7D;font-size:14px;line-height:1.6;margin:10px 0 20px">Halaman ini hanya untuk staf SK Krangan. Sila log masuk melalui Portal Staf, kemudian buka semula ePrestasi Akademik dari sana.</p>'
+      + '<a href="dashboard.html" style="display:inline-block;background:#1B3A6B;color:#fff;font-weight:700;font-size:14px;padding:12px 26px;border-radius:999px;text-decoration:none">Ke Portal Staf</a></div>';
+    (document.body || document.documentElement).appendChild(l);
+  }
+  window.__skkSekat = sekat;
+  if(!ambil()){ if(document.body) sekat(); else document.addEventListener('DOMContentLoaded', sekat); }
+  const asal = window.fetch.bind(window);
+  window.fetch = async function(input, init){
+    const url = typeof input === 'string' ? input : ((input && input.url) || '');
+    if(typeof EPRESTASI_CONFIG === 'undefined' || url.indexOf(EPRESTASI_CONFIG.APPS_SCRIPT_URL) !== 0) return asal(input, init);
+    const tok = ambil();
+    if(!tok){ sekat(); throw new Error('AUTH'); }
+    let u = url, o = init;
+    if(String((o && o.method) || 'GET').toUpperCase() === 'GET'){ u += (u.indexOf('?') < 0 ? '?' : '&') + 'idToken=' + encodeURIComponent(tok); }
+    else if(o && typeof o.body === 'string'){ try{ const b = JSON.parse(o.body); b.idToken = tok; o = Object.assign({}, o, { body: JSON.stringify(b) }); }catch(e){} }
+    const res = await asal(u, o);
+    try{ const t = await res.clone().text(); if(t.charCodeAt(0) === 123 && /"error"\s*:\s*"AUTH"/.test(t.slice(0,160))){ sekat(); throw new Error('AUTH'); } }catch(e){ if(e.message === 'AUTH') throw e; }
+    return res;
+  };
+})();
+
 const EPRESTASI_CONFIG = {
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxFhO1lMO--n0kCCpnQTBMzK6za4JxYHKpxyF6omTpyhsmQRfU7FZGwDA4LRW7KT_1Q/exec',
 };
