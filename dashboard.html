@@ -2490,6 +2490,12 @@ async function aiAssist(fieldId, contextLabel){
     clearTimeout(timeoutId);
     if(e.name === 'AbortError'){
       aiToastAny('AI mengambil masa terlalu lama (>25 saat) - kemungkinan rangkaian perlahan. Cuba lagi.', 'error');
+    } else if(e && e.message === 'AUTH'){
+      aiToastAny('Skrip AI menolak pengesahan (AUTH). Semak CMS_URL dalam Script Properties skrip AI: mesti URL skrip CMS, bukan URL skrip AI sendiri. Kemudian terbitkan versi baharu.', 'error');
+    } else if(e && e.message === 'FORBIDDEN'){
+      /* toast sudah dipaparkan oleh pembalut fetch */
+    } else if(e && e.name === 'SyntaxError'){
+      aiToastAny('Skrip AI memulangkan balasan tidak sah. Pastikan Deploy > New version telah dibuat untuk skrip AI.', 'error');
     } else {
       aiToastAny('Ralat sambungan ke AI. Semak sama ada skrip AI Proxy telah diterbitkan dengan betul.', 'error');
     }
