@@ -2287,7 +2287,7 @@ function skkMintaSahKembali(){
 }
 (function(){
   const fetchAsal = window.fetch.bind(window);
-  const urlKita = u => { try{ return (typeof CMS_SCRIPT_URL !== 'undefined' && u.indexOf(CMS_SCRIPT_URL) === 0) || (typeof AI_SCRIPT_URL !== 'undefined' && u.indexOf(AI_SCRIPT_URL) === 0); }catch(e){ return false; } };
+  const urlKita = u => { try{ return (typeof CMS_SCRIPT_URL !== 'undefined' && u.indexOf(CMS_SCRIPT_URL) === 0) || (typeof AI_SCRIPT_URL !== 'undefined' && u.indexOf(AI_SCRIPT_URL) === 0) || (typeof GOOGLE_SCRIPT_URL !== 'undefined' && u.indexOf(GOOGLE_SCRIPT_URL) === 0); }catch(e){ return false; } };
   async function hantar(url, init, token){
     let u = url, o = init;
     if(token){
@@ -4977,6 +4977,7 @@ window.onload = async function(){
             let queue = JSON.parse(localStorage.getItem('sk_offline_queue')) || [];
             if (queue.length > 0) {
                 showToast(`Sambungan dikesan semula! Menyegerakan ${queue.length} rekod tertunda...`, "success");
+                const gagalSegerak = [];
                 for (const item of queue) {
                     try {
                         await fetch(GOOGLE_SCRIPT_URL, {
@@ -4985,10 +4986,15 @@ window.onload = async function(){
                             headers: { "Content-Type": "text/plain;charset=utf-8" },
                             body: JSON.stringify({ id: item.id, name: item.name, position: item.position || '', status: item.status, note: item.note || '', endDate: item.endDate || undefined })
                         });
-                    } catch (e) {}
+                    } catch (e) { gagalSegerak.push(item); } // ditolak pelayan (cth. sesi tamat): simpan semula, jangan hilang
                 }
-                localStorage.removeItem('sk_offline_queue');
-                showToast("Segerak data luar talian selesai sepenuhnya!", "success");
+                if (gagalSegerak.length){
+                    localStorage.setItem('sk_offline_queue', JSON.stringify(gagalSegerak));
+                    showToast(`${gagalSegerak.length} rekod belum dapat disegerakkan. Sila log masuk semula dan cuba lagi.`, "error");
+                } else {
+                    localStorage.removeItem('sk_offline_queue');
+                    showToast("Segerak data luar talian selesai sepenuhnya!", "success");
+                }
                 fetchRecordsQuietly();
             }
         });
