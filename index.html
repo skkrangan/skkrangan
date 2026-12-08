@@ -1304,7 +1304,7 @@ async function syncStafGambar(){
   if(!CMS_SCRIPT_URL || CMS_SCRIPT_URL.includes('PLACEHOLDER')) return;
   try{
     let senarai = null;
-    for(const act of ['stafgambar', 'staf']){
+    for(const act of ['stafgambar']){ // 'staf' (termasuk emel) kini dilindungi di pelayan - laman awam guna 'stafgambar' sahaja
       try{
         const r = await fetch(CMS_SCRIPT_URL + '?action=' + act);
         if(!r.ok) continue;
