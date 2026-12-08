@@ -853,11 +853,6 @@
     <iframe id="erph-frame" title="iRISE" class="w-full h-full border-0 block bg-white"></iframe>
   </div>
 
-  <!-- ============ MODUL: eKOKU (projek rintis 2027; dibenamkan melalui iframe, origin sama) ============ -->
-  <div id="section-ekoku" class="tab-content fixed inset-0 z-[60] bg-white">
-    <iframe id="ekoku-frame" title="eKOKU" class="w-full h-full border-0 block bg-white"></iframe>
-  </div>
-
   <!-- ============ MODUL: EHADIR (disisipkan) ============ -->
   <div id="section-ehadir" class="tab-content bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
             
@@ -1601,22 +1596,22 @@ if(pf){
    E-mel DELIMA di bawah masih PLACEHOLDER - tukar ke emel sebenar staf.
    ===================================================================== */
 let staffData = [
-  { id: 1,  name: 'Stanley anak Ngawah',                position: 'Guru Besar',                                   status: 'Di Sekolah', delimaEmail: 'g-85307134@moe-dl.edu.my',    cmsUnits: ['Pengurusan','Kurikulum','Kokurikulum','Hal Ehwal Murid','Prasekolah'], canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-stanley.webp' },
-  { id: 2,  name: 'Dick Lester anak Bakir',              position: 'Guru Penolong Kanan Kurikulum',                status: 'Di Sekolah', delimaEmail: 'g-21307380@moe-dl.edu.my',   cmsUnits: ['Kurikulum'], canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-dick.webp' },
-  { id: 3,  name: 'Amir bin Ngatiman',                   position: 'Guru Penolong Kanan Hal Ehwal Murid',          status: 'Di Sekolah', delimaEmail: 'g-29307435@moe-dl.edu.my',         cmsUnits: ['Hal Ehwal Murid'], canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-amir.webp' },
-  { id: 4,  name: 'Mohammad Fadzly bin Noor Azman',      position: 'Guru Penolong Kanan Kokurikulum',              status: 'Di Sekolah', delimaEmail: 'g-71295196@moe-dl.edu.my',       cmsUnits: ['Kokurikulum'], canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-fadzly.webp' },
-  { id: 5,  name: 'Angeline anak Michael Jawa',          position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: 'g-10307379@moe-dl.edu.my',     cmsUnits: [], photo: 'staf-angeline.webp' },
-  { id: 6,  name: 'Marina anak Luat',                    position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: 'g-22307419@moe-dl.edu.my',       cmsUnits: [], photo: 'staf-marina.webp' },
-  { id: 7,  name: 'Jeanica May anak Kuyah',              position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: 'g-42304184@moe-dl.edu.my',      cmsUnits: [], photo: 'staf-jeanica.webp' },
-  { id: 8,  name: 'Noor Izzati Abdullah',                position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: 'g-44425413@moe-dl.edu.my',               cmsUnits: [], photo: 'staf-izzati.webp' },
-  { id: 9,  name: 'Hadijah anak Ambun',                  position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: 'g-16489881@moe-dl.edu.my',      cmsUnits: [], photo: 'staf-hadijah.webp' },
-  { id: 10, name: 'Mohd Arfiq Rahimi bin Abdul Rahman',  position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: 'g-35570001@moe-dl.edu.my',        cmsUnits: [], photo: 'staf-arfiq.webp' },
-  { id: 11, name: 'Elnisia anak Guwel',                  position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: 'g-32576685@moe-dl.edu.my',      cmsUnits: [], photo: 'staf-elnisia.webp' },
-  { id: 12, name: 'Aimuni Athirah binti Latif',          position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: 'g-80575536@moe-dl.edu.my',       cmsUnits: ['Pengurusan','Kurikulum','Kokurikulum','Hal Ehwal Murid','Prasekolah'], cmsRoleLabel: 'Guru ICT', canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-aimuni.webp' },
-  { id: 13, name: 'Nur Syuhada binti Abdul Razak',       position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: 'PLACEHOLDER.syuhada@moe-dl.edu.my',      cmsUnits: [], photo: 'staf-syuhada.webp' },
-  { id: 14, name: 'Liminang anak Sabang',                position: 'Pembantu Tadbir',                              status: 'Di Sekolah', delimaEmail: 'liminangsabang@gmail.com',               cmsUnits: [] },
-  { id: 16, name: 'Ajek anak Sumping',                   position: 'Pembantu Pengurusan Murid Prasekolah',         status: 'Di Sekolah', delimaEmail: 'ajeksumping140@gmail.com',               cmsUnits: ['Prasekolah'], cmsRoleLabel: 'Penyelaras Prasekolah' },
-  { id: 18, name: 'SK Krangan (Akaun Pentadbir)',        position: 'Akaun Pentadbir Sistem Sekolah',               status: 'Di Sekolah', delimaEmail: 'sekolah-8173@moe-dl.edu.my',             cmsUnits: ['Pengurusan','Kurikulum','Kokurikulum','Hal Ehwal Murid','Prasekolah'], cmsRoleLabel: 'Pentadbir Sistem', canViewAttendanceDashboard: true, excludeFromAttendance: true }
+  { id: 1,  name: 'Stanley anak Ngawah',                position: 'Guru Besar',                                   status: 'Di Sekolah', delimaEmail: '',    cmsUnits: ['Pengurusan','Kurikulum','Kokurikulum','Hal Ehwal Murid','Prasekolah'], canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-stanley.webp' },
+  { id: 2,  name: 'Dick Lester anak Bakir',              position: 'Guru Penolong Kanan Kurikulum',                status: 'Di Sekolah', delimaEmail: '',   cmsUnits: ['Kurikulum'], canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-dick.webp' },
+  { id: 3,  name: 'Amir bin Ngatiman',                   position: 'Guru Penolong Kanan Hal Ehwal Murid',          status: 'Di Sekolah', delimaEmail: '',         cmsUnits: ['Hal Ehwal Murid'], canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-amir.webp' },
+  { id: 4,  name: 'Mohammad Fadzly bin Noor Azman',      position: 'Guru Penolong Kanan Kokurikulum',              status: 'Di Sekolah', delimaEmail: '',       cmsUnits: ['Kokurikulum'], canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-fadzly.webp' },
+  { id: 5,  name: 'Angeline anak Michael Jawa',          position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: '',     cmsUnits: [], photo: 'staf-angeline.webp' },
+  { id: 6,  name: 'Marina anak Luat',                    position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: '',       cmsUnits: [], photo: 'staf-marina.webp' },
+  { id: 7,  name: 'Jeanica May anak Kuyah',              position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: '',      cmsUnits: [], photo: 'staf-jeanica.webp' },
+  { id: 8,  name: 'Noor Izzati Abdullah',                position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: '',               cmsUnits: [], photo: 'staf-izzati.webp' },
+  { id: 9,  name: 'Hadijah anak Ambun',                  position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: '',      cmsUnits: [], photo: 'staf-hadijah.webp' },
+  { id: 10, name: 'Mohd Arfiq Rahimi bin Abdul Rahman',  position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: '',        cmsUnits: [], photo: 'staf-arfiq.webp' },
+  { id: 11, name: 'Elnisia anak Guwel',                  position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: '',      cmsUnits: [], photo: 'staf-elnisia.webp' },
+  { id: 12, name: 'Aimuni Athirah binti Latif',          position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: '',       cmsUnits: ['Pengurusan','Kurikulum','Kokurikulum','Hal Ehwal Murid','Prasekolah'], cmsRoleLabel: 'Guru ICT', canViewAttendanceDashboard: true, canViewMonthlyReport: true, photo: 'staf-aimuni.webp' },
+  { id: 13, name: 'Nur Syuhada binti Abdul Razak',       position: 'Guru Akademik',                                status: 'Di Sekolah', delimaEmail: '',      cmsUnits: [], photo: 'staf-syuhada.webp' },
+  { id: 14, name: 'Liminang anak Sabang',                position: 'Pembantu Tadbir',                              status: 'Di Sekolah', delimaEmail: '',               cmsUnits: [] },
+  { id: 16, name: 'Ajek anak Sumping',                   position: 'Pembantu Pengurusan Murid Prasekolah',         status: 'Di Sekolah', delimaEmail: '',               cmsUnits: ['Prasekolah'], cmsRoleLabel: 'Penyelaras Prasekolah' },
+  { id: 18, name: 'SK Krangan (Akaun Pentadbir)',        position: 'Akaun Pentadbir Sistem Sekolah',               status: 'Di Sekolah', delimaEmail: '',             cmsUnits: ['Pengurusan','Kurikulum','Kokurikulum','Hal Ehwal Murid','Prasekolah'], cmsRoleLabel: 'Pentadbir Sistem', canViewAttendanceDashboard: true, excludeFromAttendance: true }
 ];
 
 /* =====================================================================
@@ -1884,7 +1879,7 @@ async function saveStaffCard(idx){
   });
   const payload = {
     action: 'savestaf',
-    apiSecret: DASHBOARD_API_SECRET,
+    
     id: s.id || 0,
     name, email,
     delimaEmail: email,
@@ -1941,7 +1936,7 @@ async function deleteStaffCard(idx){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'deletestaf', apiSecret: DASHBOARD_API_SECRET, id: s.id })
+      body: JSON.stringify({ action: 'deletestaf', id: s.id })
     });
   }catch(e){ /* teruskan padam tempatan walaupun rangkaian gagal - senyap */ }
   staffData.splice(idx, 1);
@@ -1951,17 +1946,15 @@ async function deleteStaffCard(idx){
 const ALLOWED_DELIMA_DOMAINS = ['moe-dl.edu.my', 'moe.gov.my'];
 // Pengecualian khas - emel INDIVIDU (bukan domain DELIMA) yang diluluskan secara khusus oleh Guru Besar.
 // Sila kekalkan senarai ini seminimum mungkin - setiap kemasukan di sini melangkau dasar DELIMA.
-const ALLOWED_EXCEPTION_EMAILS = ['liminangsabang@gmail.com', 'ajeksumping140@gmail.com'];
 let currentUser = null;
 
 function isDelimaDomain(email){
   const lower = email.toLowerCase();
-  if (ALLOWED_EXCEPTION_EMAILS.includes(lower)) return true;
   const domain = (lower.split('@')[1] || '');
   return ALLOWED_DELIMA_DOMAINS.includes(domain);
 }
 function findStaffByEmail(email){
-  return staffData.find(s => s.delimaEmail.toLowerCase() === email.toLowerCase());
+  return staffData.find(s => s.delimaEmail && s.delimaEmail.toLowerCase() === email.toLowerCase());
 }
 function showLoginError(msg){
   document.getElementById('login-error-text').innerText = msg;
@@ -1971,34 +1964,48 @@ function hideLoginError(){
   document.getElementById('login-error').classList.add('hidden');
 }
 
+// Log masuk disahkan oleh PELAYAN: token Google dihantar ke skrip, yang mengesahkannya dengan Google
+// dan menyemak emel dalam senarai Urus Staf. Senarai staf/emel TIDAK lagi tertanam dalam halaman ini.
+async function masukDenganToken(cred, senyap){
+  hideLoginError();
+  skkSimpanToken(cred); erphStoreCred(cred); // simpan token (dihantar bersama setiap permintaan ke pelayan)
+  let hasil = null;
+  try{
+    const r = await fetch(CMS_SCRIPT_URL + '?action=saya&idToken=' + encodeURIComponent(cred));
+    hasil = JSON.parse(await r.text());
+  }catch(e){
+    skkBuangToken();
+    if(!senyap) showLoginError('Gagal mengesahkan log masuk dengan pelayan sekolah. Semak sambungan internet dan cuba semula.');
+    return false;
+  }
+  if(!hasil || hasil.ok !== true || !hasil.staf){
+    skkBuangToken();
+    if(senyap) return false;
+    const emel = (hasil && hasil.email) || skkTokEmel(cred);
+    if(hasil && hasil.error === 'TIADA_STAF'){
+      showLoginError(isDelimaDomain(emel)
+        ? `Akaun DELIMA "${emel}" sah, tetapi belum didaftarkan dalam sistem sekolah ini. Sila hubungi Guru ICT.`
+        : `Akaun "${emel}" bukan akaun DELIMA yang sah, dan tidak ditemui dalam senarai staf berdaftar. Sila log masuk menggunakan akaun @moe-dl.edu.my/@moe.gov.my, atau hubungi Guru ICT untuk daftarkan emel ini.`);
+    } else {
+      showLoginError('Pengesahan log masuk ditolak oleh pelayan. Sila cuba semula.');
+    }
+    return false;
+  }
+  currentUser = Object.assign({ status: 'Di Sekolah' }, hasil.staf);
+  await syncStaffFromBackend(); // sekarang sudah disahkan: muat senarai staf penuh daripada Sheet
+  const segar = findStaffByEmail(currentUser.delimaEmail);
+  if(segar) currentUser = segar;
+  localStorage.setItem('dashboard_session', JSON.stringify({ email: currentUser.delimaEmail, staffId: currentUser.id }));
+  enterDashboard();
+  return true;
+}
+
 function handleGoogleCredential(response){
+  // Pengesahan semula token (sesi tamat) semasa sedang bekerja
+  if(window.__skkReauth){ window.__skkReauth(response.credential); return; }
   // eRPH: pengesahan semula identiti Google di dalam modul eRPH (tanpa log masuk portal semula)
   if(window.__erphReauth){ erphHandleReauth(response.credential); return; }
-  hideLoginError();
-  let payload;
-  try { payload = JSON.parse(atob(response.credential.split('.')[1])); }
-  catch(e){ showLoginError('Gagal mengesahkan token log masuk. Sila cuba semula.'); return; }
-
-  const email = payload.email;
-  erphStoreCred(response.credential); // simpan dalam memori sahaja, untuk modul eRPH
-
-  // Semak dahulu jika emel ni SUDAH terdaftar dalam senarai staf (Urus Staf) -
-  // kalau ya, BENARKAN log masuk walaupun bukan domain DELIMA. Ini penting
-  // untuk staf sokongan (contoh: Pembantu) yang mungkin tiada akaun DELIMA rasmi
-  // dan guna Gmail peribadi yang telah didaftarkan admin.
-  const staff = findStaffByEmail(email);
-  if(staff){
-    currentUser = staff;
-    localStorage.setItem('dashboard_session', JSON.stringify({ email, staffId: staff.id }));
-    enterDashboard();
-    return;
-  }
-
-  if(!isDelimaDomain(email)){
-    showLoginError(`Akaun "${email}" bukan akaun DELIMA yang sah, dan tidak ditemui dalam senarai staf berdaftar. Sila log masuk menggunakan akaun @moe-dl.edu.my/@moe.gov.my, atau hubungi Guru ICT untuk daftarkan emel ini.`);
-    return;
-  }
-  showLoginError(`Akaun DELIMA "${email}" sah, tetapi belum didaftarkan dalam sistem sekolah ini. Sila hubungi Guru ICT.`);
+  masukDenganToken(response.credential, false);
 }
 
 // ============================================================================
@@ -2022,7 +2029,7 @@ function masukPratontonTempatan(){
                    location.hostname === 'localhost' ||
                    location.hostname === '127.0.0.1';
   if (!isLocal) return; // pengesahan berlapis - tolak jika bukan tempatan
-  const staff = findStaffByEmail('g-80575536@moe-dl.edu.my'); // Aimuni Athirah - Guru ICT
+  const staff = staffData.find(s => /aimuni athirah/i.test(s.name)); // Aimuni Athirah - Guru ICT (ujian tempatan sahaja)
   if (!staff){ showLoginError('Rekod staf pratonton tidak dijumpai.'); return; }
   currentUser = staff;
   enterDashboard();
@@ -2104,9 +2111,9 @@ let dashAutoRefreshTimer = null;
 
 function signOutDashboard(){
   localStorage.removeItem('dashboard_session');
+  skkBuangToken();
   currentUser = null;
   erphReset();
-  ekokuReset();
   if(dashAutoRefreshTimer){ clearInterval(dashAutoRefreshTimer); dashAutoRefreshTimer = null; }
   document.getElementById('dashboard-shell').classList.add('hidden');
   document.getElementById('login-gate').classList.remove('hidden');
@@ -2175,17 +2182,10 @@ function renderModuleGrid(){
     desc:'Rekod kehadiran staf harian.', badge:'Buka' });
   idx++;
   // iRISE: kad hanya dipaparkan kepada Ajek anak Sumping. Staf lain membukanya melalui pautan terus (?app=irise) dari DELIMa.
-  const IRISE_ADMIN_EMAIL = 'ajeksumping140@gmail.com';
-  const ERPH_PAPAR_DALAM_PORTAL = !!(currentUser && String(currentUser.delimaEmail||'').toLowerCase() === IRISE_ADMIN_EMAIL);
+  const ERPH_PAPAR_DALAM_PORTAL = !!(currentUser && /^ajek\s+anak\s+sumping$/i.test(String(currentUser.name||'').trim()));
   if (ERPH_PAPAR_DALAM_PORTAL) {
     kad.push({ onclick:'openErph()', stagger:Math.min(idx,3), icon:'clipboard-check', icon2:'list-checks', t1:'#C8EFE4', t2:'#E4F8F2', ac:'#0E7490', title:'iRISE',
       desc:'Pelaporan sekolah: RPH, log tugasan, semakan dan laporan.', badge:'Buka' });
-    idx++;
-  }
-  // eKOKU (projek rintis): kad hanya dipaparkan kepada pengguna dalam EKOKU_USERS.
-  if (ekokuDibenarkan()) {
-    kad.push({ onclick:'openEkoku()', stagger:Math.min(idx,3), icon:'trophy', icon2:'users', t1:'#FBD3E3', t2:'#FDEAF2', ac:'#D63A78', title:'eKOKU',
-      desc:'Pengurusan kokurikulum: Kelab ICT dan Kelab STEM (projek rintis 2027).', badge:'Buka' });
     idx++;
   }
   idx++;
@@ -2226,7 +2226,7 @@ function showModule(id){
   document.querySelectorAll('#dashboard-shell > .tab-content').forEach(el => el.classList.remove('active'));
   const target = document.getElementById('section-' + id);
   if(target) target.classList.add('active');
-  document.body.style.overflow = (id === 'eopr' || id === 'erph' || id === 'ekoku') ? 'hidden' : '';
+  document.body.style.overflow = (id === 'eopr' || id === 'erph') ? 'hidden' : '';
   if(id === 'cms') renderCmsTabs();
   if(id === 'staf') renderStaffManagementList();
   if(id === 'minit') loadMinitStaff();
@@ -2240,13 +2240,93 @@ function showModule(id){
    keadaan tersebut, cuma tidak berkongsi merentasi peranti.
    ===================================================================== */
 const CMS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypJbiN7WhcGZvII2P21z5THtfMMOAi0FG33kD3Xmc-LYLlhUsKyBSVfZ4zoYD6y7JY/exec";
-// Kunci perkongsian ringkas - elak panggilan terus/rambang ke URL Apps Script oleh pihak luar.
-// Ini BUKAN keselamatan penuh (kod boleh dilihat di View Source), tapi menghalang kebanyakan cubaan tidak sengaja/automatik.
-const DASHBOARD_API_SECRET = "M6L1NmeZ_IaHsIJf6SQ-y98KSakyuaiJ";
 // Skrip AI Proxy berasingan (berdiri sendiri, akaun peribadi) - khusus untuk
 // ciri "Bantu Tulis dengan AI". Berasingan daripada CMS_SCRIPT_URL supaya tiada
 // konflik kebenaran dengan akaun DELIMA yang memiliki Sheet CMS.
 const AI_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4QdeYhpP2fDG5yJYDl4vcEc4qBGN12rXB3fvpwwsaQEusXmQzZuD3qtbEu62A9lrQNw/exec";
+
+/* =====================================================================
+   KESELAMATAN: setiap permintaan ke skrip Google (CMS & AI) membawa token log masuk Google (idToken).
+   PELAYAN yang mengesahkan token dan menyemak staf berdaftar - pelayar tidak lagi dipercayai.
+   Token tamat ~1 jam: jika pelayan menolak (AUTH), pengguna diminta sahkan semula (kerja tidak hilang)
+   dan permintaan yang gagal dihantar semula secara automatik.
+   ===================================================================== */
+const SKK_TOK_KEY = 'skk_idtok';
+function skkTokExp(t){ try{ return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp * 1000; }catch(e){ return 0; } }
+function skkTokEmel(t){ try{ return String(JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email || '').toLowerCase(); }catch(e){ return ''; } }
+function skkAmbilToken(){ let t = null; try{ t = localStorage.getItem(SKK_TOK_KEY); }catch(e){} return (t && skkTokExp(t) > Date.now() + 30000) ? t : null; }
+function skkSimpanToken(t){ try{ localStorage.setItem(SKK_TOK_KEY, t); }catch(e){} }
+function skkBuangToken(){ try{ localStorage.removeItem(SKK_TOK_KEY); }catch(e){} }
+let skkReauthJanji = null;
+function skkMintaSahKembali(){
+  if(skkReauthJanji) return skkReauthJanji;
+  skkReauthJanji = new Promise((selesai, gagal) => {
+    const lapis = document.createElement('div');
+    lapis.id = 'skk-reauth';
+    lapis.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,36,64,.6);display:flex;align-items:center;justify-content:center;padding:20px;';
+    lapis.innerHTML = '<div style="background:#fff;border-radius:24px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);">'
+      + '<p style="font-weight:800;font-size:18px;color:#0F2440;margin:0">Sesi tamat tempoh</p>'
+      + '<p style="color:#5B6B7D;font-size:14px;line-height:1.6;margin:10px 0 18px">Demi keselamatan, sila sahkan semula dengan akaun Google yang sama. Kerja anda yang belum disimpan tidak akan hilang.</p>'
+      + '<div id="skk-reauth-btn" style="display:flex;justify-content:center;min-height:44px"></div>'
+      + '<button type="button" id="skk-reauth-keluar" style="margin-top:16px;font-size:13px;font-weight:700;color:#A23B3B;background:none;border:0;cursor:pointer">Log keluar</button></div>';
+    document.body.appendChild(lapis);
+    const tutup = () => { window.__skkReauth = null; lapis.remove(); };
+    window.__skkReauth = function(cred){
+      if(currentUser && skkTokEmel(cred) !== String(currentUser.delimaEmail || '').toLowerCase()){
+        alert('Akaun Google yang dipilih tidak sama dengan akaun yang log masuk. Sila pilih akaun yang sama.');
+        return;
+      }
+      skkSimpanToken(cred); try{ erphStoreCred(cred); }catch(e){}
+      tutup(); selesai(cred);
+    };
+    document.getElementById('skk-reauth-keluar').onclick = () => { tutup(); gagal(new Error('AUTH')); };
+    try{ google.accounts.id.renderButton(document.getElementById('skk-reauth-btn'), { theme:'filled_blue', size:'large', shape:'pill', text:'continue_with' }); }
+    catch(e){ tutup(); gagal(new Error('AUTH')); }
+  }).finally(() => { skkReauthJanji = null; });
+  return skkReauthJanji;
+}
+(function(){
+  const fetchAsal = window.fetch.bind(window);
+  const urlKita = u => { try{ return (typeof CMS_SCRIPT_URL !== 'undefined' && u.indexOf(CMS_SCRIPT_URL) === 0) || (typeof AI_SCRIPT_URL !== 'undefined' && u.indexOf(AI_SCRIPT_URL) === 0); }catch(e){ return false; } };
+  async function hantar(url, init, token){
+    let u = url, o = init;
+    if(token){
+      const kaedah = String((o && o.method) || 'GET').toUpperCase();
+      if(kaedah === 'GET'){ u = u.replace(/([?&])idToken=[^&]*&?/,'$1').replace(/[?&]$/,''); u += (u.indexOf('?') < 0 ? '?' : '&') + 'idToken=' + encodeURIComponent(token); }
+      else if(o && typeof o.body === 'string'){
+        try{ const b = JSON.parse(o.body); b.idToken = token; o = Object.assign({}, o, { body: JSON.stringify(b) }); }catch(e){}
+      }
+    }
+    // 'no-cors' menyembunyikan balasan (ralat tidak kelihatan): guna mod biasa + text/plain (tanpa preflight)
+    if(o && o.mode === 'no-cors'){ o = Object.assign({}, o, { mode: 'cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' } }); }
+    return fetchAsal(u, o);
+  }
+  async function balasanDitolak(res){
+    try{
+      const t = await res.clone().text();
+      if(t.charCodeAt(0) !== 123) return null;
+      const awal = t.slice(0, 160);
+      if(/"error"\s*:\s*"AUTH"/.test(awal)) return 'AUTH';
+      if(/"error"\s*:\s*"FORBIDDEN"/.test(awal)) return 'FORBIDDEN';
+    }catch(e){}
+    return null;
+  }
+  window.fetch = async function(input, init){
+    const url = typeof input === 'string' ? input : ((input && input.url) || '');
+    if(!urlKita(url)) return fetchAsal(input, init);
+    let res = await hantar(url, init, skkAmbilToken());
+    let ditolak = await balasanDitolak(res);
+    if(ditolak === 'AUTH' && typeof currentUser !== 'undefined' && currentUser && typeof google !== 'undefined'){
+      try{ await skkMintaSahKembali(); }
+      catch(e){ if(typeof signOutDashboard === 'function') signOutDashboard(); throw new Error('AUTH'); }
+      res = await hantar(url, init, skkAmbilToken());
+      ditolak = await balasanDitolak(res);
+    }
+    if(ditolak === 'FORBIDDEN'){ if(typeof showToast === 'function') showToast('Anda tiada kebenaran untuk tindakan ini.', 'error'); throw new Error('FORBIDDEN'); }
+    if(ditolak === 'AUTH') throw new Error('AUTH');
+    return res;
+  };
+})();
 
 const cmsUnitMeta = {
   'Pengurusan':      'Sila sunting kandungan carta organisasi, dasar dan peraturan sekolah di sini.',
@@ -2391,7 +2471,7 @@ async function aiAssist(fieldId, contextLabel){
     const res = await fetch(AI_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'aiGenerate', apiSecret: DASHBOARD_API_SECRET, context: contextLabel, roughText: roughText }),
+      body: JSON.stringify({ action: 'aiGenerate', context: contextLabel, roughText: roughText }),
       signal: controller.signal
     });
     clearTimeout(timeoutId);
@@ -2787,7 +2867,7 @@ async function deleteCmsReport(imageUrl){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'deleteReport', apiSecret: DASHBOARD_API_SECRET, imageUrl: imageUrl })
+      body: JSON.stringify({ action: 'deleteReport', imageUrl: imageUrl })
     });
     showToast('Laporan berjaya dipadam.', 'success');
     setTimeout(() => loadCmsReports(cmsActiveUnit), 1000);
@@ -2906,7 +2986,7 @@ async function saveHpStatistik(){
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        action: 'saveStatistik', apiSecret: DASHBOARD_API_SECRET,
+        action: 'saveStatistik', 
         murid: v('hp-stat-murid'), guru: v('hp-stat-guru'), staf: v('hp-stat-staf'), kelas: v('hp-stat-kelas'),
         muridLelaki: v('hp-stat-murid-lelaki'), muridPerempuan: v('hp-stat-murid-perempuan'),
         kelasPra: v('hp-stat-kelas-pra'), kelasTahun16: v('hp-stat-kelas-tahun16'),
@@ -2997,7 +3077,7 @@ function uploadFotoGuruBesar(event){
       const res = await fetch(CMS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'uploadfotogurubesar', apiSecret: DASHBOARD_API_SECRET, imageBase64: e.target.result })
+        body: JSON.stringify({ action: 'uploadfotogurubesar', imageBase64: e.target.result })
       });
       const data = await res.json();
       if(data && data.imageUrl){
@@ -3024,7 +3104,7 @@ async function saveHpProfil(){
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        action: 'saveProfil', apiSecret: DASHBOARD_API_SECRET,
+        action: 'saveProfil', 
         visi: document.getElementById('hp-profil-visi').value,
         misi: document.getElementById('hp-profil-misi').value,
         moto: document.getElementById('hp-profil-moto').value,
@@ -3120,7 +3200,7 @@ async function saveHpTakwim(){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'saveTakwim', apiSecret: DASHBOARD_API_SECRET, events: hpTakwimData, editor: currentUser.name })
+      body: JSON.stringify({ action: 'saveTakwim', events: hpTakwimData, editor: currentUser.name })
     });
     showToast('Takwim berjaya disimpan.', 'success');
   }catch(e){ showToast('Gagal menyimpan takwim.', 'error'); }
@@ -3197,7 +3277,7 @@ async function saveHpPengumuman(){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'savePengumuman', apiSecret: DASHBOARD_API_SECRET, items: hpPengumumanData, editor: currentUser.name })
+      body: JSON.stringify({ action: 'savePengumuman', items: hpPengumumanData, editor: currentUser.name })
     });
     showToast('Pengumuman berjaya disimpan.', 'success');
   }catch(e){ showToast('Gagal menyimpan pengumuman.', 'error'); }
@@ -3287,7 +3367,7 @@ function uploadHpCartaPhoto(idx, event){
       const res = await fetch(CMS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'uploadCartaUtamaFoto', apiSecret: DASHBOARD_API_SECRET, imageBase64: e.target.result })
+        body: JSON.stringify({ action: 'uploadCartaUtamaFoto', imageBase64: e.target.result })
       });
       const data = await res.json();
       if(data && data.imageUrl){
@@ -3305,7 +3385,7 @@ async function saveHpCartaUtama(){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'saveCartaUtama', apiSecret: DASHBOARD_API_SECRET, members: hpCartaData, editor: currentUser.name })
+      body: JSON.stringify({ action: 'saveCartaUtama', members: hpCartaData, editor: currentUser.name })
     });
     showToast('Carta organisasi berjaya disimpan.', 'success');
   }catch(e){ showToast('Gagal menyimpan carta organisasi.', 'error'); }
@@ -3360,7 +3440,7 @@ function renderHpHeroGrid(photos){
       await fetch(CMS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'reorderFotoHero', apiSecret: DASHBOARD_API_SECRET, urutan: hpHeroPhotosCache.map(p => p.urlFoto), editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
+        body: JSON.stringify({ action: 'reorderFotoHero', urutan: hpHeroPhotosCache.map(p => p.urlFoto), editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
       });
       showToast('Susunan Gambar Slaid Utama disimpan.', 'success');
     }catch(e){ showToast('Gagal menyimpan susunan. Cuba lagi.', 'error'); }
@@ -3377,7 +3457,7 @@ function uploadHpHeroPhoto(event){
       await fetch(CMS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'uploadFotoHero', apiSecret: DASHBOARD_API_SECRET, imageBase64: e.target.result, editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
+        body: JSON.stringify({ action: 'uploadFotoHero', imageBase64: e.target.result, editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
       });
       showToast('Foto hero berjaya dimuat naik.', 'success');
       setTimeout(loadHpHeroPhotos, 1200);
@@ -3392,7 +3472,7 @@ async function deleteHpHeroPhoto(urlFoto){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'deleteFotoHero', apiSecret: DASHBOARD_API_SECRET, urlFoto: urlFoto, editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
+      body: JSON.stringify({ action: 'deleteFotoHero', urlFoto: urlFoto, editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
     });
     showToast('Foto hero dipadam.', 'success');
     setTimeout(loadHpHeroPhotos, 1000);
@@ -3463,14 +3543,14 @@ async function toggleHpHeroFromGaleri(urlFoto){
       await fetch(CMS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'deleteFotoHero', apiSecret: DASHBOARD_API_SECRET, urlFoto: urlFoto, editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
+        body: JSON.stringify({ action: 'deleteFotoHero', urlFoto: urlFoto, editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
       });
       showToast('Foto dibuang dari slaid hero.', 'success');
     } else {
       await fetch(CMS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'addFotoHeroLink', apiSecret: DASHBOARD_API_SECRET, urlFoto: urlFoto, editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
+        body: JSON.stringify({ action: 'addFotoHeroLink', urlFoto: urlFoto, editor: currentUser.name, editorPosition: currentUser.position || '', editorRoleLabel: currentUser.cmsRoleLabel || '' })
       });
       showToast('Foto ditambah ke slaid hero.', 'success');
     }
@@ -3547,7 +3627,7 @@ async function uploadCmsImagePhotos(){
       await fetch(CMS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'uploadImage', apiSecret: DASHBOARD_API_SECRET, unit: cmsActiveUnit, imageBase64: dataUrl, caption: caption, tempat: tempat, tarikhProgram: tarikhProgram, editor: currentUser.name })
+        body: JSON.stringify({ action: 'uploadImage', unit: cmsActiveUnit, imageBase64: dataUrl, caption: caption, tempat: tempat, tarikhProgram: tarikhProgram, editor: currentUser.name })
       });
       uploaded++;
       await new Promise(r => setTimeout(r, 400));
@@ -3573,7 +3653,7 @@ async function deleteCmsImage(imageUrl){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'deleteImage', apiSecret: DASHBOARD_API_SECRET, imageUrl: imageUrl })
+      body: JSON.stringify({ action: 'deleteImage', imageUrl: imageUrl })
     });
     showToast('Gambar berjaya dipadam.', 'success');
     setTimeout(() => loadCmsImages(cmsActiveUnit), 1000);
@@ -3645,7 +3725,7 @@ async function uploadHpGaleriPhotos(event){
       await fetch(CMS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'uploadGaleri', apiSecret: DASHBOARD_API_SECRET, imageBase64: dataUrl, namaProgram: namaProgram, tarikh: tarikh, tempat: tempat, editor: currentUser.name })
+        body: JSON.stringify({ action: 'uploadGaleri', imageBase64: dataUrl, namaProgram: namaProgram, tarikh: tarikh, tempat: tempat, editor: currentUser.name })
       });
       uploaded++;
       // Jeda kecil antara setiap muat naik supaya tak bebankan backend serentak semasa upload pukal.
@@ -3664,7 +3744,7 @@ async function deleteHpGaleriPhoto(urlFoto){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'deleteGaleri', apiSecret: DASHBOARD_API_SECRET, urlFoto: urlFoto })
+      body: JSON.stringify({ action: 'deleteGaleri', urlFoto: urlFoto })
     });
     showToast('Foto galeri dipadam.', 'success');
     setTimeout(() => { loadHpGaleri(); loadCmsGaleriTab(); }, 1000);
@@ -3727,7 +3807,7 @@ async function uploadCmsGaleriTabPhotos(event){
       await fetch(CMS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'uploadGaleri', apiSecret: DASHBOARD_API_SECRET, imageBase64: dataUrl, namaProgram: namaProgram, tarikh: tarikh, tempat: tempat, editor: currentUser.name })
+        body: JSON.stringify({ action: 'uploadGaleri', imageBase64: dataUrl, namaProgram: namaProgram, tarikh: tarikh, tempat: tempat, editor: currentUser.name })
       });
       uploaded++;
       await new Promise(r => setTimeout(r, 400));
@@ -3745,7 +3825,7 @@ async function deleteCmsGaleriTabPhoto(urlFoto){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'deleteGaleri', apiSecret: DASHBOARD_API_SECRET, urlFoto: urlFoto })
+      body: JSON.stringify({ action: 'deleteGaleri', urlFoto: urlFoto })
     });
     showToast('Foto galeri dipadam.', 'success');
     setTimeout(() => { loadCmsGaleriTab(); loadHpGaleri(); }, 1000);
@@ -3836,7 +3916,7 @@ function uploadCartaUnitPhoto(idx, event){
       const res = await fetch(CMS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'uploadcartaunitfoto', apiSecret: DASHBOARD_API_SECRET, imageBase64: e.target.result })
+        body: JSON.stringify({ action: 'uploadcartaunitfoto', imageBase64: e.target.result })
       });
       const data = await res.json();
       if(data && data.imageUrl){
@@ -3916,7 +3996,7 @@ async function saveCartaUnit(){
     await fetch(CMS_SCRIPT_URL, {
       method:'POST', mode:'no-cors',
       headers: { 'Content-Type':'application/json' },
-      body: JSON.stringify({ action:'saveCarta', apiSecret: DASHBOARD_API_SECRET, unit: cmsActiveUnit, members: cartaState.filter(m=>m.nama && m.nama.trim()!==''), editor: currentUser.name })
+      body: JSON.stringify({ action:'saveCarta', unit: cmsActiveUnit, members: cartaState.filter(m=>m.nama && m.nama.trim()!==''), editor: currentUser.name })
     });
     status.innerText = 'Disimpan ' + new Date().toLocaleTimeString('ms-MY');
     showToast('Carta Organisasi berjaya dikemas kini!', 'success');
@@ -3960,7 +4040,7 @@ async function deleteCmsMinit(fileUrl){
     await fetch(CMS_SCRIPT_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'deleteMinit', apiSecret: DASHBOARD_API_SECRET, fileUrl: fileUrl })
+      body: JSON.stringify({ action: 'deleteMinit', fileUrl: fileUrl })
     });
     showToast('Minit mesyuarat berjaya dipadam.', 'success');
     setTimeout(() => loadMinitForUnit(cmsActiveUnit), 1000);
@@ -4040,7 +4120,7 @@ async function uploadMinit(){
       await fetch(CMS_SCRIPT_URL, {
         method:'POST', mode:'no-cors',
         headers: { 'Content-Type':'application/json' },
-        body: JSON.stringify({ action:'uploadMinit', apiSecret: DASHBOARD_API_SECRET, unit: cmsActiveUnit, title: title, meetingDate: meetingDate, fileBase64: reader.result, editor: currentUser.name })
+        body: JSON.stringify({ action:'uploadMinit', unit: cmsActiveUnit, title: title, meetingDate: meetingDate, fileBase64: reader.result, editor: currentUser.name })
       });
       status.innerText = '';
       showToast('Minit Mesyuarat berjaya dimuat naik!', 'success');
@@ -4106,7 +4186,7 @@ async function saveCmsContent(){
    kerana sesi portal hanya menyimpan emel), butang pengesahan semula dipaparkan.
    ===================================================================== */
 let erphCred = (function(){ try{ return sessionStorage.getItem('dash_idtok') || null; }catch(e){ return null; } })();
-function erphStoreCred(c){ erphCred = c; try{ sessionStorage.setItem('dash_idtok', c); }catch(e){} }
+function erphStoreCred(c){ erphCred = c; try{ sessionStorage.setItem('dash_idtok', c); }catch(e){} try{ skkSimpanToken(c); }catch(e){} }
 function erphCredValid(){
   if(!erphCred) return false;
   try{
@@ -4174,43 +4254,10 @@ function openErph(){
 }
 
 /* =====================================================================
-   MODUL eKOKU - projek rintis 2027 (ekoku.html dalam iframe, origin sama).
-   Akses fasa rintis: Aimuni Athirah dan Mohd Arfiq Rahimi sahaja.
-   Senarai yang sama disemak semula dalam ekoku.html dan cms_script.gs.
-   ===================================================================== */
-const EKOKU_USERS = ['g-80575536@moe-dl.edu.my', 'g-35570001@moe-dl.edu.my'];
-function ekokuDibenarkan(){
-  return !!(currentUser && EKOKU_USERS.includes(String(currentUser.delimaEmail || '').toLowerCase()));
-}
-function ekokuFrame(){ return document.getElementById('ekoku-frame'); }
-function ekokuHantarPengguna(){
-  const fr = ekokuFrame();
-  if(!fr || !fr.contentWindow || !ekokuDibenarkan()) return;
-  fr.contentWindow.postMessage({ type:'ekoku-user', user:{ name: currentUser.name, email: currentUser.delimaEmail } }, location.origin);
-}
-function openEkoku(){
-  if(!ekokuDibenarkan()) return;
-  showModule('ekoku');
-  const fr = ekokuFrame();
-  if(!fr.getAttribute('src')) fr.setAttribute('src', 'ekoku.html?v=' + Math.floor(Date.now()/300000));
-  else ekokuHantarPengguna();
-}
-function ekokuReset(){ const fr = ekokuFrame(); if(fr) fr.removeAttribute('src'); }
-window.addEventListener('message', function(e){
-  if(e.origin !== location.origin) return;
-  const fr = ekokuFrame();
-  if(!fr || e.source !== fr.contentWindow) return;
-  const d = e.data || {};
-  if(d.type === 'ekoku-ready') ekokuHantarPengguna();
-  if(d.type === 'ekoku-close') showModule('picker');
-});
-
-/* =====================================================================
    PERMULAAN SISTEM
    ===================================================================== */
 window.onload = async function(){
   lucide.createIcons();
-  await syncStaffFromBackend(); // TUNGGU data staf terkini dari Sheet dahulu, elak currentUser terperangkap data lama
 
   if(typeof google !== 'undefined'){
     google.accounts.id.initialize({
@@ -4221,11 +4268,14 @@ window.onload = async function(){
   }
 
   // Cuba pulihkan sesi log masuk sebelumnya (staffData di atas ini dah pasti versi terkini)
+  // Sesi dipulihkan HANYA jika token Google masih sah (disahkan semula oleh pelayan); jika tamat, kembali ke skrin log masuk.
   try{
     const session = JSON.parse(localStorage.getItem('dashboard_session'));
-    if(session){
-      const staff = staffData.find(s => s.id === session.staffId && s.delimaEmail.toLowerCase() === session.email.toLowerCase());
-      if(staff){ currentUser = staff; enterDashboard(); }
+    const tokenSimpanan = skkAmbilToken();
+    if(session && tokenSimpanan && skkTokEmel(tokenSimpanan) === String(session.email || '').toLowerCase()){
+      await masukDenganToken(tokenSimpanan, true);
+    } else if(session){
+      localStorage.removeItem('dashboard_session');
     }
   }catch(e){}
 
@@ -4662,7 +4712,7 @@ window.onload = async function(){
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'cancel', apiSecret: DASHBOARD_API_SECRET, id: currentUser.id, date: dateStr })
+                    body: JSON.stringify({ action: 'cancel', id: currentUser.id, date: dateStr })
                 });
                 showToast(`Tarikh ${dateStr} dibatalkan.`, 'success');
                 setTimeout(async () => { await fetchRecordsQuietly(); }, 800);
@@ -6422,7 +6472,7 @@ function updatePreview() {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'simpandraf', apiSecret: DASHBOARD_API_SECRET,
+            action: 'simpandraf', 
             id: currentDrafId,
             editorEmail: (currentUser && currentUser.delimaEmail) || '',
             editorName: (currentUser && currentUser.name) || '',
@@ -6524,7 +6574,7 @@ function updatePreview() {
         await fetch(CMS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'padamdraf', apiSecret: DASHBOARD_API_SECRET, id: id })
+          body: JSON.stringify({ action: 'padamdraf', id: id })
         });
         showToastOPR('Draf dipadam.', 'bg-slate-700');
         openDrafListModal();
@@ -6554,7 +6604,7 @@ function updatePreview() {
           mode: 'no-cors',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            action: 'saveReport', apiSecret: DASHBOARD_API_SECRET,
+            action: 'saveReport', 
             unit: unitForPortal,
             kategori: state.sideText === 'PEMBENTUKAN KARAKTER' ? 'PPK' : '',
             title: state.title,
