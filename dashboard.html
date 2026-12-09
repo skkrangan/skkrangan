@@ -2314,8 +2314,15 @@ function skkMintaSahKembali(){
   window.fetch = async function(input, init){
     const url = typeof input === 'string' ? input : ((input && input.url) || '');
     if(!urlKita(url)) return fetchAsal(input, init);
-    let res = await hantar(url, init, skkAmbilToken());
+    const tokenDihantar = skkAmbilToken();
+    let res = await hantar(url, init, tokenDihantar);
     let ditolak = await balasanDitolak(res);
+    // Token masih sah tetapi pelayan tetap menolak = masalah tetapan skrip (cth. CMS_URL / kebenaran),
+    // BUKAN sesi tamat. Jangan papar tetingkap "Sesi tamat tempoh" berulang kali.
+    if(ditolak === 'AUTH' && tokenDihantar){
+      if(!window.__skkAuthAmaran){ window.__skkAuthAmaran = 1; console.warn('Pelayan menolak token sah:', url.split('?')[0]); }
+      throw new Error('AUTH');
+    }
     if(ditolak === 'AUTH' && typeof currentUser !== 'undefined' && currentUser && typeof google !== 'undefined'){
       try{ await skkMintaSahKembali(); }
       catch(e){ if(typeof signOutDashboard === 'function') signOutDashboard(); throw new Error('AUTH'); }
