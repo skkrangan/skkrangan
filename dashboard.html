@@ -4967,7 +4967,13 @@ window.onload = async function(){
                 queue.push({ id, name: staffName, position: staffPosition, status: selectedStatus, note: noteVal, endDate: endDateVal, date: new Date().toISOString().split('T')[0] });
                 localStorage.setItem('sk_offline_queue', JSON.stringify(queue));
                 
-                showToast("Penyambungan gagal. Data disimpan sebagai backup luar talian.", "error");
+                if (err && err.message === 'AUTH') {
+                    showToast("Pelayan eHadir menolak pengesahan (AUTH). Semak CMS_URL dalam Script Properties skrip eHadir, kemudian buat Deploy > New version. Status anda disimpan sementara.", "error");
+                } else if (err && err.message === 'FORBIDDEN') {
+                    /* toast sudah dipaparkan oleh pembalut fetch */
+                } else {
+                    showToast("Penyambungan gagal. Data disimpan sebagai backup luar talian.", "error");
+                }
                 btn.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Disimpan Offline`;
                 btn.className = "w-full bg-amber-600 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2";
             } finally {
