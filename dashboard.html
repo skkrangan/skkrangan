@@ -1966,7 +1966,23 @@ function hideLoginError(){
 
 // Log masuk disahkan oleh PELAYAN: token Google dihantar ke skrip, yang mengesahkannya dengan Google
 // dan menyemak emel dalam senarai Urus Staf. Senarai staf/emel TIDAK lagi tertanam dalam halaman ini.
+/* PEMBAIKAN 9 Dis 2026: log masuk "satu laluan sahaja".
+   Sebelum ini, semasa sesi lama sedang dipulihkan (pelayan mengambil beberapa saat), skrin log masuk masih kelihatan.
+   Jika staf menekan "Log masuk dengan Google" pada masa itu, log masuk berjalan DUA kali: yang pertama membuka iRISE
+   (?app=irise), yang kedua memanggil enterDashboard() semula dan menukar paparan ke menu kad portal
+   = "iRISE terkeluar sendiri ke dashboard sejurus selepas dibuka".
+   Kini panggilan kedua menunggu yang pertama; jika yang pertama berjaya, panggilan kedua diabaikan. */
+let masukJanji_ = null;
 async function masukDenganToken(cred, senyap){
+  if(masukJanji_){
+    const okTerdahulu = await masukJanji_.catch(() => false);
+    if(okTerdahulu && currentUser) return true;           // sudah log masuk: jangan ulang (jangan tukar paparan)
+  }
+  const janji = masukDenganTokenAsal_(cred, senyap);
+  masukJanji_ = janji;
+  try{ return await janji; } finally { if(masukJanji_ === janji) masukJanji_ = null; }
+}
+async function masukDenganTokenAsal_(cred, senyap){
   hideLoginError();
   skkSimpanToken(cred); erphStoreCred(cred); // simpan token (dihantar bersama setiap permintaan ke pelayan)
   let hasil = null;
@@ -2043,7 +2059,9 @@ function enterDashboard(){
   document.getElementById('user-name-label').innerText = currentUser.name;
   document.getElementById('user-role-label').innerText = currentUser.cmsRoleLabel || currentUser.position;
   renderModuleGrid();
-  showModule('picker');
+  // Hanya buka menu kad pada kali pertama masuk. Jika dashboard sudah dibuka (contoh: iRISE sedang dipaparkan), kekalkan paparan semasa.
+  if(!window.__dashMasuk || !document.querySelector('#dashboard-shell > .tab-content.active')) showModule('picker');
+  window.__dashMasuk = true;
   loadDashboardPengumuman();
 
   // Pautan terus ke InRPH (tidak dipaparkan sebagai kad): dashboard.html?app=inrph
@@ -2110,6 +2128,7 @@ function enterDashboard(){
 let dashAutoRefreshTimer = null;
 
 function signOutDashboard(){
+  window.__dashMasuk = false;
   localStorage.removeItem('dashboard_session');
   skkBuangToken();
   currentUser = null;
@@ -4286,7 +4305,12 @@ window.onload = async function(){
     const session = JSON.parse(localStorage.getItem('dashboard_session'));
     const tokenSimpanan = skkAmbilToken();
     if(session && tokenSimpanan && skkTokEmel(tokenSimpanan) === String(session.email || '').toLowerCase()){
-      await masukDenganToken(tokenSimpanan, true);
+      const gb = document.getElementById('g_id_signin'), nota = document.createElement('p');
+      nota.id = 'pulih-sesi-nota'; nota.style.cssText = 'text-align:center;font-size:13px;font-weight:700;color:#1B3A6B;margin:0 0 12px';
+      nota.textContent = 'Menyambung semula sesi anda… sila tunggu.';
+      if(gb){ gb.style.opacity = '.35'; gb.style.pointerEvents = 'none'; gb.parentNode.insertBefore(nota, gb); }
+      try{ await masukDenganToken(tokenSimpanan, true); }
+      finally{ if(gb){ gb.style.opacity = ''; gb.style.pointerEvents = ''; } nota.remove(); }
     } else if(session){
       localStorage.removeItem('dashboard_session');
     }
